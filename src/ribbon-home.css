@@ -1,428 +1,1275 @@
-/* The approved study's composition, scoped to the homepage only. */
+/* Editorial Live Portfolio (/portfolio/):
+   - Silky fluid gray draped silk curtain behind all scenes
+   - Sharp full-bleed & studio-lit crossfading project backdrops
+   - 3D beveled obsidian/metallic-glass visual showcase opposite text
+   - AAA >= 7:1 typography contrast, zero collisions, full mobile polish */
+
 .ribbon-story {
-  --ribbon-edge: clamp(24px, 5.4vw, 110px);
+  --ribbon-edge: clamp(24px, 5vw, 96px);
+  --ribbon-ink: #f6f4ee;
+  --ribbon-silver: #c8cbd2;
+  --ribbon-muted: #d2d5dc;
+  --ribbon-body: #e2e4e9;
+  --ribbon-border: rgba(228, 231, 238, 0.22);
+  --ribbon-surface: rgba(11, 13, 17, 0.68);
+  position: relative;
+  overflow-x: clip;
 }
+
+/* Fixed/sticky atmospheric layer stack */
 .ribbon-atmosphere {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+  background: #0a0b0e;
 }
-.ribbon-stage,
-.ribbon-filament {
+
+.fluid-curtain-host,
+.ribbon-backdrops,
+.ribbon-filament,
+.ribbon-stage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+
+.fluid-curtain-host {
+  z-index: 0;
+}
+
+.fluid-curtain-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ribbon-backdrops {
+  z-index: 1;
+  transition: opacity 0.45s ease;
+}
+
 .ribbon-filament {
+  z-index: 2;
   overflow: hidden;
 }
+
 .ribbon-filament path {
   fill: none;
-  stroke: #a49d8d;
+  stroke: #c4bfb2;
   stroke-width: 1;
-  stroke-opacity: 0.32;
+  stroke-opacity: 0.24;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+
+.ribbon-stage {
+  z-index: 3;
+}
+
 .ribbon-stage canvas {
   width: 100%;
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 0.65s;
+  transition: opacity 0.65s ease;
 }
+
 .ribbon-stage.ready canvas {
   opacity: 1;
 }
-.motion-reduced .ribbon-atmosphere {
+
+/* Reduced motion keeps the sculpted static gray silk curtain visible,
+   while disabling WebGL 3D animation and SVG filament motion. */
+.motion-reduced .ribbon-filament,
+.motion-reduced .ribbon-stage,
+.motion-reduced .ribbon-backdrops {
   display: none;
 }
+
+/* ==========================================================================
+   Crossfading Editorial Project Backdrops (Desktop Horizontal Mode)
+   ========================================================================== */
+.project-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.project-backdrop--cover .backdrop-media {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  filter: brightness(0.66) contrast(1.06) saturate(0.92);
+  will-change: transform;
+}
+
+/* Art-directed framing so key visuals live opposite each scene's text column */
+.backdrop-rustbot .backdrop-media {
+  object-position: 74% 50%;
+  filter: brightness(0.70) contrast(1.06) saturate(0.94);
+}
+.backdrop-degree-verification .backdrop-media {
+  object-position: 62% 32%;
+  filter: brightness(0.54) contrast(1.06) saturate(0.88);
+}
+.backdrop-chronos .backdrop-media {
+  object-position: 34% 50%;
+  filter: brightness(0.72) contrast(1.08) saturate(1.02);
+}
+.backdrop-bunetto .backdrop-media {
+  object-position: 66% 42%;
+  filter: brightness(0.60) contrast(1.06) saturate(0.90);
+}
+
+/* Multi-stop directional readability scrims guaranteeing >= 7:1 text contrast */
+.backdrop-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-rustbot .backdrop-scrim,
+.backdrop-degree-verification .backdrop-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.78) 0%,
+      rgba(8, 9, 12, 0.08) 18%,
+      rgba(8, 9, 12, 0.08) 80%,
+      rgba(8, 9, 12, 0.84) 100%
+    ),
+    linear-gradient(
+      95deg,
+      rgba(8, 9, 12, 0.96) 0%,
+      rgba(8, 9, 12, 0.92) 34%,
+      rgba(8, 9, 12, 0.72) 52%,
+      rgba(8, 9, 12, 0.30) 76%,
+      rgba(8, 9, 12, 0.44) 100%
+    );
+}
+
+.backdrop-chronos .backdrop-scrim,
+.backdrop-tally .backdrop-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.78) 0%,
+      rgba(8, 9, 12, 0.06) 18%,
+      rgba(8, 9, 12, 0.06) 80%,
+      rgba(8, 9, 12, 0.84) 100%
+    ),
+    linear-gradient(
+      265deg,
+      rgba(8, 9, 12, 0.96) 0%,
+      rgba(8, 9, 12, 0.92) 34%,
+      rgba(8, 9, 12, 0.72) 52%,
+      rgba(8, 9, 12, 0.28) 76%,
+      rgba(8, 9, 12, 0.42) 100%
+    );
+}
+
+.backdrop-bunetto .backdrop-scrim,
+.backdrop-gravipop .backdrop-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.78) 0%,
+      rgba(8, 9, 12, 0.06) 18%,
+      rgba(8, 9, 12, 0.14) 74%,
+      rgba(8, 9, 12, 0.90) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 74% at 22% 76%,
+      rgba(8, 9, 12, 0.96) 0%,
+      rgba(8, 9, 12, 0.88) 44%,
+      rgba(8, 9, 12, 0.42) 76%,
+      rgba(8, 9, 12, 0.32) 100%
+    );
+}
+
+/* Bespoke studio-lit backdrops for Tally (512x512) and GraviPop (454x848) */
+.backdrop-studio-glow,
+.backdrop-studio-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-tally .backdrop-studio-glow {
+  background:
+    radial-gradient(
+      circle at 26% 50%,
+      rgba(36, 118, 84, 0.44) 0%,
+      rgba(18, 58, 44, 0.28) 32%,
+      rgba(9, 12, 13, 0.88) 70%
+    ),
+    radial-gradient(
+      circle at 34% 38%,
+      rgba(224, 85, 38, 0.15) 0%,
+      transparent 42%
+    );
+}
+
+.backdrop-tally .backdrop-studio-grid {
+  background-image:
+    linear-gradient(rgba(218, 238, 228, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(218, 238, 228, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 26% 50%, #000 0%, transparent 56%);
+  -webkit-mask-image: radial-gradient(circle at 26% 50%, #000 0%, transparent 56%);
+}
+
+.backdrop-gravipop .backdrop-studio-glow {
+  background:
+    radial-gradient(
+      circle at 74% 48%,
+      rgba(116, 72, 214, 0.36) 0%,
+      rgba(36, 26, 78, 0.32) 34%,
+      rgba(8, 9, 14, 0.90) 72%
+    ),
+    radial-gradient(
+      circle at 68% 64%,
+      rgba(64, 178, 236, 0.16) 0%,
+      transparent 40%
+    );
+}
+
+.backdrop-gravipop .backdrop-studio-grid {
+  background:
+    radial-gradient(
+      circle at 74% 48%,
+      transparent 17%,
+      rgba(176, 198, 255, 0.11) 17.2%,
+      transparent 17.6%,
+      transparent 28%,
+      rgba(176, 198, 255, 0.08) 28.2%,
+      transparent 28.6%,
+      transparent 39%,
+      rgba(176, 198, 255, 0.05) 39.2%,
+      transparent 39.6%
+    );
+}
+
+/* Native-resolution focal visual plate for Tally & GraviPop (shown gracefully
+   when WebGL 3D showcase is loading or unavailable; fades smoothly once 3D stage renders) */
+.backdrop-focal-plate {
+  position: absolute;
+  z-index: 2;
+  transition: opacity 0.55s ease;
+}
+
+.ribbon-atmosphere.has-3d-stage .backdrop-focal-plate {
+  opacity: 0;
+}
+
+.backdrop-focal-tally {
+  left: 26%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.backdrop-focal-tally .backdrop-focal-frame {
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(14, 24, 21, 0.72);
+  border: 1px solid rgba(176, 224, 202, 0.24);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.62);
+}
+
+.backdrop-focal-tally img {
+  width: clamp(160px, 16vw, 248px);
+  height: auto;
+  border-radius: 32px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+
+.backdrop-focal-gravipop {
+  left: 74%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.backdrop-focal-gravipop .backdrop-focal-frame {
+  width: min(260px, 24vw);
+  aspect-ratio: 454 / 796;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(164, 198, 255, 0.32);
+  background: #090915;
+  box-shadow: 0 32px 74px rgba(0, 0, 0, 0.68);
+}
+
+.backdrop-focal-gravipop img {
+  width: 100%;
+  height: auto;
+  margin-top: -10.5%; /* Cleanly crops top Windows title bar */
+}
+
+/* ==========================================================================
+   Core Editorial Panel Typography & Interactive Ripple Buttons
+   ========================================================================== */
+.ribbon-story .horizontal-track {
+  position: relative;
+  z-index: 4;
+}
+
 .ribbon-story .ribbon-panel {
   position: relative;
+  z-index: 4;
   background: transparent;
   border: 0;
-  padding: 130px var(--ribbon-edge) 110px;
-  min-height: 100svh;
+  padding: clamp(104px, 13vw, 140px) var(--ribbon-edge) clamp(64px, 8vw, 96px);
+  min-height: auto;
+  color: var(--ribbon-ink);
 }
+
 .ribbon-panel h1,
 .ribbon-panel h2 {
   margin: 0;
   font-weight: 300;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.055em;
   line-height: 1.06;
   text-transform: none;
+  color: var(--ribbon-ink);
+  text-shadow: 0 2px 26px rgba(6, 7, 10, 0.72);
 }
+
 .ribbon-panel h1 span,
 .ribbon-panel h2 span {
-  color: #8c8b83;
+  color: var(--ribbon-silver);
 }
+
 .ribbon-panel .ribbon-caption,
 .ribbon-note,
 .ribbon-tools {
   font-size: 11px;
-  line-height: 1.7;
+  line-height: 1.65;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #97978d;
+  letter-spacing: 0.08em;
+  color: var(--ribbon-muted);
+  text-shadow: 0 1px 16px rgba(6, 7, 10, 0.8);
 }
+
 .ribbon-panel .ribbon-description {
-  font-size: clamp(14px, 1.2vw, 19px);
-  line-height: 1.8;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.72;
   font-weight: 300;
-  letter-spacing: -0.015em;
-  color: #a5a49a;
-  max-width: 470px;
-  margin: 30px 0 0;
+  letter-spacing: -0.012em;
+  color: var(--ribbon-body);
+  max-width: 490px;
+  margin: 22px 0 0;
+  text-shadow: 0 1px 18px rgba(6, 7, 10, 0.82);
 }
+
+.ribbon-tools {
+  max-width: 460px;
+  margin-top: 16px;
+  font-size: 10.5px;
+  color: #d6d9e0;
+}
+
+.ribbon-note {
+  margin-top: 24px;
+}
+
+/* Tactile Editorial Buttons with Synchronized CSS Ripple Sheen */
 .ribbon-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
   margin-top: 24px;
 }
+
 .ribbon-link {
-  display: flex;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
   justify-content: space-between;
-  gap: 26px;
   align-items: center;
+  gap: 20px;
+  min-height: 46px;
+  padding: 11px 20px;
   font-size: 12px;
-  line-height: 1.5;
-  border-bottom: 1px solid #77776c;
-  padding: 12px 0;
-  min-width: 180px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ribbon-ink);
+  background: rgba(12, 14, 18, 0.74);
+  border: 1px solid rgba(226, 230, 238, 0.28);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   max-width: 100%;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-.ribbon-link span {
-  font-size: 19px;
+
+.ribbon-link::after,
+.header-contact::after,
+.motion-toggle::after,
+.menu-toggle::after,
+.ribbon-story .line-link::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--btn-rx, 50%) var(--btn-ry, 50%),
+    rgba(240, 243, 250, 0.34) 0%,
+    rgba(220, 226, 238, 0.12) 28%,
+    transparent 62%
+  );
+  transform: scale(0.45);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+.ribbon-link:hover::after,
+.ribbon-link:focus-visible::after,
+.header-contact:hover::after,
+.motion-toggle:hover::after,
+.menu-toggle:hover::after,
+.ribbon-story .line-link:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ribbon-link.is-rippling::after,
+.header-contact.is-rippling::after,
+.motion-toggle.is-rippling::after,
+.menu-toggle.is-rippling::after,
+.ribbon-story .line-link.is-rippling::after {
+  animation: btn-ripple-burst 0.62s cubic-bezier(0.18, 0.82, 0.24, 1) forwards;
+}
+
+@keyframes btn-ripple-burst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.ribbon-link .ribbon-arrow {
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
 .ribbon-link:hover {
-  color: #fff;
-  border-color: #e4e1d9;
+  color: #ffffff;
+  background: rgba(24, 28, 36, 0.88);
+  border-color: rgba(246, 244, 238, 0.68);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
+
+.ribbon-link:hover .ribbon-arrow {
+  transform: translate(3px, -3px);
+}
+
 .ribbon-opening-actions {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 14px 18px;
   align-items: center;
-}
-.ribbon-opening-actions a:first-child {
-  padding: 17px 22px;
-  background: #d7d2c6;
-  color: #11120f;
-  border: 1px solid #b5b0a0;
-  border-radius: 2px;
-  box-shadow: 0 3px 0 #7a796e;
-}
-.ribbon-opening-actions a:first-child:hover {
-  background: #f1ece0;
-  transform: translateY(-2px);
-}
-.ribbon-mobile-space {
-  height: 260px;
-}
-.ribbon-tools {
-  max-width: 440px;
-  margin-top: 24px;
-  font-size: 10px;
-}
-.ribbon-note {
   margin-top: 28px;
 }
-.story-horizontal .ribbon-atmosphere {
-  position: absolute;
+
+.ribbon-opening-actions a:first-child {
+  padding: 13px 22px;
+  background: #ede9de;
+  color: #0d0e11;
+  border: 1px solid #faf7ef;
+  box-shadow:
+    0 3px 0 #7b7d75,
+    0 12px 30px rgba(0, 0, 0, 0.45);
+  font-weight: 500;
 }
-.story-horizontal .ribbon-story .ribbon-panel {
-  padding: 0;
-  display: block;
-  min-height: 0;
-  overflow: visible;
+
+.ribbon-opening-actions a:first-child::after {
+  background: radial-gradient(
+    circle at var(--btn-rx, 50%) var(--btn-ry, 50%),
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(160, 165, 175, 0.2) 32%,
+    transparent 65%
+  );
 }
-.story-horizontal .ribbon-panel .ribbon-caption {
-  position: absolute;
-  top: 17%;
-  left: var(--ribbon-edge);
-  margin: 0;
+
+.ribbon-opening-actions a:first-child:hover {
+  background: #ffffff;
+  color: #090a0c;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 5px 0 #7b7d75,
+    0 16px 34px rgba(0, 0, 0, 0.54);
 }
-.story-horizontal .ribbon-panel .ribbon-copy {
-  position: absolute;
-  left: var(--ribbon-edge);
-  top: 29%;
-  width: 45%;
-}
-.story-horizontal .ribbon-panel h1 {
-  font-size: min(6.9vw, 10svh);
-}
-.story-horizontal .ribbon-panel h2 {
-  font-size: min(5.4vw, 8.6svh);
-}
-.story-horizontal .ribbon-opening .ribbon-copy {
-  width: 52%;
-}
-.story-horizontal .ribbon-opening .ribbon-description {
-  margin-top: 18px;
-}
-.story-horizontal .ribbon-opening-actions {
-  position: absolute;
-  left: var(--ribbon-edge);
-  bottom: 14%;
-}
-.story-horizontal .ribbon-note {
-  position: absolute;
-  right: var(--ribbon-edge);
-  bottom: 15%;
-  text-align: right;
-  margin: 0;
-  font-size: 10px;
-}
-.story-horizontal .ribbon-right .ribbon-copy {
-  left: 54%;
-  top: 27%;
-  width: 40%;
-}
-.story-horizontal .ribbon-right .ribbon-note {
-  left: var(--ribbon-edge);
-  right: auto;
-  text-align: left;
-}
-.story-horizontal .ribbon-lower-left .ribbon-copy {
-  left: var(--ribbon-edge);
-  top: 48%;
-  width: 48%;
-}
-.story-horizontal #understand .ribbon-copy {
-  top: 52%;
-}
-.story-horizontal #skills .ribbon-actions {
-  flex-direction: row;
-  gap: 12px 24px;
-  flex-wrap: wrap;
-}
-.story-horizontal .ribbon-lower-left .ribbon-description {
-  font-size: clamp(13px, 1.1vw, 17px);
-  margin-top: 20px;
-  max-width: 520px;
-}
-.story-horizontal .ribbon-lower-left h2 {
-  font-size: min(5.8vw, 8.3svh);
-}
-.story-horizontal .ribbon-upper .ribbon-copy {
-  top: 24%;
-  width: 82%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7vw;
-  align-items: start;
-}
-.story-horizontal .ribbon-upper .ribbon-description {
-  margin-top: 10px;
-  max-width: 420px;
-}
-.story-horizontal .ribbon-upper h2 {
-  font-size: min(5.8vw, 8.4svh);
-}
-.story-horizontal .ribbon-project h2 {
-  font-size: min(6vw, 9svh);
-  overflow-wrap: normal;
-}
-.story-horizontal .ribbon-project[data-project="degree-verification"] h2 {
-  font-size: min(5vw, 8svh);
-}
-.story-horizontal .ribbon-mobile-space {
+
+.ribbon-mobile-space {
   display: none;
 }
-.story-horizontal .ribbon-footer .footer-intro {
-  position: absolute;
-  left: var(--ribbon-edge);
-  top: 22%;
+
+/* ==========================================================================
+   Inline Project Visual Cards (Mobile <= 860px & Reduced-Motion Vertical Flow)
+   ========================================================================== */
+.project-visual-card {
+  margin: 0 0 22px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.project-visual-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 230, 238, 0.22);
+  background: #0d0f14;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.project-visual--cover .project-visual-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.project-visual--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
-.story-horizontal .ribbon-footer .footer-intro h2 {
-  font-size: min(5.2vw, 8svh);
-}
-.story-horizontal .ribbon-footer .footer-intro .line-link {
-  margin-top: 20px;
-}
-.story-horizontal .ribbon-footer .footer-details {
-  position: absolute;
-  top: 53%;
-  left: var(--ribbon-edge);
-  right: var(--ribbon-edge);
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 0.65fr;
-  gap: 35px;
-  margin: 0;
-}
-.story-horizontal .ribbon-footer .footer-details p,
-.story-horizontal .ribbon-footer .footer-details a {
-  font-size: clamp(12px, 1vw, 16px);
-}
-.story-horizontal .ribbon-footer .footer-details nav {
+
+.project-visual--studio-icon .project-visual-frame {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  max-width: 260px;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(200px, 44vw, 300px);
+  padding: 28px;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(34, 114, 82, 0.48) 0%,
+      rgba(16, 48, 37, 0.42) 45%,
+      #0a0e0e 100%
+    ),
+    linear-gradient(rgba(220, 238, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 238, 228, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
 }
-.story-horizontal .ribbon-footer .footer-wordmark {
-  position: absolute;
-  top: 72%;
-  left: var(--ribbon-edge);
-  right: var(--ribbon-edge);
-  font-size: min(13.5vw, 15svh);
-  line-height: 1;
-  letter-spacing: -0.07em;
-  transform: none;
-  white-space: nowrap;
+
+.project-visual--studio-icon img {
+  width: clamp(118px, 30vw, 176px);
+  height: auto;
+  border-radius: 26px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
 }
-.story-horizontal .ribbon-footer .footer-bottom {
-  position: absolute;
-  left: var(--ribbon-edge);
-  right: var(--ribbon-edge);
-  bottom: 8%;
-  margin: 0;
+
+.project-visual--portrait .project-visual-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 32px);
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(116, 72, 214, 0.36) 0%,
+      rgba(26, 20, 56, 0.58) 48%,
+      #080912 100%
+    );
 }
+
+.project-visual--portrait img {
+  width: min(215px, 64vw);
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(168, 198, 255, 0.36);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68);
+  /* Cleanly clips the top white Windows title bar while keeping crisp native portrait aspect */
+  clip-path: inset(5.8% 0 0 0 round 12px);
+  margin-top: -12px;
+}
+
+.project-visual-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5c8d0;
+}
+
+/* ==========================================================================
+   Desktop Horizontal 14-Scene Storytelling (>= 861px + .story-horizontal)
+   ========================================================================== */
+@media (min-width: 861px) {
+  .story-horizontal .ribbon-atmosphere {
+    position: absolute;
+  }
+
+  .story-horizontal .project-visual-card {
+    display: none;
+  }
+
+  .story-horizontal .ribbon-story .ribbon-panel {
+    padding: 0;
+    display: block;
+    min-height: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* Soft atmospheric text-column readability cushion on non-project scenes */
+  .story-horizontal .ribbon-panel:not(.ribbon-project):not(.ribbon-footer)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(8, 9, 12, 0.74) 0%,
+      rgba(8, 9, 12, 0.44) 44%,
+      rgba(8, 9, 12, 0.05) 70%
+    );
+  }
+
+  .story-horizontal .ribbon-panel.ribbon-right:not(.ribbon-project)::before {
+    background: linear-gradient(
+      265deg,
+      rgba(8, 9, 12, 0.74) 0%,
+      rgba(8, 9, 12, 0.44) 44%,
+      rgba(8, 9, 12, 0.05) 70%
+    );
+  }
+
+  .story-horizontal .ribbon-panel.ribbon-upper::before {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.78) 0%,
+      rgba(8, 9, 12, 0.48) 46%,
+      rgba(8, 9, 12, 0.04) 72%
+    );
+  }
+
+  .story-horizontal .ribbon-panel > * {
+    z-index: 1;
+  }
+
+  .story-horizontal .ribbon-panel .ribbon-caption {
+    position: absolute;
+    top: clamp(92px, 14svh, 136px);
+    left: var(--ribbon-edge);
+    margin: 0;
+    max-width: 44%;
+  }
+
+  .story-horizontal .ribbon-right .ribbon-caption {
+    left: 53.5%;
+    max-width: 41%;
+  }
+
+  .story-horizontal .ribbon-panel .ribbon-copy {
+    position: absolute;
+    left: var(--ribbon-edge);
+    top: 50%;
+    transform: translateY(-48%);
+    width: min(43.5%, 560px);
+  }
+
+  .story-horizontal .ribbon-panel h1 {
+    font-size: clamp(42px, min(5.8vw, 9.2svh), 94px);
+    line-height: 1.03;
+  }
+
+  .story-horizontal .ribbon-panel h2 {
+    font-size: clamp(36px, min(4.8vw, 8.0svh), 82px);
+    line-height: 1.05;
+  }
+
+  /* Opening Scene (01) */
+  .story-horizontal .ribbon-opening .ribbon-copy {
+    top: clamp(134px, 21svh, 215px);
+    transform: none;
+    width: min(47%, 620px);
+  }
+
+  .story-horizontal .ribbon-opening .ribbon-description {
+    margin-top: 18px;
+  }
+
+  .story-horizontal .ribbon-opening-actions {
+    position: absolute;
+    left: var(--ribbon-edge);
+    bottom: clamp(78px, 11.5svh, 116px);
+    margin-top: 0;
+    max-width: min(56%, 640px);
+  }
+
+  .story-horizontal .ribbon-note {
+    position: absolute;
+    right: var(--ribbon-edge);
+    bottom: clamp(84px, 12svh, 120px);
+    text-align: right;
+    margin: 0;
+    font-size: 10px;
+  }
+
+  /* Right-aligned copy scenes (02, 04, 06, Tally, CHRONOS, Capabilities) */
+  .story-horizontal .ribbon-right .ribbon-copy {
+    left: 53.5%;
+    top: 50%;
+    transform: translateY(-48%);
+    width: min(41%, 540px);
+  }
+
+  .story-horizontal .ribbon-right .ribbon-note {
+    left: var(--ribbon-edge);
+    right: auto;
+    text-align: left;
+  }
+
+  /* Lower-left scenes (03 Understand, GraviPop, Bunetto) — anchored cleanly above rail */
+  .story-horizontal .ribbon-lower-left .ribbon-copy,
+  .story-horizontal #understand .ribbon-copy {
+    left: var(--ribbon-edge);
+    top: auto;
+    transform: none;
+    bottom: clamp(82px, 12svh, 122px);
+    width: min(44%, 560px);
+  }
+
+  .story-horizontal .ribbon-lower-left .ribbon-description {
+    font-size: clamp(14px, 1.15vw, 17px);
+    margin-top: 16px;
+    max-width: 500px;
+  }
+
+  .story-horizontal .ribbon-lower-left h2 {
+    font-size: clamp(34px, min(4.7vw, 7.6svh), 78px);
+  }
+
+  /* Upper panoramic scene (05 Deliver the whole loop) */
+  .story-horizontal .ribbon-upper .ribbon-copy {
+    left: var(--ribbon-edge);
+    top: clamp(132px, 19.5svh, 185px);
+    transform: none;
+    width: calc(100% - var(--ribbon-edge) * 2);
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+  }
+
+  .story-horizontal .ribbon-upper .ribbon-description {
+    margin-top: 0;
+    max-width: 460px;
+  }
+
+  .story-horizontal .ribbon-upper h2 {
+    font-size: clamp(36px, min(4.8vw, 7.6svh), 78px);
+  }
+
+  /* Project scenes title sizing */
+  .story-horizontal .ribbon-project h2 {
+    font-size: clamp(38px, min(5.2vw, 8.4svh), 88px);
+    overflow-wrap: break-word;
+  }
+
+  .story-horizontal .ribbon-project[data-project="degree-verification"] h2 {
+    font-size: clamp(32px, min(4.2vw, 7.0svh), 70px);
+  }
+
+  .story-horizontal #skills .ribbon-actions {
+    flex-direction: row;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Contact Footer Scene (14) — collision-proof vertical flex layout */
+  .story-horizontal .ribbon-story .ribbon-panel.ribbon-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(10px, 2svh, 24px);
+    padding: clamp(90px, 12svh, 126px) var(--ribbon-edge) clamp(68px, 9.2svh, 92px);
+    background: linear-gradient(
+      180deg,
+      rgba(8, 9, 12, 0.52) 0%,
+      rgba(8, 9, 12, 0.78) 60%,
+      rgba(8, 9, 12, 0.90) 100%
+    );
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-intro {
+    position: static;
+    display: block;
+    max-width: 52%;
+    padding-bottom: clamp(12px, 2svh, 26px);
+    border-bottom: 1px solid rgba(226, 230, 238, 0.22);
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-intro h2 {
+    font-size: clamp(32px, min(4.5vw, 7.2svh), 74px);
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-intro .line-link {
+    margin-top: clamp(10px, 1.8svh, 20px);
+    padding: 10px 18px;
+    min-height: 44px;
+    color: var(--ribbon-ink);
+    background: rgba(12, 14, 18, 0.72);
+    border: 1px solid rgba(226, 230, 238, 0.32);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details {
+    position: static;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.6fr;
+    gap: clamp(18px, 3vw, 42px);
+    margin: 0;
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details p,
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details a {
+    font-size: clamp(12px, 1.05vw, 16px);
+    color: var(--ribbon-body);
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details .eyebrow {
+    color: var(--ribbon-muted);
+    margin-bottom: 10px;
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    max-width: 280px;
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-wordmark {
+    position: static;
+    font-size: min(10.8vw, 12.2svh);
+    line-height: 0.95;
+    letter-spacing: -0.068em;
+    transform: none;
+    white-space: nowrap;
+    margin: 0;
+    color: var(--ribbon-ink);
+  }
+
+  .story-horizontal .ribbon-story .ribbon-footer .footer-bottom {
+    position: static;
+    margin: 0;
+    color: var(--ribbon-muted);
+  }
+}
+
+/* Short-laptop horizontal tuning (e.g., 1440x650) */
+@media (min-width: 861px) and (max-height: 740px) {
+  .story-horizontal .ribbon-panel .ribbon-caption {
+    top: 82px;
+    font-size: 10px;
+  }
+  .story-horizontal .ribbon-opening .ribbon-copy {
+    top: 118px;
+  }
+  .story-horizontal .ribbon-panel h1 {
+    font-size: min(5.4vw, 8.2svh);
+  }
+  .story-horizontal .ribbon-panel h2,
+  .story-horizontal .ribbon-project h2 {
+    font-size: min(4.4vw, 7.2svh);
+  }
+  .story-horizontal .ribbon-project[data-project="degree-verification"] h2 {
+    font-size: min(3.8vw, 6.2svh);
+  }
+  .story-horizontal .ribbon-panel .ribbon-description {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-top: 12px;
+  }
+  .story-horizontal .ribbon-tools {
+    margin-top: 10px;
+    font-size: 9.5px;
+  }
+  .story-horizontal .ribbon-actions {
+    margin-top: 14px;
+    gap: 10px 14px;
+  }
+  .story-horizontal .ribbon-link {
+    min-height: 44px;
+    padding: 9px 16px;
+    font-size: 11px;
+  }
+  .story-horizontal .ribbon-opening-actions {
+    bottom: 72px;
+  }
+  .story-horizontal .ribbon-opening-actions a:first-child {
+    padding: 10px 18px;
+  }
+  .story-horizontal .ribbon-lower-left .ribbon-copy,
+  .story-horizontal #understand .ribbon-copy {
+    bottom: 72px;
+  }
+  .story-horizontal .ribbon-upper .ribbon-copy {
+    top: 116px;
+  }
+  .story-horizontal .ribbon-story .ribbon-panel.ribbon-footer {
+    padding-top: 80px;
+    padding-bottom: 64px;
+    gap: 8px;
+  }
+  .story-horizontal .ribbon-story .ribbon-footer .footer-intro h2 {
+    font-size: min(4vw, 6.4svh);
+  }
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details p,
+  .story-horizontal .ribbon-story .ribbon-footer .footer-details a {
+    font-size: 12px;
+  }
+  .story-horizontal .ribbon-story .ribbon-footer .footer-wordmark {
+    font-size: 10.5svh;
+  }
+}
+
+/* Compact desktop width tuning (e.g., 1024x768) */
+@media (min-width: 861px) and (max-width: 1160px) {
+  .ribbon-story {
+    --ribbon-edge: 36px;
+  }
+  .story-horizontal .ribbon-panel .ribbon-copy,
+  .story-horizontal .ribbon-opening .ribbon-copy {
+    width: 45%;
+  }
+  .story-horizontal .ribbon-right .ribbon-copy {
+    left: 52.5%;
+    width: 43%;
+  }
+  .story-horizontal .ribbon-right .ribbon-caption {
+    left: 52.5%;
+  }
+  .story-horizontal .ribbon-panel .ribbon-description {
+    font-size: 14px;
+  }
+  .story-horizontal .ribbon-opening-actions {
+    max-width: 60%;
+  }
+}
+
 .ribbon-panel:focus {
   outline: none;
 }
+
 .ribbon-panel:focus-visible {
-  outline: 1px solid #777;
+  outline: 2px solid var(--ribbon-ink);
   outline-offset: -4px;
 }
-@media (min-width: 768px) and (max-height: 740px) {
-  .story-horizontal .ribbon-panel .ribbon-caption {
-    top: 19%;
-    font-size: 9px;
+
+/* ==========================================================================
+   Dedicated Vertical Editorial Layout (Mobile & Tablet <= 860px)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .ribbon-backdrops,
+  .ribbon-filament,
+  .ribbon-stage {
+    display: none !important;
   }
-  .story-horizontal .ribbon-opening .ribbon-copy {
-    top: 30%;
+
+  .ribbon-story {
+    --ribbon-edge: clamp(18px, 5vw, 44px);
   }
-  .story-horizontal .ribbon-panel h1 {
-    font-size: 9svh;
-  }
-  .story-horizontal .ribbon-panel h2 {
-    font-size: min(5vw, 8svh);
-  }
-  .story-horizontal .ribbon-panel .ribbon-description {
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 16px;
-  }
-  .story-horizontal .ribbon-actions {
-    margin-top: 12px;
-    gap: 4px;
-  }
-  .story-horizontal .ribbon-link {
-    font-size: 11px;
-    padding: 8px 0;
-  }
-  .story-horizontal .ribbon-opening-actions a:first-child {
-    padding: 12px 18px;
-  }
-  .story-horizontal .ribbon-opening-actions {
-    bottom: 13%;
-  }
-  .story-horizontal .ribbon-lower-left .ribbon-copy {
-    top: 43%;
-  }
-  .story-horizontal .ribbon-footer .footer-details {
-    top: 52%;
-  }
-  .story-horizontal .ribbon-footer .footer-details p,
-  .story-horizontal .ribbon-footer .footer-details a {
-    font-size: 11px;
-  }
-  .story-horizontal .ribbon-footer .footer-bottom {
-    bottom: 10%;
-    font-size: 9px;
-  }
-  .story-horizontal .ribbon-footer .footer-wordmark {
-    top: 70%;
-    font-size: 14svh;
-  }
-}
-@media (max-width: 767px) {
+
   .ribbon-story .ribbon-panel {
     display: flex;
     flex-direction: column;
-    padding: 130px 24px 100px;
+    justify-content: center;
+    padding: clamp(92px, 14vw, 120px) var(--ribbon-edge) clamp(48px, 9vw, 72px);
+    min-height: auto;
+    border-bottom: 1px solid rgba(226, 230, 238, 0.12);
+    max-width: 100%;
+  }
+
+  .ribbon-story .ribbon-panel.ribbon-opening {
     min-height: 100svh;
+    padding-top: 108px;
+    padding-bottom: 84px;
   }
+
   .ribbon-panel .ribbon-caption {
-    font-size: 9px;
-    margin: 0 0 34px;
+    font-size: 10px;
+    margin: 0 0 18px;
+    letter-spacing: 0.09em;
   }
-  .ribbon-panel h1,
+
+  .ribbon-panel .ribbon-copy {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.62) 0%,
+      rgba(10, 12, 16, 0.78) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(226, 230, 238, 0.12);
+    border-radius: 14px;
+    padding: clamp(20px, 5vw, 32px);
+    max-width: 720px;
+    width: 100%;
+  }
+
+  .ribbon-opening .ribbon-copy {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.44) 0%,
+      rgba(10, 12, 16, 0.68) 100%
+    );
+  }
+
+  .ribbon-panel h1 {
+    font-size: clamp(34px, 10vw, 66px);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+  }
+
   .ribbon-panel h2 {
-    font-size: clamp(35px, 10.6vw, 70px);
-    line-height: 1.12;
+    font-size: clamp(30px, 8.6vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    overflow-wrap: break-word;
   }
+
+  .ribbon-project[data-project="degree-verification"] h2 {
+    font-size: clamp(28px, 8.2vw, 52px);
+  }
+
   .ribbon-panel .ribbon-description {
-    font-size: 14px;
-    margin-top: 25px;
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.68;
+    margin-top: 16px;
+    max-width: 100%;
   }
-  .ribbon-mobile-space {
-    flex: none;
-    height: clamp(200px, 30svh, 280px);
-    margin: 15px -10px;
+
+  .ribbon-tools {
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.6;
   }
-  .ribbon-opening-actions {
-    align-items: flex-start;
+
+  .ribbon-actions {
     flex-direction: column;
+    align-items: stretch;
     gap: 12px;
+    margin-top: 20px;
   }
+
+  .ribbon-link {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 11.5px;
+  }
+
+  .ribbon-opening-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 22px;
+    max-width: 720px;
+    width: 100%;
+  }
+
   .ribbon-opening-actions .ribbon-link {
-    font-size: 11px;
+    width: 100%;
   }
+
   .ribbon-note {
-    font-size: 9px;
+    font-size: 10px;
+    margin-top: 22px;
   }
+
+  .project-visual-card {
+    margin: 0 0 18px;
+  }
+
+  /* Mobile Footer polish */
+  .ribbon-story .ribbon-panel.ribbon-footer {
+    padding-bottom: 100px;
+    border-bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.56) 0%,
+      rgba(8, 9, 12, 0.88) 100%
+    );
+  }
+
   .ribbon-footer .footer-intro {
     display: block;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(226, 230, 238, 0.2);
   }
+
   .ribbon-footer .footer-intro h2 {
-    font-size: clamp(35px, 10.6vw, 70px);
+    font-size: clamp(32px, 9.5vw, 58px);
   }
+
+  .ribbon-footer .footer-intro .line-link {
+    margin-top: 22px;
+    width: 100%;
+    max-width: 340px;
+    padding: 12px 18px;
+    min-height: 48px;
+    color: var(--ribbon-ink);
+    background: rgba(12, 14, 18, 0.74);
+    border: 1px solid rgba(226, 230, 238, 0.28);
+    border-radius: 6px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+
   .ribbon-footer .footer-details {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
-    margin: 20px 0;
+    gap: 24px;
+    margin: 28px 0;
   }
+
+  .ribbon-footer .footer-details p,
+  .ribbon-footer .footer-details a {
+    color: var(--ribbon-body);
+  }
+
   .ribbon-footer .footer-details nav {
     display: flex;
-    gap: 16px;
+    gap: 12px 20px;
     flex-wrap: wrap;
   }
+
+  .ribbon-footer .footer-details nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .ribbon-footer .footer-wordmark {
-    font-size: 14vw;
+    font-size: clamp(32px, 11.4vw, 84px);
     white-space: nowrap;
     letter-spacing: -0.06em;
-    line-height: 1.2;
-    margin: 30px 0;
+    line-height: 1.1;
+    margin: 22px 0 24px;
+    max-width: 100%;
+    overflow: hidden;
   }
+
   .ribbon-footer .footer-bottom {
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 14px 20px;
     font-size: 10px;
+    color: var(--ribbon-muted);
   }
 }
+
+/* Extra-narrow mobile (320px) */
+@media (max-width: 360px) {
+  .ribbon-story {
+    --ribbon-edge: 16px;
+  }
+  .ribbon-panel h1 {
+    font-size: 31px;
+  }
+  .ribbon-panel h2,
+  .ribbon-project[data-project="degree-verification"] h2 {
+    font-size: 27px;
+  }
+  .ribbon-panel .ribbon-copy {
+    padding: 18px;
+  }
+  .ribbon-footer .footer-wordmark {
+    font-size: 32px;
+  }
+}
+
+/* ==========================================================================
+   Reduced-Motion Vertical Desktop Flow (when visitor disables animations on desktop)
+   ========================================================================== */
 .motion-reduced .ribbon-panel {
   opacity: 1 !important;
   transform: none !important;
+  pointer-events: auto !important;
 }
-.motion-reduced .ribbon-mobile-space {
-  height: 25px;
-}
-.motion-reduced .ribbon-panel h1,
-.motion-reduced .ribbon-panel h2 {
-  font-size: clamp(36px, 6vw, 90px);
-  max-width: 900px;
-}
-.motion-reduced .ribbon-panel .ribbon-copy {
-  max-width: 900px;
-}
-.motion-reduced .ribbon-opening-actions {
-  margin-top: 32px;
+
+@media (min-width: 861px) {
+  .motion-reduced .ribbon-story .ribbon-panel {
+    padding: 120px var(--ribbon-edge) 80px;
+    border-bottom: 1px solid rgba(226, 230, 238, 0.12);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  .motion-reduced .ribbon-story .ribbon-panel.ribbon-project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .motion-reduced .ribbon-project .ribbon-caption {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .motion-reduced .ribbon-project .project-visual-card {
+    order: 2;
+    margin: 0;
+  }
+  .motion-reduced .ribbon-project .ribbon-copy {
+    order: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.54) 0%,
+      rgba(10, 12, 16, 0.72) 100%
+    );
+    border: 1px solid rgba(226, 230, 238, 0.12);
+    border-radius: 14px;
+    padding: 36px;
+  }
+  .motion-reduced .ribbon-panel h1,
+  .motion-reduced .ribbon-panel h2 {
+    font-size: clamp(38px, 5.2vw, 78px);
+    max-width: 880px;
+  }
+  .motion-reduced .ribbon-panel .ribbon-copy {
+    max-width: 820px;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.54) 0%,
+      rgba(10, 12, 16, 0.72) 100%
+    );
+    border: 1px solid rgba(226, 230, 238, 0.12);
+    border-radius: 14px;
+    padding: 36px;
+  }
+  .motion-reduced .ribbon-opening-actions {
+    margin-top: 32px;
+  }
 }

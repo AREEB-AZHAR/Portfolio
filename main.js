@@ -78,12 +78,16 @@ function queueSculptures() {
       else loadVisibleSculptures();
     }, 450);
 }
+const allowHorizontal = () => innerWidth > 860;
+let lastAllowHorizontal = allowHorizontal();
 function setMotion(value, preserve = true) {
   reduced = value !== "full";
-  story?.setEnabled(!reduced, preserve);
+  const horizontalAllowed = !reduced && allowHorizontal();
+  lastAllowHorizontal = allowHorizontal();
+  story?.setEnabled(horizontalAllowed, preserve);
   root.classList.toggle(
     "story-horizontal",
-    !reduced && Boolean(story?.isHorizontal()),
+    horizontalAllowed && Boolean(story?.isHorizontal()),
   );
   root.classList.toggle("motion-reduced", reduced);
   root.classList.toggle("motion-full", !reduced);
@@ -246,7 +250,18 @@ window.addEventListener(
   },
   { passive: true },
 );
-window.addEventListener("resize", schedule, { passive: true });
+window.addEventListener(
+  "resize",
+  () => {
+    const nextAllow = allowHorizontal();
+    if (nextAllow !== lastAllowHorizontal) {
+      setMotion(reduced ? "reduced" : "full", true);
+    } else {
+      schedule();
+    }
+  },
+  { passive: true },
+);
 setMotion(reduced ? "reduced" : "full", false);
 const embeddedPreview = new URLSearchParams(location.search).get("preview") === "1";
 if (!sessionChoice && !embeddedPreview) {

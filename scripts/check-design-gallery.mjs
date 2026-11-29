@@ -51,6 +51,14 @@ assert.match(rootGallery3d, /createDichroicMaterial/);
 assert.match(rootGallery3d, /createVolumetricRayMaterial/);
 assert.doesNotMatch(rootGallery3d, /btn-toggle-palette/);
 assert.match(rootGallery3d, /const isLocalHost =/);
+assert.match(rootGallery3d, /if \(!isLocalHost\) return;/);
+assert.match(rootGallery3d, /if \(editBtn\) editBtn\.remove\(\);/);
+assert.match(rootGallery3d, /if \(editForm\) editForm\.remove\(\);/);
+assert.match(rootGallery3d, /id="btn-marble-theme"/);
+assert.match(rootGallery3d, /id="theme-popover"/);
+assert.match(rootGallery3d, /const themeTextureCache =/);
+assert.match(rootGallery3d, /portfolio_gallery_theme_v1/);
+assert.doesNotMatch(rootGallery3d, /themeBtnEl\.remove\(\)/);
 await access(resolve(root, "public/textures/rose-agate-gold.jpg"));
 await access(resolve(root, "public/textures/rose-gold-silk.jpg"));
 assert.match(rootGallery3d, /\.\/portfolio\/\?preview=1/);
@@ -65,16 +73,70 @@ assert.match(rootGallery3d, /const forwardVec = new THREE\.Vector3\(\)/);
 assert.match(rootGallery3d, /visibilitychange/);
 assert.match(gallery3dTemplate, /export const gallery3d/);
 
-// Validate inline JS syntax of generated 3D gallery
+const marbleThemes = [
+  "rose-agate",
+  "prismatic",
+  "white-calacatta",
+  "obsidian-noir",
+  "emerald-malachite",
+  "sapphire-lapis",
+  "nero-marquina",
+  "amethyst-pearl",
+];
+for (const themeId of marbleThemes) {
+  assert(
+    rootGallery3d.includes(`'${themeId}'`),
+    `3D gallery is missing marble theme ${themeId}`,
+  );
+  assert(
+    rootGallery3d.includes(`data-theme="${themeId}"`) || themeId === "rose-agate",
+    `3D gallery CSS is missing data-theme="${themeId}"`,
+  );
+  assert(
+    gallery2d.includes(`data-theme-pill="${themeId}"`),
+    `2D /editions/ gallery is missing theme pill for ${themeId}`,
+  );
+}
+
+// Validate inline JS syntax of generated 3D gallery and 2D editions gallery
 const inlineScript = rootGallery3d.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert(inlineScript, "3D gallery root is missing its inline script");
 new Function(inlineScript[1]);
 
+const editionsScripts = [...gallery2d.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert(editionsScripts.length >= 2, "2D /editions/ gallery is missing its theme sync scripts");
+for (const [, code] of editionsScripts) new Function(code);
+
 // Validate preserved 2D five-edition gallery at /editions/
 assert.equal((gallery2d.match(/class="edition(?: edition-current)?"/g) || []).length, 5);
 assert.equal((gallery2d.match(/class="edition-action"/g) || []).length, 5);
+assert.match(gallery2d, /portfolio_gallery_theme_v1/);
+assert.match(gallery2d, /addEventListener\('storage'/);
 assert.match(gallery2d, /These are the actual designs from that journey—not motion presets/);
 assert.match(currentHome, /id="animation-gate"/);
+assert.match(currentHome, /class="fluid-curtain-host"/);
+assert.match(currentHome, /class="ribbon-backdrops"/);
+for (const slug of [
+  "rustbot",
+  "tally",
+  "gravipop",
+  "degree-verification",
+  "chronos",
+  "bunetto",
+]) {
+  assert(
+    currentHome.includes(`data-backdrop-project="${slug}"`),
+    `/portfolio/ is missing project backdrop for ${slug}`,
+  );
+}
+const fluidCurtainSrc = await read("src/fluid-curtain.js");
+assert.match(fluidCurtainSrc, /const MAX_RIPPLES = 16/);
+assert.match(fluidCurtainSrc, /document\.hidden/);
+assert.match(fluidCurtainSrc, /getContext\("2d"\)/);
+const ribbonSrc = await read("src/motion-study/ribbon.js");
+assert.match(ribbonSrc, /getMaxAnisotropy\(\)/);
+assert.match(ribbonSrc, /import\.meta\.env\.BASE_URL/);
+assert.doesNotMatch(ribbonSrc, /import\.meta\.env\?\.BASE_URL/);
 assert.match(await read("main.js"), /embeddedPreview/);
 assert.match(archiveBuilder, /16fbb13/);
 assert.match(archiveBuilder, /425829f/);

@@ -14,6 +14,358 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #1b0f14;
+      --ink: #fdf5f6;
+      --ink-soft: rgba(253, 232, 236, 0.80);
+      --ink-muted: rgba(244, 206, 214, 0.68);
+      --accent: #f3c969;
+      --accent-2: #f6b8c0;
+      --accent-bg: rgba(243, 201, 105, 0.18);
+      --accent-border: rgba(243, 201, 105, 0.58);
+      --glass-panel-bg: rgba(24, 12, 18, 0.86);
+      --glass-pill-bg: rgba(26, 13, 19, 0.84);
+      --glass-border: rgba(248, 206, 212, 0.24);
+      --glass-inset: rgba(255, 232, 224, 0.14);
+      --glass-shadow: rgba(34, 12, 20, 0.34);
+      --gradient-text: linear-gradient(95deg, #ffe8ec 0%, #f6b8c0 34%, #f3c969 70%, #fff0c8 100%);
+      --cta-bg: linear-gradient(100deg, #fce2e5 0%, #f3b8c0 36%, #efc17a 72%, #f8d98a 100%);
+      --cta-ink: #210e15;
+      --cta-shadow: 0 0 36px rgba(243, 196, 118, 0.45), 0 8px 24px rgba(199, 119, 126, 0.28);
+      --border-glow: linear-gradient(120deg, rgba(252,216,222,0.72), rgba(243,201,105,0.78), rgba(226,144,158,0.68), rgba(255,234,186,0.72));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 56%, rgba(42, 16, 26, 0.30) 100%);
+      --grain-dot: rgba(90, 45, 58, 0.40);
+      --letterbox-bg: #140a0e;
+      --letterbox-top: rgba(243, 201, 105, 0.38);
+      --letterbox-bottom: rgba(244, 179, 188, 0.38);
+      --splash-grad: linear-gradient(180deg, rgba(31, 14, 21, 0.72) 0%, rgba(42, 20, 29, 0.42) 50%, rgba(24, 11, 16, 0.80) 100%);
+      --reticle-ring: rgba(42, 16, 26, 0.82);
+      --reticle-halo: rgba(255, 245, 240, 0.85);
+      --reticle-locked-ring: #c98830;
+      --reticle-locked-halo: rgba(28, 12, 18, 0.60);
+      --reticle-active-ring: #f3c969;
+      --reticle-active-fill: rgba(243, 184, 192, 0.34);
+      --reticle-active-glow: 0 0 16px rgba(243, 201, 105, 0.72), 0 0 8px rgba(199, 119, 126, 0.55);
+      --modal-backdrop: rgba(24, 10, 16, 0.78);
+      --modal-card-bg: rgba(22, 12, 17, 0.96);
+      --modal-card-border: rgba(246, 184, 192, 0.24);
+      --modal-bar-bg: #1e1017;
+      --modal-accent-bar: linear-gradient(90deg, #f9d5da 0%, #e79ba8 30%, #f3c969 62%, #ffe9b8 84%, #d98c9a 100%);
+      --dpad-active-bg: rgba(243, 201, 105, 0.30);
+      --dpad-active-border: rgba(243, 201, 105, 0.78);
+      --dpad-active-ink: #ffe8a3;
+      --scroll-thumb: rgba(246, 184, 192, 0.30);
+      --swatch-orb: linear-gradient(135deg, #ffe8ec 0%, #f3b8c0 45%, #f3c969 100%);
+    }
+
+    :root[data-theme="prismatic"] {
+      --bg: #0d0c18;
+      --ink: #f8f7ff;
+      --ink-soft: rgba(235, 232, 255, 0.86);
+      --ink-muted: rgba(196, 190, 232, 0.74);
+      --accent: #00f5ff;
+      --accent-2: #ff2e93;
+      --accent-bg: rgba(0, 245, 255, 0.16);
+      --accent-border: rgba(0, 245, 255, 0.62);
+      --glass-panel-bg: rgba(11, 8, 24, 0.86);
+      --glass-pill-bg: rgba(13, 9, 28, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.20);
+      --glass-inset: rgba(255, 255, 255, 0.14);
+      --glass-shadow: rgba(6, 3, 18, 0.54);
+      --gradient-text: linear-gradient(95deg, #00f5ff 0%, #c084fc 32%, #ff2e93 66%, #ffd166 100%);
+      --cta-bg: linear-gradient(100deg, #00f5ff 0%, #8b5cf6 34%, #ff2e93 68%, #ffd166 100%);
+      --cta-ink: #090514;
+      --cta-shadow: 0 0 40px rgba(255, 46, 147, 0.50), 0 8px 26px rgba(0, 245, 255, 0.32);
+      --border-glow: linear-gradient(120deg, rgba(0,245,255,0.85), rgba(168,85,247,0.85), rgba(255,46,147,0.85), rgba(255,209,102,0.85));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 52%, rgba(9, 5, 22, 0.56) 100%);
+      --grain-dot: rgba(255, 255, 255, 0.52);
+      --letterbox-bg: #06040e;
+      --letterbox-top: rgba(255, 46, 147, 0.58);
+      --letterbox-bottom: rgba(0, 229, 255, 0.58);
+      --splash-grad: linear-gradient(180deg, rgba(11, 7, 26, 0.76) 0%, rgba(19, 10, 42, 0.48) 50%, rgba(7, 4, 18, 0.84) 100%);
+      --reticle-ring: rgba(255, 255, 255, 0.88);
+      --reticle-halo: rgba(0, 245, 255, 0.65);
+      --reticle-locked-ring: #00f5ff;
+      --reticle-locked-halo: rgba(255, 46, 147, 0.74);
+      --reticle-active-ring: #ffd166;
+      --reticle-active-fill: rgba(255, 46, 147, 0.34);
+      --reticle-active-glow: 0 0 18px rgba(0, 245, 255, 0.85), 0 0 10px rgba(255, 46, 147, 0.75);
+      --modal-backdrop: rgba(8, 5, 20, 0.80);
+      --modal-card-bg: rgba(12, 9, 26, 0.96);
+      --modal-card-border: rgba(192, 132, 252, 0.32);
+      --modal-bar-bg: #120d26;
+      --modal-accent-bar: linear-gradient(90deg, #00f5a0 0%, #00e5ff 26%, #a855f7 52%, #ff2e93 78%, #ffd166 100%);
+      --dpad-active-bg: rgba(0, 245, 255, 0.28);
+      --dpad-active-border: rgba(0, 245, 255, 0.80);
+      --dpad-active-ink: #b3fbff;
+      --scroll-thumb: rgba(192, 132, 252, 0.34);
+      --swatch-orb: conic-gradient(from 45deg, #00f5ff, #a855f7, #ff2e93, #ffd166, #00f5a0, #00f5ff);
+    }
+
+    :root[data-theme="white-calacatta"] {
+      --bg: #0d0f15;
+      --ink: #f8f7f3;
+      --ink-soft: rgba(242, 239, 232, 0.84);
+      --ink-muted: rgba(210, 206, 196, 0.72);
+      --accent: #f0c97d;
+      --accent-2: #e5e1d8;
+      --accent-bg: rgba(240, 201, 125, 0.18);
+      --accent-border: rgba(240, 201, 125, 0.62);
+      --glass-panel-bg: rgba(14, 16, 22, 0.86);
+      --glass-pill-bg: rgba(16, 18, 26, 0.84);
+      --glass-border: rgba(240, 201, 125, 0.28);
+      --glass-inset: rgba(255, 250, 240, 0.14);
+      --glass-shadow: rgba(10, 12, 18, 0.32);
+      --gradient-text: linear-gradient(95deg, #ffffff 0%, #ede8dc 38%, #f0c97d 74%, #fff2cc 100%);
+      --cta-bg: linear-gradient(100deg, #faf7f0 0%, #efe2c0 48%, #e4be70 100%);
+      --cta-ink: #12141b;
+      --cta-shadow: 0 0 32px rgba(240, 201, 125, 0.40), 0 8px 22px rgba(12, 14, 20, 0.28);
+      --border-glow: linear-gradient(120deg, rgba(255,255,255,0.62), rgba(226,188,114,0.82), rgba(212,208,198,0.62), rgba(245,216,148,0.75));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 56%, rgba(16, 18, 24, 0.28) 100%);
+      --grain-dot: rgba(30, 30, 35, 0.45);
+      --letterbox-bg: #07080c;
+      --letterbox-top: rgba(226, 188, 114, 0.42);
+      --letterbox-bottom: rgba(226, 188, 114, 0.42);
+      --splash-grad: linear-gradient(180deg, rgba(14, 16, 22, 0.72) 0%, rgba(22, 24, 30, 0.44) 50%, rgba(10, 12, 18, 0.82) 100%);
+      --reticle-ring: rgba(20, 22, 30, 0.84);
+      --reticle-halo: rgba(255, 255, 255, 0.82);
+      --reticle-locked-ring: #b88628;
+      --reticle-locked-halo: rgba(12, 14, 20, 0.62);
+      --reticle-active-ring: #d4a348;
+      --reticle-active-fill: rgba(240, 201, 125, 0.30);
+      --reticle-active-glow: 0 0 14px rgba(212, 163, 72, 0.65);
+      --modal-backdrop: rgba(10, 12, 18, 0.78);
+      --modal-card-bg: rgba(14, 16, 22, 0.96);
+      --modal-card-border: rgba(240, 201, 125, 0.26);
+      --modal-bar-bg: #151822;
+      --modal-accent-bar: linear-gradient(90deg, #f8f6f0 0%, #d4d0c5 32%, #e2bc72 68%, #fff1cc 100%);
+      --dpad-active-bg: rgba(240, 201, 125, 0.28);
+      --dpad-active-border: rgba(240, 201, 125, 0.78);
+      --dpad-active-ink: #fff0c4;
+      --scroll-thumb: rgba(240, 201, 125, 0.32);
+      --swatch-orb: linear-gradient(135deg, #ffffff 0%, #eae6dd 52%, #dfb96c 100%);
+    }
+
+    :root[data-theme="obsidian-noir"] {
+      --bg: #07090f;
+      --ink: #f4f6fa;
+      --ink-soft: rgba(218, 226, 240, 0.82);
+      --ink-muted: rgba(154, 168, 192, 0.76);
+      --accent: #f0c97d;
+      --accent-2: #8db9ff;
+      --accent-bg: rgba(240, 201, 125, 0.16);
+      --accent-border: rgba(240, 201, 125, 0.56);
+      --glass-panel-bg: rgba(9, 12, 20, 0.88);
+      --glass-pill-bg: rgba(12, 15, 24, 0.86);
+      --glass-border: rgba(240, 201, 125, 0.24);
+      --glass-inset: rgba(190, 210, 255, 0.10);
+      --glass-shadow: rgba(0, 0, 0, 0.56);
+      --gradient-text: linear-gradient(95deg, #f8fafc 0%, #cbd5e1 32%, #f0c97d 72%, #ffe7b0 100%);
+      --cta-bg: linear-gradient(100deg, #f5dca0 0%, #e4bd6d 52%, #c99d4a 100%);
+      --cta-ink: #0a0c12;
+      --cta-shadow: 0 0 34px rgba(240, 201, 125, 0.38), 0 8px 24px rgba(0, 0, 0, 0.45);
+      --border-glow: linear-gradient(120deg, rgba(141,185,255,0.52), rgba(240,201,125,0.78), rgba(148,163,184,0.45), rgba(240,201,125,0.72));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 50%, rgba(4, 6, 12, 0.62) 100%);
+      --grain-dot: rgba(200, 215, 255, 0.38);
+      --letterbox-bg: #040509;
+      --letterbox-top: rgba(240, 201, 125, 0.36);
+      --letterbox-bottom: rgba(141, 185, 255, 0.36);
+      --splash-grad: linear-gradient(180deg, rgba(7, 9, 15, 0.78) 0%, rgba(12, 16, 26, 0.52) 50%, rgba(5, 7, 12, 0.86) 100%);
+      --reticle-ring: rgba(248, 250, 252, 0.86);
+      --reticle-halo: rgba(7, 9, 15, 0.75);
+      --reticle-locked-ring: #f0c97d;
+      --reticle-locked-halo: rgba(7, 9, 15, 0.80);
+      --reticle-active-ring: #f7dca3;
+      --reticle-active-fill: rgba(240, 201, 125, 0.32);
+      --reticle-active-glow: 0 0 16px rgba(240, 201, 125, 0.75);
+      --modal-backdrop: rgba(4, 6, 12, 0.84);
+      --modal-card-bg: rgba(10, 13, 20, 0.97);
+      --modal-card-border: rgba(240, 201, 125, 0.24);
+      --modal-bar-bg: #10141f;
+      --modal-accent-bar: linear-gradient(90deg, #64748b 0%, #8db9ff 30%, #f0c97d 68%, #fff1c9 100%);
+      --dpad-active-bg: rgba(240, 201, 125, 0.28);
+      --dpad-active-border: rgba(240, 201, 125, 0.76);
+      --dpad-active-ink: #ffe9b3;
+      --scroll-thumb: rgba(240, 201, 125, 0.30);
+      --swatch-orb: linear-gradient(135deg, #1b2232 0%, #0d1018 52%, #d8b268 100%);
+    }
+
+    :root[data-theme="emerald-malachite"] {
+      --bg: #051611;
+      --ink: #f2fff9;
+      --ink-soft: rgba(214, 248, 232, 0.84);
+      --ink-muted: rgba(154, 212, 186, 0.74);
+      --accent: #ecc264;
+      --accent-2: #52e0a5;
+      --accent-bg: rgba(236, 194, 100, 0.18);
+      --accent-border: rgba(236, 194, 100, 0.60);
+      --glass-panel-bg: rgba(6, 24, 18, 0.88);
+      --glass-pill-bg: rgba(8, 28, 21, 0.86);
+      --glass-border: rgba(94, 224, 168, 0.26);
+      --glass-inset: rgba(214, 255, 235, 0.12);
+      --glass-shadow: rgba(2, 14, 10, 0.54);
+      --gradient-text: linear-gradient(95deg, #c9ffe6 0%, #5ee0a8 34%, #ecc264 72%, #fff0bd 100%);
+      --cta-bg: linear-gradient(100deg, #d7ffe9 0%, #5ce0a8 34%, #e8be60 72%, #f9df94 100%);
+      --cta-ink: #051a13;
+      --cta-shadow: 0 0 36px rgba(236, 194, 100, 0.42), 0 8px 24px rgba(18, 120, 82, 0.36);
+      --border-glow: linear-gradient(120deg, rgba(82,224,165,0.75), rgba(236,194,100,0.82), rgba(26,148,104,0.70), rgba(255,236,174,0.76));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 52%, rgba(3, 18, 13, 0.56) 100%);
+      --grain-dot: rgba(180, 255, 220, 0.32);
+      --letterbox-bg: #03100c;
+      --letterbox-top: rgba(236, 194, 100, 0.45);
+      --letterbox-bottom: rgba(82, 224, 165, 0.45);
+      --splash-grad: linear-gradient(180deg, rgba(4, 20, 15, 0.76) 0%, rgba(8, 34, 25, 0.48) 50%, rgba(3, 14, 10, 0.86) 100%);
+      --reticle-ring: rgba(238, 255, 246, 0.88);
+      --reticle-halo: rgba(4, 22, 16, 0.78);
+      --reticle-locked-ring: #ecc264;
+      --reticle-locked-halo: rgba(4, 22, 16, 0.82);
+      --reticle-active-ring: #52e0a5;
+      --reticle-active-fill: rgba(236, 194, 100, 0.32);
+      --reticle-active-glow: 0 0 16px rgba(236, 194, 100, 0.78), 0 0 10px rgba(82, 224, 165, 0.65);
+      --modal-backdrop: rgba(3, 14, 10, 0.82);
+      --modal-card-bg: rgba(7, 22, 17, 0.97);
+      --modal-card-border: rgba(82, 224, 165, 0.26);
+      --modal-bar-bg: #0b241b;
+      --modal-accent-bar: linear-gradient(90deg, #1b8c63 0%, #52e0a5 32%, #ecc264 68%, #fff0bd 100%);
+      --dpad-active-bg: rgba(236, 194, 100, 0.28);
+      --dpad-active-border: rgba(236, 194, 100, 0.80);
+      --dpad-active-ink: #fff0bd;
+      --scroll-thumb: rgba(82, 224, 165, 0.32);
+      --swatch-orb: linear-gradient(135deg, #0b4a35 0%, #249e70 48%, #ecc264 100%);
+    }
+
+    :root[data-theme="sapphire-lapis"] {
+      --bg: #071128;
+      --ink: #f4f8ff;
+      --ink-soft: rgba(218, 234, 255, 0.86);
+      --ink-muted: rgba(164, 194, 236, 0.76);
+      --accent: #dceaff;
+      --accent-2: #6eb3ff;
+      --accent-bg: rgba(110, 179, 255, 0.20);
+      --accent-border: rgba(186, 218, 255, 0.62);
+      --glass-panel-bg: rgba(8, 17, 40, 0.88);
+      --glass-pill-bg: rgba(10, 21, 48, 0.86);
+      --glass-border: rgba(168, 206, 255, 0.26);
+      --glass-inset: rgba(226, 240, 255, 0.14);
+      --glass-shadow: rgba(3, 8, 24, 0.56);
+      --gradient-text: linear-gradient(95deg, #ffffff 0%, #cfe4ff 36%, #7cb8ff 70%, #eef6ff 100%);
+      --cta-bg: linear-gradient(100deg, #ffffff 0%, #d4e6ff 42%, #82bcff 78%, #eaf4ff 100%);
+      --cta-ink: #07122b;
+      --cta-shadow: 0 0 36px rgba(110, 179, 255, 0.45), 0 8px 24px rgba(16, 48, 120, 0.40);
+      --border-glow: linear-gradient(120deg, rgba(224,238,255,0.82), rgba(110,179,255,0.80), rgba(52,108,218,0.72), rgba(240,248,255,0.82));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 52%, rgba(4, 10, 28, 0.56) 100%);
+      --grain-dot: rgba(210, 230, 255, 0.35);
+      --letterbox-bg: #040917;
+      --letterbox-top: rgba(186, 218, 255, 0.46);
+      --letterbox-bottom: rgba(110, 179, 255, 0.46);
+      --splash-grad: linear-gradient(180deg, rgba(6, 14, 34, 0.76) 0%, rgba(12, 28, 66, 0.48) 50%, rgba(4, 10, 24, 0.86) 100%);
+      --reticle-ring: rgba(242, 248, 255, 0.88);
+      --reticle-halo: rgba(5, 12, 32, 0.80);
+      --reticle-locked-ring: #9bcaff;
+      --reticle-locked-halo: rgba(5, 12, 32, 0.82);
+      --reticle-active-ring: #ffffff;
+      --reticle-active-fill: rgba(110, 179, 255, 0.34);
+      --reticle-active-glow: 0 0 18px rgba(150, 206, 255, 0.82), 0 0 10px rgba(255, 255, 255, 0.65);
+      --modal-backdrop: rgba(4, 9, 24, 0.82);
+      --modal-card-bg: rgba(9, 18, 40, 0.97);
+      --modal-card-border: rgba(168, 206, 255, 0.28);
+      --modal-bar-bg: #0e1c3f;
+      --modal-accent-bar: linear-gradient(90deg, #275ec2 0%, #7cb8ff 36%, #e4f0ff 68%, #9ac6ff 100%);
+      --dpad-active-bg: rgba(110, 179, 255, 0.30);
+      --dpad-active-border: rgba(186, 218, 255, 0.82);
+      --dpad-active-ink: #ffffff;
+      --scroll-thumb: rgba(146, 194, 255, 0.34);
+      --swatch-orb: linear-gradient(135deg, #0d2666 0%, #2b64cf 50%, #e4f0ff 100%);
+    }
+
+    :root[data-theme="nero-marquina"] {
+      --bg: #060608;
+      --ink: #faf8f2;
+      --ink-soft: rgba(238, 232, 218, 0.84);
+      --ink-muted: rgba(188, 176, 152, 0.74);
+      --accent: #f6cb61;
+      --accent-2: #fff2c6;
+      --accent-bg: rgba(246, 203, 97, 0.18);
+      --accent-border: rgba(246, 203, 97, 0.65);
+      --glass-panel-bg: rgba(10, 10, 13, 0.90);
+      --glass-pill-bg: rgba(12, 12, 16, 0.88);
+      --glass-border: rgba(246, 203, 97, 0.28);
+      --glass-inset: rgba(255, 238, 190, 0.12);
+      --glass-shadow: rgba(0, 0, 0, 0.66);
+      --gradient-text: linear-gradient(95deg, #fff8e2 0%, #f6cb61 45%, #d69c2e 78%, #fff0bd 100%);
+      --cta-bg: linear-gradient(100deg, #fff2c2 0%, #f5cb62 46%, #d4982a 100%);
+      --cta-ink: #090806;
+      --cta-shadow: 0 0 38px rgba(246, 203, 97, 0.46), 0 8px 24px rgba(0, 0, 0, 0.55);
+      --border-glow: linear-gradient(120deg, rgba(255,240,186,0.82), rgba(245,200,88,0.88), rgba(164,116,32,0.72), rgba(255,232,162,0.84));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 50%, rgba(2, 2, 4, 0.64) 100%);
+      --grain-dot: rgba(255, 230, 160, 0.30);
+      --letterbox-bg: #030305;
+      --letterbox-top: rgba(246, 203, 97, 0.52);
+      --letterbox-bottom: rgba(246, 203, 97, 0.52);
+      --splash-grad: linear-gradient(180deg, rgba(6, 6, 8, 0.78) 0%, rgba(14, 13, 12, 0.50) 50%, rgba(4, 4, 6, 0.88) 100%);
+      --reticle-ring: rgba(255, 248, 230, 0.88);
+      --reticle-halo: rgba(0, 0, 0, 0.85);
+      --reticle-locked-ring: #f6cb61;
+      --reticle-locked-halo: rgba(0, 0, 0, 0.86);
+      --reticle-active-ring: #ffebaa;
+      --reticle-active-fill: rgba(246, 203, 97, 0.34);
+      --reticle-active-glow: 0 0 18px rgba(246, 203, 97, 0.85);
+      --modal-backdrop: rgba(3, 3, 5, 0.86);
+      --modal-card-bg: rgba(11, 11, 14, 0.98);
+      --modal-card-border: rgba(246, 203, 97, 0.28);
+      --modal-bar-bg: #141316;
+      --modal-accent-bar: linear-gradient(90deg, #b88424 0%, #f6cb61 36%, #fff1c2 66%, #d9a032 100%);
+      --dpad-active-bg: rgba(246, 203, 97, 0.30);
+      --dpad-active-border: rgba(246, 203, 97, 0.84);
+      --dpad-active-ink: #fff2c2;
+      --scroll-thumb: rgba(246, 203, 97, 0.34);
+      --swatch-orb: linear-gradient(135deg, #0b0b0e 0%, #1c1d22 50%, #f6cb61 100%);
+    }
+
+    :root[data-theme="amethyst-pearl"] {
+      --bg: #170e21;
+      --ink: #fcf7ff;
+      --ink-soft: rgba(242, 228, 255, 0.85);
+      --ink-muted: rgba(214, 192, 238, 0.74);
+      --accent: #f4cda4;
+      --accent-2: #d8aef8;
+      --accent-bg: rgba(216, 174, 248, 0.20);
+      --accent-border: rgba(244, 205, 164, 0.62);
+      --glass-panel-bg: rgba(24, 14, 36, 0.86);
+      --glass-pill-bg: rgba(28, 16, 42, 0.84);
+      --glass-border: rgba(226, 198, 250, 0.26);
+      --glass-inset: rgba(252, 238, 255, 0.14);
+      --glass-shadow: rgba(20, 8, 34, 0.38);
+      --gradient-text: linear-gradient(95deg, #fff5ff 0%, #dbb2fa 36%, #f4cda4 72%, #fff2df 100%);
+      --cta-bg: linear-gradient(100deg, #faefff 0%, #d8aef8 36%, #f0c29f 74%, #fae0c0 100%);
+      --cta-ink: #1e0f2e;
+      --cta-shadow: 0 0 36px rgba(216, 174, 248, 0.44), 0 8px 24px rgba(130, 82, 178, 0.30);
+      --border-glow: linear-gradient(120deg, rgba(244,220,255,0.78), rgba(212,162,248,0.80), rgba(244,205,164,0.80), rgba(255,238,224,0.78));
+      --vignette: radial-gradient(circle at 50% 48%, transparent 56%, rgba(36, 16, 54, 0.32) 100%);
+      --grain-dot: rgba(88, 52, 122, 0.36);
+      --letterbox-bg: #130a1c;
+      --letterbox-top: rgba(216, 174, 248, 0.44);
+      --letterbox-bottom: rgba(244, 205, 164, 0.44);
+      --splash-grad: linear-gradient(180deg, rgba(26, 14, 38, 0.72) 0%, rgba(38, 20, 56, 0.42) 50%, rgba(18, 10, 28, 0.80) 100%);
+      --reticle-ring: rgba(34, 16, 52, 0.82);
+      --reticle-halo: rgba(252, 244, 255, 0.86);
+      --reticle-locked-ring: #9d5ed4;
+      --reticle-locked-halo: rgba(24, 12, 38, 0.62);
+      --reticle-active-ring: #f4cda4;
+      --reticle-active-fill: rgba(216, 174, 248, 0.34);
+      --reticle-active-glow: 0 0 16px rgba(216, 174, 248, 0.78), 0 0 8px rgba(244, 205, 164, 0.62);
+      --modal-backdrop: rgba(18, 10, 28, 0.78);
+      --modal-card-bg: rgba(22, 13, 34, 0.96);
+      --modal-card-border: rgba(216, 174, 248, 0.26);
+      --modal-bar-bg: #1d112d;
+      --modal-accent-bar: linear-gradient(90deg, #f5e6ff 0%, #c896f0 34%, #f4cda4 70%, #f5b9cc 100%);
+      --dpad-active-bg: rgba(216, 174, 248, 0.30);
+      --dpad-active-border: rgba(244, 205, 164, 0.80);
+      --dpad-active-ink: #fff0df;
+      --scroll-thumb: rgba(216, 174, 248, 0.32);
+      --swatch-orb: linear-gradient(135deg, #fbf4ff 0%, #b583de 52%, #f2c6a0 100%);
+    }
+
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -21,8 +373,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #1b0f14;
-      color: #fdf5f6;
+      background: var(--bg);
+      color: var(--ink);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       user-select: none;
       -webkit-user-select: none;
@@ -87,13 +439,14 @@
     #canvas-container.hover-exhibit { cursor: pointer; }
     #canvas-container.locked-look { cursor: none; }
 
-    /* Soft warm rose-quartz luxury vignette & fine grain */
+    /* Harmonized architectural vignette & fine grain */
     .cinema-vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 5;
-      background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(42, 16, 26, 0.30) 100%);
+      background: var(--vignette);
+      transition: background 0.35s ease;
     }
     .cinema-grain {
       position: fixed;
@@ -101,83 +454,157 @@
       pointer-events: none;
       z-index: 6;
       opacity: 0.022;
-      background-image: radial-gradient(rgba(90,45,58,0.4) 1px, transparent 0);
+      background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
       background-size: 3px 3px;
     }
 
-    /* Cinema letterbox bars with 24K rose-gold hairline */
+    /* Cinema letterbox bars with theme hairline */
     .letterbox-bar {
       position: fixed;
       left: 0;
       right: 0;
       height: 0;
-      background: #140a0e;
+      background: var(--letterbox-bg);
       z-index: 15;
       pointer-events: none;
-      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, border-color 0.35s ease;
     }
     .letterbox-top {
       top: 0;
-      border-bottom: 1px solid rgba(243, 201, 105, 0.36);
+      border-bottom: 1px solid var(--letterbox-top);
     }
     .letterbox-bottom {
       bottom: 0;
-      border-top: 1px solid rgba(244, 179, 188, 0.36);
+      border-top: 1px solid var(--letterbox-bottom);
     }
     body.cinema-bars .letterbox-bar { height: 34px; }
     @media (max-width: 640px) {
       body.cinema-bars .letterbox-bar { height: 20px; }
     }
 
-    /* High-contrast velvet rosewood-obsidian frosted glass HUD */
+    /* High-contrast frosted glass HUD */
     .glass-panel {
-      background: rgba(24, 12, 18, 0.84);
+      background: var(--glass-panel-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(248, 206, 212, 0.22);
-      box-shadow: 0 12px 34px rgba(34, 12, 20, 0.28), inset 0 1px 0 rgba(255, 232, 224, 0.14);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 34px var(--glass-shadow), inset 0 1px 0 var(--glass-inset);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .glass-pill {
-      background: rgba(26, 13, 19, 0.82);
+      background: var(--glass-pill-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(248, 206, 212, 0.22);
-      box-shadow: 0 8px 24px rgba(34, 12, 20, 0.22);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px var(--glass-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.25s ease;
     }
 
-    /* Rose-gold & 24K champagne accents & CTA */
-    .rosegold-gradient-text {
-      background: linear-gradient(95deg, #ffe8ec 0%, #f6b8c0 34%, #f3c969 70%, #fff0c8 100%);
+    /* Semantic HUD text & button helpers */
+    .hud-btn {
+      color: var(--ink);
+    }
+    .hud-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .hud-btn-active {
+      color: var(--accent) !important;
+      border-color: var(--accent-border) !important;
+      background: color-mix(in srgb, var(--accent) 16%, var(--glass-pill-bg)) !important;
+    }
+    .hud-accent { color: var(--accent); }
+    .hud-accent-2 { color: var(--accent-2); }
+    .hud-soft { color: var(--ink-soft); }
+    .hud-muted { color: var(--ink-muted); }
+    .hud-divider { border-color: var(--glass-border); }
+    .theme-swatch-orb { background: var(--swatch-orb); }
+
+    /* Theme gradient accents & CTA */
+    .rosegold-gradient-text,
+    .theme-gradient-text {
+      background: var(--gradient-text);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .rosegold-cta {
-      background: linear-gradient(100deg, #fce2e5 0%, #f3b8c0 36%, #efc17a 72%, #f8d98a 100%);
-      color: #210e15;
-      box-shadow: 0 0 36px rgba(243, 196, 118, 0.45), 0 8px 24px rgba(199, 119, 126, 0.28);
+    .rosegold-cta,
+    .theme-cta {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      box-shadow: var(--cta-shadow);
     }
-    .rosegold-cta:hover {
+    .rosegold-cta:hover,
+    .theme-cta:hover {
       filter: brightness(1.06);
       transform: translateY(-1px);
     }
-    .rosegold-border-glow {
+    .rosegold-border-glow,
+    .theme-border-glow {
       position: relative;
     }
-    .rosegold-border-glow::before {
+    .rosegold-border-glow.glass-panel,
+    .theme-border-glow.glass-panel,
+    .rosegold-border-glow.glass-pill,
+    .theme-border-glow.glass-pill {
+      border: 0;
+    }
+    .rosegold-border-glow::before,
+    .theme-border-glow::before {
       content: '';
       position: absolute;
-      inset: -1px;
+      inset: 0;
       border-radius: inherit;
-      padding: 1.2px;
-      background: linear-gradient(120deg, rgba(252,216,222,0.72), rgba(243,201,105,0.78), rgba(226,144,158,0.68), rgba(255,234,186,0.72));
+      padding: 1.25px;
+      background: var(--border-glow);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
 
-    /* High-contrast rose-gold reticle (crisp over luminous rose-quartz marble) */
+    /* Marble Swatch Cards inside Public Theme Drawer */
+    .marble-swatch-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 7px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .marble-swatch-card:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--accent-border);
+    }
+    .marble-swatch-card.is-active {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 20px rgba(0, 0, 0, 0.32);
+    }
+    .marble-swatch-preview {
+      height: 36px;
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .marble-swatch-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.28) 0%, transparent 45%, rgba(0,0,0,0.20) 100%);
+      pointer-events: none;
+    }
+
+    /* High-contrast theme-aware reticle */
     #reticle {
       position: fixed;
       top: 50%;
@@ -186,32 +613,41 @@
       width: 11px;
       height: 11px;
       border-radius: 9999px;
-      border: 1.75px solid rgba(42, 16, 26, 0.80);
-      box-shadow: 0 0 0 1px rgba(255, 245, 240, 0.82);
+      border: 1.75px solid var(--reticle-ring);
+      box-shadow: 0 0 0 1px var(--reticle-halo);
       pointer-events: none;
       z-index: 12;
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     body.pointer-locked #reticle {
-      border-color: #c98830;
-      box-shadow: 0 0 0 1.5px rgba(28, 12, 18, 0.55);
+      border-color: var(--reticle-locked-ring);
+      box-shadow: 0 0 0 1.5px var(--reticle-locked-halo);
     }
     #reticle.active {
       transform: translate(-50%, -50%) scale(1.9);
-      border-color: #f3c969;
-      background-color: rgba(243, 184, 192, 0.34);
-      box-shadow: 0 0 16px rgba(243, 201, 105, 0.72), 0 0 8px rgba(199, 119, 126, 0.55);
+      border-color: var(--reticle-active-ring);
+      background-color: var(--reticle-active-fill);
+      box-shadow: var(--reticle-active-glow);
     }
 
-    /* Scrollbar inside preview modal */
+    /* Scrollbar inside preview modal & popovers */
     .custom-scroll {
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(246,184,192,0.28); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-corner { background: transparent; }
+    .dock-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .dock-scroll::-webkit-scrollbar { display: none; }
 
-    /* Clickable preview / case-study chips inside modal (desktop + mobile touch friendly) */
+    /* Clickable preview / case-study chips inside modal */
     .preview-card-link {
       display: inline-flex;
       text-decoration: none;
@@ -264,7 +700,8 @@
     /* Splash transition */
     #splash-overlay {
       will-change: opacity;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+      background: var(--splash-grad);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease, background 0.35s ease;
     }
     #splash-overlay.hidden-splash {
       opacity: 0;
@@ -275,6 +712,7 @@
     /* Modal animation */
     #inspector-modal {
       will-change: opacity;
+      background: var(--modal-backdrop);
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     #inspector-modal.modal-closed {
@@ -284,30 +722,53 @@
     }
     #inspector-card {
       will-change: transform;
-      background: rgba(22, 12, 17, 0.96);
-      border: 1px solid rgba(246, 184, 192, 0.22);
+      background: var(--modal-card-bg);
+      border: 1px solid var(--modal-card-border);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #inspector-modal.modal-closed #inspector-card {
       transform: translateY(20px) scale(0.97);
     }
+    .modal-chrome-bar {
+      background: var(--modal-bar-bg);
+    }
 
-    /* 24K rose-gold shimmer accent stripe across modal top */
+    /* Shimmer accent stripe across modal top */
     #modal-accent-bar {
       height: 3px;
       width: 100%;
-      background: linear-gradient(90deg, #f9d5da 0%, #e79ba8 30%, #f3c969 62%, #ffe9b8 84%, #d98c9a 100%);
+      background: var(--modal-accent-bar);
     }
 
     /* Touch D-pad buttons */
     .dpad-btn {
       touch-action: none;
       -webkit-tap-highlight-color: transparent;
+      color: var(--ink);
     }
     .dpad-btn:active, .dpad-btn.pressed {
-      background: rgba(243, 201, 105, 0.30);
-      border-color: rgba(243, 201, 105, 0.78);
-      color: #ffe8a3;
+      background: var(--dpad-active-bg);
+      border-color: var(--dpad-active-border);
+      color: var(--dpad-active-ink);
+    }
+
+    /* Compact responsive sizing for narrow phones (320px - 374px) */
+    @media (max-width: 374px) {
+      #hud-top .hud-icon-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+      }
+      #hud-top #btn-marble-theme {
+        height: 32px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      #hud-top .hud-brand-pill {
+        height: 32px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
     }
 
     @keyframes pulseSoft {
@@ -315,6 +776,10 @@
       50% { opacity: 1; }
     }
     .animate-pulse-soft { animation: pulseSoft 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pulse-soft { animation: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="cinema-bars">
@@ -336,124 +801,171 @@
   <div id="reticle" class="hidden"></div>
 
   <!-- =========================================================
-       SPLASH OVERLAY (Cinematic Opening over Live Rose-Gold Marble Hall)
+       SPLASH OVERLAY (Cinematic Opening over Live Marble Hall)
        ========================================================= -->
-  <div id="splash-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#1f0e15]/70 via-[#2a141d]/40 to-[#180b10]/78 overflow-y-auto custom-scroll">
+  <div id="splash-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 sm:px-6 text-center overflow-y-auto custom-scroll">
     <div class="max-w-2xl mx-auto flex flex-col items-center py-8">
-      <div class="rosegold-border-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-[11px] font-mono-tech tracking-[0.22em] uppercase text-rose-100 mb-6">
-        <span class="w-2 h-2 rounded-full bg-gradient-to-r from-rose-300 via-amber-200 to-rose-200 animate-pulse-soft"></span>
-        <span>Rose-Quartz &amp; 24K Gold Pavilion · Live Web Canvases</span>
-      </div>
+      <button id="btn-splash-theme" type="button" class="theme-border-glow inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-pill text-[10px] sm:text-[11px] font-mono-tech tracking-[0.18em] sm:tracking-[0.22em] uppercase hud-btn transition-all mb-6" title="Switch 3D Marble Pavilion Theme" aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-popover">
+        <span class="theme-swatch-orb w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-white/40 animate-pulse-soft"></span>
+        <span id="splash-pavilion-label">Rose-Quartz &amp; 24K Gold Pavilion</span>
+        <span class="border-l hud-divider pl-2 hud-accent inline-flex items-center gap-1">
+          <span>Shades</span>
+          <i data-lucide="chevron-down" class="w-3 h-3"></i>
+        </span>
+      </button>
 
-      <h1 class="font-serif-display text-5xl sm:text-7xl font-medium tracking-tight text-white leading-[0.96] drop-shadow-[0_8px_36px_rgba(24,8,14,0.68)]">
+      <h1 class="font-serif-display text-5xl sm:text-7xl font-medium tracking-tight text-white leading-[0.96] drop-shadow-[0_8px_36px_rgba(0,0,0,0.68)]">
         Areeb Azhar
       </h1>
-      <p class="mt-3 text-xs sm:text-sm font-mono-tech tracking-[0.30em] uppercase font-semibold rosegold-gradient-text drop-shadow">
+      <p class="mt-3 text-xs sm:text-sm font-mono-tech tracking-[0.30em] uppercase font-semibold theme-gradient-text drop-shadow">
         The Portfolio Archive
       </p>
 
-      <p class="mt-5 max-w-lg text-sm sm:text-base text-rose-50/92 leading-relaxed font-light drop-shadow">
+      <p id="splash-description" class="mt-5 max-w-lg text-sm sm:text-base hud-soft leading-relaxed font-light drop-shadow">
         Step inside a bookmatched rose-quartz agate and sculpted rose-gold silk pavilion laced with 24K gold veins, where every wall monolith streams a live working portfolio edition. Move your mouse to look freely, or click any canvas to explore interactively.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-        <button id="btn-enter-gallery" class="rosegold-cta group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide transition-all">
+        <button id="btn-enter-gallery" type="button" class="theme-cta group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide transition-all">
           <span>Enter Gallery</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5"></i>
         </button>
 
-        <button id="btn-start-tour" class="rosegold-border-glow inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full glass-panel text-rose-50 hover:text-amber-200 font-medium text-sm tracking-wide transition-all">
-          <i data-lucide="film" class="w-4 h-4 text-amber-200"></i>
+        <button id="btn-start-tour" type="button" class="theme-border-glow hud-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full glass-panel font-medium text-sm tracking-wide transition-all">
+          <i data-lucide="film" class="w-4 h-4 hud-accent"></i>
           <span>Cinematic Auto-Tour</span>
         </button>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
-        <a href="./portfolio/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill border-amber-200/40 text-xs font-mono-tech tracking-wider uppercase text-amber-200 hover:text-amber-100 hover:border-amber-200/75 transition-colors">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+        <a href="./portfolio/" class="hud-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill text-xs font-mono-tech tracking-wider uppercase hud-accent transition-colors">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span>Latest Portfolio</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
-        <a href="./projects/chronos/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill border-rose-200/40 text-xs font-mono-tech tracking-wider uppercase text-rose-100 hover:text-white hover:border-rose-200/75 transition-colors">
-          <i data-lucide="orbit" class="w-3.5 h-3.5 text-rose-200"></i>
+        <a href="./projects/chronos/" class="hud-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill text-xs font-mono-tech tracking-wider uppercase transition-colors">
+          <i data-lucide="orbit" class="w-3.5 h-3.5 hud-accent-2"></i>
           <span>CHRONOS 3D</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
-        <a href="./editions/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill border-rose-300/35 text-xs font-mono-tech tracking-wider uppercase text-rose-200 hover:text-amber-100 hover:border-amber-200/70 transition-colors">
-          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-rose-300"></i>
+        <a href="./editions/" class="hud-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-pill text-xs font-mono-tech tracking-wider uppercase transition-colors">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 hud-accent-2"></i>
           <span>2D Editions</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-mono-tech text-rose-100/85">
-        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-rose-200/30 text-white">WASD / D-Pad</kbd> Walk</span>
-        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-amber-200/30 text-white">Mouse / Drag</kbd> Look Around</span>
-        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-rose-200/30 text-white">Click / E</kbd> Inspect Edition</span>
-        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border border-amber-200/30 text-white">Esc</kbd> Free Cursor</span>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-mono-tech hud-soft">
+        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border hud-divider text-white">WASD / D-Pad</kbd> Walk</span>
+        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border hud-divider text-white">Mouse / Drag</kbd> Look Around</span>
+        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border hud-divider text-white">Click / E</kbd> Inspect Edition</span>
+        <span class="inline-flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-black/45 border hud-divider text-white">Esc</kbd> Free Cursor</span>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       TOP HUD BAR
+       TOP HUD BAR (Responsive across 320px, 390px, 768px & Desktop)
        ========================================================= -->
-  <header id="hud-top" class="fixed top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 z-20 flex items-center justify-between gap-2 pointer-events-none opacity-0 transition-opacity duration-500">
+  <header id="hud-top" class="fixed top-2.5 sm:top-4 left-2.5 sm:left-4 right-2.5 sm:right-4 z-20 flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-none opacity-0 transition-opacity duration-500">
     <!-- Brand & Scene Info -->
-    <div class="rosegold-border-glow pointer-events-auto flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2 rounded-full glass-pill shrink-0">
-      <button id="btn-back-splash" class="flex items-center gap-2 text-left group" title="Return to Title Screen">
-        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-rose-300 via-amber-200 to-rose-100 group-hover:scale-125 transition-transform"></span>
-        <span class="font-serif-display text-base sm:text-lg leading-none text-white tracking-wide">Areeb Azhar</span>
-        <span class="hidden sm:inline text-[10px] font-mono-tech uppercase tracking-[0.2em] rosegold-gradient-text font-semibold border-l border-rose-200/20 pl-2.5">Rose Agate Hall</span>
+    <div class="hud-brand-pill theme-border-glow pointer-events-auto flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 h-9 sm:h-10 rounded-full glass-pill shrink-0 min-w-0">
+      <button id="btn-back-splash" type="button" class="flex items-center gap-2 text-left group min-w-0" title="Return to Title Screen">
+        <span class="theme-swatch-orb w-2.5 h-2.5 rounded-full shrink-0 group-hover:scale-125 transition-transform"></span>
+        <span class="sm:hidden font-serif-display text-base leading-none text-white tracking-wide font-medium">AA</span>
+        <span class="hidden sm:inline font-serif-display text-lg leading-none text-white tracking-wide whitespace-nowrap">Areeb Azhar</span>
+        <span id="hud-pavilion-name" class="hidden lg:inline text-[10px] font-mono-tech uppercase tracking-[0.18em] theme-gradient-text font-semibold border-l hud-divider pl-2.5 whitespace-nowrap">Rose Agate Hall</span>
       </button>
     </div>
 
     <!-- Action Controls -->
-    <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5">
-      <button id="btn-mouse-lock" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-rose-50 hover:text-amber-200 hover:border-amber-200/50 transition-colors" title="Bind mouse cursor to 3D camera (Esc to unlock)">
-        <i data-lucide="crosshair" class="w-3.5 h-3.5 text-amber-200"></i>
-        <span class="hidden lg:inline" id="label-mouse-lock">Lock Mouse</span>
+    <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
+      <!-- Public Marble Shade Switcher (visible to ALL visitors, public & localhost) -->
+      <button id="btn-marble-theme" type="button" class="theme-border-glow hud-btn inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-full glass-pill text-xs font-medium transition-all shrink-0" title="Switch Marble Shade (8 Pavilions)" aria-label="Switch Marble Shade" aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-popover">
+        <span id="theme-btn-orb" class="theme-swatch-orb w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-white/45"></span>
+        <span class="hidden md:inline whitespace-nowrap" id="label-marble-theme">Rose Agate</span>
+        <i data-lucide="chevron-down" class="w-3 h-3 opacity-80 shrink-0"></i>
       </button>
 
-      <button id="btn-toggle-live" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-emerald-300 border-emerald-300/45 hover:border-emerald-300/75 transition-colors" title="Toggle live embedded websites on 3D gallery walls">
-        <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
-        <span class="hidden lg:inline" id="label-live">Live Walls</span>
+      <button id="btn-mouse-lock" type="button" class="hud-btn hidden sm:inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-full glass-pill text-xs font-medium transition-colors shrink-0" title="Bind mouse cursor to 3D camera (Esc to unlock)" aria-label="Lock Mouse">
+        <i data-lucide="crosshair" class="w-3.5 h-3.5 hud-accent shrink-0"></i>
+        <span class="hidden xl:inline whitespace-nowrap" id="label-mouse-lock">Lock Mouse</span>
       </button>
 
-      <a href="./editions/" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-rose-50 hover:text-amber-200 hover:border-amber-200/45 transition-colors" title="Switch to 2D Five-Editions Index">
-        <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-rose-200"></i>
-        <span class="hidden sm:inline">2D Editions</span>
+      <button id="btn-toggle-live" type="button" class="hud-icon-btn hud-btn inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-10 sm:px-3 rounded-full glass-pill text-xs font-medium text-emerald-300 border-emerald-300/45 hover:border-emerald-300/75 transition-colors shrink-0" title="Toggle live embedded websites on 3D gallery walls" aria-label="Toggle Live Walls">
+        <i data-lucide="monitor-play" class="w-3.5 h-3.5 shrink-0"></i>
+        <span class="hidden lg:inline whitespace-nowrap" id="label-live">Live Walls</span>
+      </button>
+
+      <a href="./editions/" class="hud-icon-btn hud-btn inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-10 sm:px-3 rounded-full glass-pill text-xs font-medium transition-colors shrink-0" title="Switch to 2D Five-Editions Index" aria-label="2D Editions Index">
+        <i data-lucide="layout-grid" class="w-3.5 h-3.5 hud-accent-2 shrink-0"></i>
+        <span class="hidden md:inline whitespace-nowrap">2D Editions</span>
       </a>
 
-      <button id="btn-toggle-tour" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-rose-50 hover:text-amber-200 hover:border-amber-200/45 transition-colors" title="Toggle Cinematic Auto-Tour">
+      <button id="btn-toggle-tour" type="button" class="hud-icon-btn hud-btn inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-10 sm:px-3 rounded-full glass-pill text-xs font-medium transition-colors shrink-0" title="Toggle Cinematic Auto-Tour" aria-label="Toggle Auto-Tour">
         <span id="icon-tour" class="inline-flex"><span id="icon-tour-play" class="inline-flex"><i data-lucide="play" class="w-3.5 h-3.5"></i></span><span id="icon-tour-pause" class="hidden"><i data-lucide="pause" class="w-3.5 h-3.5"></i></span></span>
-        <span class="hidden xl:inline" id="label-tour">Auto-Tour</span>
+        <span class="hidden xl:inline whitespace-nowrap" id="label-tour">Auto-Tour</span>
       </button>
 
-      <button id="btn-toggle-cinema" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-amber-200 border-amber-200/40 hover:border-amber-200/70 transition-colors" title="Toggle Cinema Letterbox">
-        <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
-        <span class="hidden xl:inline">Cinema</span>
+      <button id="btn-toggle-cinema" type="button" class="hud-btn hud-btn-active hidden sm:inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-full glass-pill text-xs font-medium transition-colors shrink-0" title="Toggle Cinema Letterbox" aria-label="Toggle Cinema Bars">
+        <i data-lucide="clapperboard" class="w-3.5 h-3.5 shrink-0"></i>
+        <span class="hidden xl:inline whitespace-nowrap">Cinema</span>
       </button>
 
-      <button id="btn-toggle-audio" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full glass-pill text-xs font-medium text-rose-100/85 hover:text-white transition-colors" title="Toggle Ambient Gallery Sound">
+      <button id="btn-toggle-audio" type="button" class="hud-icon-btn hud-btn inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-10 sm:px-3 rounded-full glass-pill text-xs font-medium transition-colors shrink-0" title="Toggle Ambient Gallery Sound" aria-label="Toggle Ambient Sound">
         <span id="icon-audio" class="inline-flex"><span id="icon-audio-off" class="inline-flex"><i data-lucide="volume-x" class="w-3.5 h-3.5"></i></span><span id="icon-audio-on" class="hidden"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></span></span>
-        <span class="hidden xl:inline" id="label-audio">Sound Off</span>
+        <span class="hidden xl:inline whitespace-nowrap" id="label-audio">Sound Off</span>
       </button>
 
-      <button id="btn-toggle-help" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-pill text-rose-100 hover:text-amber-200 transition-colors" title="Controls & Info" aria-label="Controls & Info">
+      <button id="btn-toggle-help" type="button" class="hud-icon-btn hud-btn inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-pill transition-colors shrink-0" title="Controls & Info" aria-label="Controls & Info">
         <i data-lucide="compass" class="w-4 h-4"></i>
       </button>
     </div>
   </header>
 
   <!-- =========================================================
+       PUBLIC MARBLE SHADE PICKER POPOVER (8 Luxury Pavilions)
+       ========================================================= -->
+  <div id="theme-popover" role="dialog" aria-label="Marble Shade Selector" class="theme-border-glow fixed top-14 sm:top-16 right-2.5 sm:right-4 z-[45] w-[356px] max-w-[calc(100vw-1.25rem)] rounded-2xl glass-panel shadow-2xl overflow-hidden hidden">
+    <div class="max-h-[calc(100vh-5.5rem)] overflow-y-auto custom-scroll p-3.5 sm:p-4">
+      <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b hud-divider">
+        <div>
+          <h3 class="text-xs font-mono-tech uppercase tracking-[0.18em] theme-gradient-text font-semibold">Marble Pavilions</h3>
+          <p class="mt-0.5 text-[11px] hud-muted">8 architectural stones · Synced with 2D Editions</p>
+        </div>
+        <button id="btn-close-theme" type="button" class="hud-muted hover:text-white p-1 rounded-lg transition-colors" aria-label="Close marble shade selector">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono-tech uppercase tracking-[0.18em] hud-muted">Archive Editions</span>
+            <span class="text-[10px] font-mono-tech hud-accent">4 Classics</span>
+          </div>
+          <div id="theme-grid-archive" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono-tech uppercase tracking-[0.18em] hud-muted">Atelier Collection</span>
+            <span class="text-[10px] font-mono-tech hud-accent">4 Curated</span>
+          </div>
+          <div id="theme-grid-atelier" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        PROXIMITY / HOVER EXHIBIT PROMPT
        ========================================================= -->
   <div id="exhibit-prompt" class="fixed left-1/2 -translate-x-1/2 bottom-28 sm:bottom-24 z-20 pointer-events-auto opacity-0 translate-y-2 transition-all duration-300 hidden max-w-[92vw]">
-    <button id="btn-prompt-inspect" class="rosegold-border-glow flex items-center gap-2.5 sm:gap-3 px-4 py-2.5 rounded-full glass-panel shadow-[0_12px_40px_rgba(32,12,20,0.45)] hover:bg-white/10 transition-all">
-      <span id="prompt-badge" class="px-2 py-0.5 rounded-full bg-rose-300/20 text-rose-100 font-mono-tech text-[10px] uppercase tracking-wider shrink-0">01</span>
+    <button id="btn-prompt-inspect" type="button" class="theme-border-glow flex items-center gap-2.5 sm:gap-3 px-4 py-2.5 rounded-full glass-panel shadow-2xl hover:bg-white/10 transition-all">
+      <span id="prompt-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-white font-mono-tech text-[10px] uppercase tracking-wider shrink-0">01</span>
       <span id="prompt-title" class="text-xs sm:text-sm font-medium text-white truncate">The First Portfolio (Mar 2026)</span>
-      <span class="inline-flex items-center gap-1 text-[10px] font-mono-tech text-amber-200 border-l border-rose-200/20 pl-2.5 shrink-0">
+      <span class="inline-flex items-center gap-1 text-[10px] font-mono-tech hud-accent border-l hud-divider pl-2.5 shrink-0">
         <kbd class="hidden sm:inline px-1.5 py-0.5 rounded bg-white/10 text-white">Click / E</kbd> Inspect Live
       </span>
     </button>
@@ -462,86 +974,92 @@
   <!-- =========================================================
        BOTTOM EXHIBITION NAVIGATION DOCK + MINIMAP
        ========================================================= -->
-  <nav id="hud-bottom" class="fixed bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 z-20 flex items-end justify-between gap-2.5 sm:gap-3 pointer-events-none opacity-0 transition-opacity duration-500">
+  <nav id="hud-bottom" class="fixed bottom-2.5 sm:bottom-4 left-2.5 sm:left-4 right-2.5 sm:right-4 z-20 flex items-end justify-between gap-2 sm:gap-3 pointer-events-none opacity-0 transition-opacity duration-500">
     <!-- Left: Touch / Mobile Movement D-Pad -->
     <div id="mobile-dpad" class="pointer-events-auto flex flex-col items-center gap-1 shrink-0">
-      <button data-move="forward" class="dpad-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg glass-pill flex items-center justify-center text-rose-100" aria-label="Walk Forward">
+      <button data-move="forward" type="button" class="dpad-btn w-9 h-9 rounded-lg glass-pill flex items-center justify-center" aria-label="Walk Forward">
         <i data-lucide="chevron-up" class="w-4 h-4"></i>
       </button>
       <div class="flex items-center gap-1">
-        <button data-move="left" class="dpad-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg glass-pill flex items-center justify-center text-rose-100" aria-label="Strafe Left">
+        <button data-move="left" type="button" class="dpad-btn w-9 h-9 rounded-lg glass-pill flex items-center justify-center" aria-label="Strafe Left">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
         </button>
-        <button data-move="backward" class="dpad-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg glass-pill flex items-center justify-center text-rose-100" aria-label="Walk Backward">
+        <button data-move="backward" type="button" class="dpad-btn w-9 h-9 rounded-lg glass-pill flex items-center justify-center" aria-label="Walk Backward">
           <i data-lucide="chevron-down" class="w-4 h-4"></i>
         </button>
-        <button data-move="right" class="dpad-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg glass-pill flex items-center justify-center text-rose-100" aria-label="Strafe Right">
+        <button data-move="right" type="button" class="dpad-btn w-9 h-9 rounded-lg glass-pill flex items-center justify-center" aria-label="Strafe Right">
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Center: Edition Quick-Jump Dock -->
-    <div class="pointer-events-auto min-w-0 max-w-full overflow-x-auto custom-scroll">
-      <div id="edition-dock" class="rosegold-border-glow flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full glass-panel w-max"></div>
+    <div class="theme-border-glow pointer-events-auto min-w-0 max-w-full rounded-full glass-panel overflow-hidden p-1 sm:p-1.5">
+      <div class="overflow-x-auto dock-scroll rounded-full">
+        <div id="edition-dock" class="flex items-center gap-1 sm:gap-1.5 w-max"></div>
+      </div>
     </div>
 
     <!-- Right: Live Top-Down Gallery Radar -->
-    <div class="rosegold-border-glow pointer-events-auto hidden sm:flex flex-col items-center p-2 rounded-2xl glass-panel shrink-0" title="Gallery Floorplan Radar">
+    <div class="theme-border-glow pointer-events-auto hidden sm:flex flex-col items-center p-2 rounded-2xl glass-panel shrink-0" title="Gallery Floorplan Radar">
       <canvas id="minimap-canvas" width="96" height="120" class="rounded-lg"></canvas>
-      <span id="radar-coords" class="mt-1 text-[9px] font-mono-tech text-amber-200/90 tracking-wider">HALL · ENTRANCE</span>
+      <span id="radar-coords" class="mt-1 text-[9px] font-mono-tech hud-accent tracking-wider">HALL · ENTRANCE</span>
     </div>
   </nav>
 
   <!-- =========================================================
        CONTROLS HELP POPOVER
        ========================================================= -->
-  <div id="help-popover" class="rosegold-border-glow fixed top-16 right-4 z-30 w-72 max-w-[calc(100vw-2rem)] p-4 rounded-2xl glass-panel shadow-2xl hidden">
+  <div id="help-popover" class="theme-border-glow fixed top-14 sm:top-16 right-2.5 sm:right-4 z-30 w-72 max-w-[calc(100vw-1.5rem)] p-4 rounded-2xl glass-panel shadow-2xl hidden">
     <div class="flex items-center justify-between mb-3">
-      <h3 class="text-xs font-mono-tech uppercase tracking-[0.18em] rosegold-gradient-text font-semibold">Gallery Controls</h3>
-      <button id="btn-close-help" class="text-rose-200/70 hover:text-white p-1" aria-label="Close help"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <h3 class="text-xs font-mono-tech uppercase tracking-[0.18em] theme-gradient-text font-semibold">Gallery Controls</h3>
+      <button id="btn-close-help" type="button" class="hud-muted hover:text-white p-1" aria-label="Close help"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
-    <ul class="space-y-2 text-xs text-rose-50/90">
-      <li class="flex justify-between"><span>Walk / Strafe</span><span class="font-mono-tech text-amber-200">W A S D / D-Pad</span></li>
-      <li class="flex justify-between"><span>Free Mouse Look</span><span class="font-mono-tech text-rose-200">Click Scene</span></li>
-      <li class="flex justify-between"><span>Release Cursor</span><span class="font-mono-tech text-amber-200">Esc</span></li>
-      <li class="flex justify-between"><span>Inspect Live Site</span><span class="font-mono-tech text-rose-200">Click / E</span></li>
+    <ul class="space-y-2 text-xs hud-soft">
+      <li class="flex justify-between"><span>Walk / Strafe</span><span class="font-mono-tech hud-accent">W A S D / D-Pad</span></li>
+      <li class="flex justify-between"><span>Free Mouse Look</span><span class="font-mono-tech hud-accent-2">Click Scene</span></li>
+      <li class="flex justify-between"><span>Release Cursor</span><span class="font-mono-tech hud-accent">Esc</span></li>
+      <li class="flex justify-between"><span>Inspect Live Site</span><span class="font-mono-tech hud-accent-2">Click / E</span></li>
       <li class="flex justify-between"><span>Jump to Edition</span><span class="font-mono-tech text-white">Keys 1 – 6</span></li>
     </ul>
-    <p class="mt-3 pt-3 border-t border-rose-200/15 text-[11px] text-rose-100/80 leading-relaxed">
-      Every monolith streams the real working website directly onto the bookmatched rose-quartz &amp; gold agate walls. Click any canvas to interact live, or press <strong class="text-amber-200 font-medium">Esc</strong> to free your cursor.
+    <div class="mt-3 pt-3 border-t hud-divider flex items-center justify-between sm:hidden">
+      <span class="text-xs hud-soft">Cinema Letterbox</span>
+      <button id="btn-toggle-cinema-mobile" type="button" class="px-2.5 py-1 rounded-full glass-pill text-[11px] font-mono-tech hud-accent">On</button>
+    </div>
+    <p class="mt-3 pt-3 border-t hud-divider text-[11px] hud-muted leading-relaxed">
+      Every monolith streams the real working website directly onto the architectural marble walls. Switch among 8 marble shades anytime via the top shade selector, or press <strong class="hud-accent font-medium">Esc</strong> to free your cursor.
     </p>
   </div>
 
   <!-- =========================================================
        PORTFOLIO INSPECTOR & LIVE INTERACTIVE WEBSITE MODAL
        ========================================================= -->
-  <div id="inspector-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-[#180a10]/76 backdrop-blur-sm modal-closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="inspector-card" class="relative w-full max-w-6xl max-h-[93vh] rounded-2xl sm:rounded-3xl shadow-[0_30px_100px_rgba(20,6,12,0.88)] flex flex-col overflow-hidden">
+  <div id="inspector-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 backdrop-blur-sm modal-closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="inspector-card" class="relative w-full max-w-6xl max-h-[93vh] rounded-2xl sm:rounded-3xl shadow-[0_30px_100px_rgba(0,0,0,0.88)] flex flex-col overflow-hidden">
       <div id="modal-accent-bar"></div>
       <!-- Top Bar -->
-      <div class="flex items-center justify-between gap-2 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-rose-200/15 bg-black/30">
+      <div class="flex items-center justify-between gap-2 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b hud-divider bg-black/30">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <span id="modal-edition-num" class="px-2.5 py-1 rounded-full text-[11px] font-mono-tech uppercase tracking-widest bg-amber-200/15 text-amber-200 border border-amber-200/35 shrink-0">ED. 01</span>
+          <span id="modal-edition-num" class="px-2.5 py-1 rounded-full text-[11px] font-mono-tech uppercase tracking-widest hud-accent border hud-divider bg-white/5 shrink-0">ED. 01</span>
           <div class="min-w-0">
             <h2 id="modal-title" class="text-sm sm:text-lg font-semibold text-white truncate">The First Portfolio</h2>
-            <p id="modal-subtitle" class="text-[11px] sm:text-xs text-rose-200/70 truncate">March 2026 · Original Neon Edition</p>
+            <p id="modal-subtitle" class="text-[11px] sm:text-xs hud-muted truncate">March 2026 · Original Neon Edition</p>
           </div>
         </div>
 
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <button id="btn-modal-prev" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/5 hover:bg-white/15 border border-rose-200/15 flex items-center justify-center text-rose-50 transition-colors" title="Previous Portfolio Edition" aria-label="Previous Portfolio Edition">
+          <button id="btn-modal-prev" type="button" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/5 hover:bg-white/15 border hud-divider flex items-center justify-center text-white transition-colors" title="Previous Portfolio Edition" aria-label="Previous Portfolio Edition">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <button id="btn-modal-next" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/5 hover:bg-white/15 border border-rose-200/15 flex items-center justify-center text-rose-50 transition-colors" title="Next Portfolio Edition" aria-label="Next Portfolio Edition">
+          <button id="btn-modal-next" type="button" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/5 hover:bg-white/15 border hud-divider flex items-center justify-center text-white transition-colors" title="Next Portfolio Edition" aria-label="Next Portfolio Edition">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
           <!-- Localhost-only Customizer Trigger (strictly removed on all public deployments) -->
-          <button id="btn-modal-edit-toggle" class="hidden ml-0.5 sm:ml-1 items-center justify-center gap-1.5 h-9 sm:h-8 px-2.5 sm:px-3 rounded-full bg-amber-200/15 hover:bg-amber-200/25 border border-amber-200/35 text-xs text-amber-200 transition-colors" aria-label="Customize Exhibit (Localhost Only)" title="Localhost Curation Mode">
+          <button id="btn-modal-edit-toggle" type="button" class="hidden ml-0.5 sm:ml-1 items-center justify-center gap-1.5 h-9 sm:h-8 px-2.5 sm:px-3 rounded-full bg-white/10 hover:bg-white/20 border hud-divider text-xs hud-accent transition-colors" aria-label="Customize Exhibit (Localhost Only)" title="Localhost Curation Mode">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Customize</span>
           </button>
-          <button id="btn-modal-close" class="ml-0.5 sm:ml-1 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-rose-500/35 border border-rose-200/20 flex items-center justify-center text-white transition-colors" title="Back to Gallery (Esc)" aria-label="Close modal">
+          <button id="btn-modal-close" type="button" class="ml-0.5 sm:ml-1 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-rose-500/35 border hud-divider flex items-center justify-center text-white transition-colors" title="Back to Gallery (Esc)" aria-label="Close modal">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -550,22 +1068,22 @@
       <!-- Body -->
       <div class="flex-1 overflow-y-auto custom-scroll grid grid-cols-1 lg:grid-cols-12">
         <!-- Left: Live Interactive Embedded Website Viewport -->
-        <div class="lg:col-span-8 p-3.5 sm:p-5 bg-black/40 border-b lg:border-b-0 lg:border-r border-rose-200/15 flex flex-col">
-          <div class="rounded-2xl overflow-hidden border border-rose-200/20 shadow-2xl flex flex-col flex-1 min-h-[360px] sm:min-h-[440px]">
-            <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#1e1017] border-b border-rose-200/15">
+        <div class="lg:col-span-8 p-3.5 sm:p-5 bg-black/40 border-b lg:border-b-0 lg:border-r hud-divider flex flex-col">
+          <div class="rounded-2xl overflow-hidden border hud-divider shadow-2xl flex flex-col flex-1 min-h-[360px] sm:min-h-[440px]">
+            <div class="modal-chrome-bar flex items-center justify-between gap-2 px-3.5 py-2 border-b hud-divider">
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-300/90"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-200/90"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-300/90"></span>
               </div>
-              <div id="mock-url-bar" class="px-3 py-0.5 rounded-md bg-black/45 text-[11px] font-mono-tech text-rose-100/90 truncate max-w-[52%]">
+              <div id="mock-url-bar" class="px-3 py-0.5 rounded-md bg-black/45 text-[11px] font-mono-tech hud-soft truncate max-w-[52%]">
                 areebazhar.dev/designs/original-neon/
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-frame-scale" type="button" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 border border-rose-200/15 text-[10px] font-mono-tech text-rose-100 uppercase transition-colors" title="Toggle Desktop Fit vs Responsive 1:1">
+                <button id="btn-frame-scale" type="button" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/15 border hud-divider text-[10px] font-mono-tech hud-soft uppercase transition-colors" title="Toggle Desktop Fit vs Responsive 1:1">
                   Fit
                 </button>
-                <button id="btn-frame-reload" type="button" class="w-6 h-6 rounded bg-white/5 hover:bg-white/15 border border-rose-200/15 flex items-center justify-center text-rose-100 hover:text-amber-200 transition-colors" title="Reload Live Preview" aria-label="Reload Live Preview">
+                <button id="btn-frame-reload" type="button" class="w-6 h-6 rounded bg-white/5 hover:bg-white/15 border hud-divider flex items-center justify-center hud-soft hover:text-white transition-colors" title="Reload Live Preview" aria-label="Reload Live Preview">
                   <i data-lucide="rotate-cw" class="w-3 h-3"></i>
                 </button>
                 <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono-tech text-emerald-300 uppercase">
@@ -580,7 +1098,7 @@
 
           <!-- Quick-Jump Canonical Case Study Chips -->
           <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[10px] font-mono-tech uppercase tracking-[0.18em] text-rose-200/70">Featured Briefings</span>
+            <span class="text-[10px] font-mono-tech uppercase tracking-[0.18em] hud-muted">Featured Briefings</span>
             <div id="modal-case-chips" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
         </div>
@@ -590,66 +1108,66 @@
           <!-- View Mode -->
           <div id="modal-info-view" class="space-y-5">
             <div>
-              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] rosegold-gradient-text font-semibold">Curatorial Note</span>
-              <p id="modal-description" class="mt-2 text-sm text-rose-50/90 leading-relaxed"></p>
+              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] theme-gradient-text font-semibold">Curatorial Note</span>
+              <p id="modal-description" class="mt-2 text-sm hud-soft leading-relaxed"></p>
             </div>
 
             <div>
-              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-rose-200/65">Design Language</span>
-              <p id="modal-aesthetic" class="mt-1.5 text-xs text-rose-100/80"></p>
+              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] hud-muted">Design Language</span>
+              <p id="modal-aesthetic" class="mt-1.5 text-xs hud-soft"></p>
             </div>
 
             <div>
-              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-rose-200/65">Architecture &amp; Stack</span>
+              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] hud-muted">Architecture &amp; Stack</span>
               <div id="modal-stack" class="mt-2 flex flex-wrap gap-1.5"></div>
             </div>
 
             <div>
-              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-rose-200/65">Featured Works in Era</span>
-              <ul id="modal-highlights" class="mt-2 space-y-1.5 text-xs text-rose-100/85"></ul>
+              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] hud-muted">Featured Works in Era</span>
+              <ul id="modal-highlights" class="mt-2 space-y-1.5 text-xs hud-soft"></ul>
             </div>
           </div>
 
           <!-- Edit Mode (Localhost-Only Customizer — strictly inaccessible publicly) -->
           <form id="modal-edit-form" class="space-y-3.5 hidden" aria-hidden="true">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-amber-200">Customize Exhibit · Localhost</span>
-              <button type="button" id="btn-reset-exhibit" class="text-[11px] text-rose-200/75 hover:text-amber-200 underline">Reset Default</button>
+              <span class="text-[10px] font-mono-tech uppercase tracking-[0.2em] hud-accent">Customize Exhibit · Localhost</span>
+              <button type="button" id="btn-reset-exhibit" class="text-[11px] hud-muted hover:text-white underline">Reset Default</button>
             </div>
             <div>
-              <label class="block text-[11px] text-rose-200/75 mb-1" for="edit-title">Edition Title</label>
-              <input id="edit-title" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-rose-200/20 text-sm text-white focus:outline-none focus:border-amber-200/60" />
+              <label class="block text-[11px] hud-muted mb-1" for="edit-title">Edition Title</label>
+              <input id="edit-title" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border hud-divider text-sm text-white focus:outline-none" />
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] text-rose-200/75 mb-1" for="edit-year">Era / Year</label>
-                <input id="edit-year" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-rose-200/20 text-sm text-white focus:outline-none focus:border-amber-200/60" />
+                <label class="block text-[11px] hud-muted mb-1" for="edit-year">Era / Year</label>
+                <input id="edit-year" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border hud-divider text-sm text-white focus:outline-none" />
               </div>
               <div>
-                <label class="block text-[11px] text-rose-200/75 mb-1" for="edit-accent">Accent Hex</label>
-                <input id="edit-accent" type="color" class="w-full h-[38px] p-1 rounded-xl bg-black/50 border border-rose-200/20 cursor-pointer" />
+                <label class="block text-[11px] hud-muted mb-1" for="edit-accent">Accent Hex</label>
+                <input id="edit-accent" type="color" class="w-full h-[38px] p-1 rounded-xl bg-black/50 border hud-divider cursor-pointer" />
               </div>
             </div>
             <div>
-              <label class="block text-[11px] text-rose-200/75 mb-1" for="edit-url">Live Portfolio URL or Path</label>
-              <input id="edit-url" type="text" placeholder="./portfolio/ or https://..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-rose-200/20 text-xs font-mono-tech text-white focus:outline-none focus:border-amber-200/60" />
+              <label class="block text-[11px] hud-muted mb-1" for="edit-url">Live Portfolio URL or Path</label>
+              <input id="edit-url" type="text" placeholder="./portfolio/ or https://..." class="w-full px-3 py-2 rounded-xl bg-black/50 border hud-divider text-xs font-mono-tech text-white focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-rose-200/75 mb-1" for="edit-desc">Curatorial Note</label>
-              <textarea id="edit-desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-rose-200/20 text-xs text-white focus:outline-none focus:border-amber-200/60"></textarea>
+              <label class="block text-[11px] hud-muted mb-1" for="edit-desc">Curatorial Note</label>
+              <textarea id="edit-desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/50 border hud-divider text-xs text-white focus:outline-none"></textarea>
             </div>
-            <button type="submit" class="rosegold-cta w-full py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all">
+            <button type="submit" class="theme-cta w-full py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all">
               Save &amp; Update 3D Monolith
             </button>
           </form>
 
           <!-- Footer CTAs -->
-          <div class="pt-4 border-t border-rose-200/15 flex flex-col gap-2">
-            <a id="btn-launch-live" href="./portfolio/" class="rosegold-cta w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all">
+          <div class="pt-4 border-t hud-divider flex flex-col gap-2">
+            <a id="btn-launch-live" href="./portfolio/" class="theme-cta w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all">
               <span id="label-launch-live">Open Live Edition</span>
               <i data-lucide="external-link" class="w-4 h-4"></i>
             </a>
-            <button id="btn-modal-walk" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-200/15 text-xs font-medium text-rose-50 transition-colors">
+            <button id="btn-modal-walk" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border hud-divider text-xs font-medium text-white transition-colors">
               <i data-lucide="footprints" class="w-3.5 h-3.5"></i>
               <span>Return to 3D Gallery</span>
             </button>
@@ -660,7 +1178,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="rosegold-border-glow fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel text-xs font-medium text-rose-50 opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+  <div id="toast" role="status" aria-live="polite" class="theme-border-glow fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel text-xs font-medium text-white opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
 
   <script>
     (function () {
@@ -682,6 +1200,573 @@
       })();
 
       const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+      // ============================================================
+      // 0.5 PUBLIC MARBLE THEME REGISTRY (8 PAVILIONS · SHARED WITH /editions/)
+      // ============================================================
+      const THEME_STORAGE_KEY = 'portfolio_gallery_theme_v1';
+      const DEFAULT_THEME_ID = 'rose-agate';
+
+      const MARBLE_THEMES = {
+        'rose-agate': {
+          id: 'rose-agate',
+          group: 'archive',
+          name: 'Rose Agate',
+          shortName: 'Rose Agate',
+          pavilionLabel: 'Rose-Quartz & 24K Gold Pavilion',
+          hallBadge: 'Rose Agate Hall',
+          stoneTag: 'Rose Quartz & 24K Gold',
+          metaColor: '#241319',
+          titleSuffix: '3D Rose-Gold Marble Portfolio Gallery',
+          description: 'Step inside a bookmatched rose-quartz agate and sculpted rose-gold silk pavilion laced with 24K gold veins, where every wall monolith streams a live working portfolio edition. Move your mouse to look freely, or click any canvas to explore interactively.',
+          swatchCss: 'linear-gradient(125deg, #fff1f3 0%, #f5c1c9 30%, #d48996 52%, #f3c969 68%, #f8d8de 100%)',
+          orbCss: 'linear-gradient(135deg, #ffe8ec 0%, #f3b8c0 45%, #f3c969 100%)',
+          procedural: false,
+          fogColor: 0xf6e3e6,
+          fogDensity: 0.0085,
+          exposure: 0.98,
+          hemiSky: 0xfff7f6,
+          hemiGround: 0xdcaeb7,
+          hemiIntensity: 0.94,
+          dirColor: 0xfff4e4,
+          dirIntensity: 0.45,
+          corridorLights: [0xffe8d2, 0xffdce3, 0xffe8d2, 0xffdce3, 0xffe8d2],
+          corridorIntensity: 0.56,
+          wallMat: { color: 0xffffff, emissive: 0xffe5a0, emissiveIntensity: 0.30, bumpScale: 0.013, roughness: 0.24, metalness: 0.08 },
+          ceilingMat: { color: 0xffffff, emissive: 0xffe5a0, emissiveIntensity: 0.24, bumpScale: 0.010, roughness: 0.30, metalness: 0.06 },
+          floorMat: { color: 0xffffff, emissive: 0xffd3bc, emissiveIntensity: 0.16, bumpScale: 0.015, roughness: 0.14, metalness: 0.18 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xffd8be, emissiveIntensity: 0.22, bumpScale: 0.015, roughness: 0.20, metalness: 0.16 },
+          ribMat: { color: 0xf7e3e6, bumpScale: 0.008, roughness: 0.34, metalness: 0.08 },
+          primaryTrim: { color: 0xf0c76e, roughness: 0.22, metalness: 0.70, emissive: 0x6e4a10, emissiveIntensity: 0.34 },
+          secondaryTrim: { color: 0xe6a199, roughness: 0.24, metalness: 0.66, emissive: 0x5a2824, emissiveIntensity: 0.28 },
+          baseTrimHex: 0xf0c76e,
+          crownTrimHex: 0xf0c76e,
+          trimUnlit: false,
+          bayInlays: [0xf0c76e, 0xe6a199, 0xf0c76e, 0xe6a199, 0xf0c76e],
+          bayInlayUnlit: false,
+          skylights: [0xfff1dc, 0xfff1dc, 0xfff1dc, 0xfff1dc],
+          skylightOpacity: 0.88,
+          pedestalBaseHex: 0x2a141c,
+          exhibitPlinthHex: 0x221017,
+          exhibitFrameHex: 0x1d0e14,
+          exhibitRimHex: 0xf3c969,
+          exhibitLightHex: 0xffe0b2,
+          exhibitPoolHex: 0xf3c969,
+          useEditionRimAccent: false,
+          wireColor: 0xf3c969,
+          wireOpacity: 0.50,
+          pedestalAccents: [0xf3c969, 0xf4a8b4, 0xf3c969],
+          rays: [[0xffe4aa, 0xf8bcc6], [0xffd2da, 0xf3c969], [0xffe4aa, 0xe69aa6]],
+          rayOpacity: 0.11,
+          dichroic: { prism: 0.0, c0: [0.99, 0.93, 0.94], c1: [0.94, 0.72, 0.77], c2: [0.89, 0.59, 0.56], c3: [0.97, 0.80, 0.44], spec: [1.0, 0.95, 0.86] },
+          stripStops: ['#f3c969', '#ffe8b5', '#e8a6ab', '#f3c969', '#ffe8b5'],
+          stripOpacity: 0.88,
+          particles: [0xf5cd72, 0xffe7aa, 0xf6b8c0, 0xe69891, 0xfff2f4],
+          particleSize: 0.072,
+          particleOpacity: 0.68,
+          particleAdditive: false,
+          plaque: { bg: '#1d0f15', b0: '#f3c969', b1: '#f6b8c0', b2: '#ffe6a7', num: '#f3c969', title: '#fff5f6', sub: '#e7c5cb', hint: '#f8d68b' },
+          monument: { bg: '#1b0d13', aura1: 'rgba(246,184,192,0.24)', aura2: 'rgba(243,201,105,0.24)', b0: '#f3c969', b1: '#f6b8c0', b2: '#ffe6a7', kicker: 'PERMANENT ROSE-GOLD COLLECTION · KARACHI', kickerCol: '#f3c969', title: '#fff7f8', sub: '#eed0d5', link: '#f8d68b' },
+          minimap: { fill: 'rgba(246,184,192,0.09)', stroke: 'rgba(243,201,105,0.38)', ped: 'rgba(243,201,105,0.72)', bench: 'rgba(246,184,192,0.45)', fov: 'rgba(243,201,105,0.30)', dot: '#f3c969' }
+        },
+        'prismatic': {
+          id: 'prismatic',
+          group: 'archive',
+          name: 'Prismatic',
+          shortName: 'Prismatic',
+          pavilionLabel: 'Prismatic Fluid-Acrylic & Dichroic Pavilion',
+          hallBadge: 'Prism Hall',
+          stoneTag: 'Fluid-Acrylic & Dichroic',
+          metaColor: '#0d0c18',
+          titleSuffix: '3D Prismatic Fluid-Marble Portfolio Gallery',
+          description: 'Walk through a saturated cosmic-indigo fluid-acrylic marble hall alive with thin-film dichroic sculptures, chromatic skylight cones, and neon architectural bays streaming every live portfolio edition.',
+          swatchCss: 'linear-gradient(125deg, #130b2e 0%, #00e5ff 28%, #a855f7 52%, #ff2e93 76%, #ffd166 100%)',
+          orbCss: 'conic-gradient(from 45deg, #00f5ff, #a855f7, #ff2e93, #ffd166, #00f5a0, #00f5ff)',
+          procedural: true,
+          wallStyle: 'prismatic',
+          floorStyle: 'terrazzo-prism',
+          columnUsesWall: true,
+          floorRepeat: [4, 12],
+          fogColor: 0x130a28,
+          fogDensity: 0.012,
+          exposure: 1.12,
+          hemiSky: 0xd8e8ff,
+          hemiGround: 0x381252,
+          hemiIntensity: 1.05,
+          dirColor: 0xfff5fb,
+          dirIntensity: 0.55,
+          corridorLights: [0x00f5a0, 0x00e5ff, 0xff2e93, 0xa855f7, 0xffb703],
+          corridorIntensity: 1.22,
+          wallMat: { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.34, bumpScale: 0.020, roughness: 0.22, metalness: 0.14 },
+          ceilingMat: { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.28, bumpScale: 0.014, roughness: 0.26, metalness: 0.12 },
+          floorMat: { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.16, bumpScale: 0.012, roughness: 0.16, metalness: 0.52 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.32, bumpScale: 0.016, roughness: 0.22, metalness: 0.14 },
+          ribMat: { color: 0x160f2b, bumpScale: 0.008, roughness: 0.32, metalness: 0.45 },
+          primaryTrim: { color: 0xf0c259, roughness: 0.24, metalness: 0.72, emissive: 0x4a3108, emissiveIntensity: 0.28 },
+          secondaryTrim: { color: 0xc084fc, roughness: 0.24, metalness: 0.60, emissive: 0x4c1d95, emissiveIntensity: 0.35 },
+          baseTrimHex: 0x00f5ff,
+          crownTrimHex: 0xff2e93,
+          trimUnlit: true,
+          bayInlays: [0x00f5a0, 0x00e5ff, 0xff2e93, 0xa855f7, 0xffb703],
+          bayInlayUnlit: true,
+          skylights: [0x00f5a0, 0x00e5ff, 0xff2e93, 0xc084fc],
+          skylightOpacity: 0.92,
+          pedestalBaseHex: 0x161428,
+          exhibitPlinthHex: 0x141028,
+          exhibitFrameHex: 0x100d20,
+          exhibitRimHex: 0x00f5ff,
+          exhibitLightHex: 0xd8ecff,
+          exhibitPoolHex: 0xa855f7,
+          useEditionRimAccent: true,
+          wireColor: 0x00f5ff,
+          wireOpacity: 0.56,
+          pedestalAccents: [0x00e5ff, 0xff2e93, 0xa855f7],
+          rays: [[0x00f5ff, 0x00f5a0], [0xff2e93, 0xffb703], [0xa855f7, 0x00e5ff]],
+          rayOpacity: 0.20,
+          dichroic: { prism: 1.0, c0: [0.0, 0.96, 1.0], c1: [0.66, 0.33, 0.97], c2: [1.0, 0.18, 0.58], c3: [1.0, 0.82, 0.40], spec: [1.0, 0.98, 1.0] },
+          stripStops: ['#f59e0b', '#ec4899', '#a855f7', '#38bdf8', '#34d399'],
+          stripOpacity: 0.86,
+          particles: [0x00f5ff, 0xff2e93, 0xa855f7, 0x00f5a0, 0xffd166, 0xff6b35],
+          particleSize: 0.082,
+          particleOpacity: 0.78,
+          particleAdditive: true,
+          plaque: { bg: '#100e1c', b0: '#00f5ff', b1: '#e879f9', b2: '#ffd166', num: '#00f5ff', title: '#f8fafc', sub: '#cbd5e1', hint: '#67e8f9' },
+          monument: { bg: '#0c0a18', aura1: 'rgba(56,189,248,0.28)', aura2: 'rgba(236,72,153,0.28)', b0: '#34d399', b1: '#c084fc', b2: '#facc15', kicker: 'PERMANENT PRISM COLLECTION · KARACHI', kickerCol: '#67e8f9', title: '#ffffff', sub: '#e2e8f0', link: '#f9a8d4' },
+          minimap: { fill: 'rgba(168,85,247,0.12)', stroke: 'rgba(0,245,255,0.45)', ped: 'rgba(255,46,147,0.78)', bench: 'rgba(0,245,255,0.48)', fov: 'rgba(0,245,255,0.28)', dot: '#00f5ff' }
+        },
+        'white-calacatta': {
+          id: 'white-calacatta',
+          group: 'archive',
+          name: 'White Calacatta',
+          shortName: 'Calacatta',
+          pavilionLabel: 'Luminous Calacatta & Carrara Pavilion',
+          hallBadge: 'Calacatta Hall',
+          stoneTag: 'White Carrara & Brass',
+          metaColor: '#0d0f15',
+          titleSuffix: '3D White Calacatta Marble Portfolio Gallery',
+          description: 'Explore a sunlit Italian Calacatta & Carrara white marble hall accented with brushed architectural brass inlays and dark mineral terrazzo flooring, framing six live interactive web monoliths.',
+          swatchCss: 'linear-gradient(125deg, #faf9f5 0%, #edeae3 42%, #b5bac4 56%, #f4f1ea 70%, #e0ba70 100%)',
+          orbCss: 'linear-gradient(135deg, #ffffff 0%, #eae6dd 52%, #dfb96c 100%)',
+          procedural: true,
+          wallStyle: 'calacatta',
+          floorStyle: 'terrazzo-dark',
+          columnUsesWall: true,
+          floorRepeat: [4, 12],
+          fogColor: 0xefece5,
+          fogDensity: 0.0085,
+          exposure: 1.00,
+          hemiSky: 0xffffff,
+          hemiGround: 0xe0d8cb,
+          hemiIntensity: 0.96,
+          dirColor: 0xfffaf0,
+          dirIntensity: 0.48,
+          corridorLights: [0xfff4e0, 0xf6f8ff, 0xfff4e0, 0xf6f8ff, 0xfff4e0],
+          corridorIntensity: 0.56,
+          wallMat: { color: 0xffffff, emissive: 0xffe4aa, emissiveIntensity: 0.14, bumpScale: 0.015, roughness: 0.26, metalness: 0.05 },
+          ceilingMat: { color: 0xffffff, emissive: 0xffe4aa, emissiveIntensity: 0.08, bumpScale: 0.011, roughness: 0.34, metalness: 0.04 },
+          floorMat: { color: 0xffffff, emissive: 0xd4b068, emissiveIntensity: 0.06, bumpScale: 0.010, roughness: 0.20, metalness: 0.45 },
+          pedestalColMat: { color: 0xf4f1ea, emissive: 0xffe4aa, emissiveIntensity: 0.10, bumpScale: 0.010, roughness: 0.25, metalness: 0.06 },
+          ribMat: { color: 0xebe7df, bumpScale: 0.008, roughness: 0.40, metalness: 0.06 },
+          primaryTrim: { color: 0xe2bc72, roughness: 0.28, metalness: 0.66, emissive: 0x3a280a, emissiveIntensity: 0.22 },
+          secondaryTrim: { color: 0xd4ab5c, roughness: 0.30, metalness: 0.62, emissive: 0x2e2008, emissiveIntensity: 0.18 },
+          baseTrimHex: 0xe2bc72,
+          crownTrimHex: 0xe2bc72,
+          trimUnlit: false,
+          bayInlays: [0xe2bc72, 0xe2bc72, 0xe2bc72, 0xe2bc72, 0xe2bc72],
+          bayInlayUnlit: false,
+          skylights: [0xfff6e5, 0xfff6e5, 0xfff6e5, 0xfff6e5],
+          skylightOpacity: 0.78,
+          pedestalBaseHex: 0x161922,
+          exhibitPlinthHex: 0x161922,
+          exhibitFrameHex: 0x12151e,
+          exhibitRimHex: 0xe2bc72,
+          exhibitLightHex: 0xfff2d6,
+          exhibitPoolHex: 0xe2bc72,
+          useEditionRimAccent: false,
+          wireColor: 0xd4a348,
+          wireOpacity: 0.48,
+          pedestalAccents: [0xd4a348, 0x38bdf8, 0xf59e0b],
+          rays: [[0xfff0cc, 0xf2e2c2], [0xfff4d8, 0xe8d4ab], [0xfff0cc, 0xf2e2c2]],
+          rayOpacity: 0.065,
+          dichroic: { prism: 0.0, c0: [0.97, 0.94, 0.87], c1: [0.92, 0.80, 0.54], c2: [0.80, 0.65, 0.34], c3: [0.98, 0.92, 0.74], spec: [1.0, 0.98, 0.92] },
+          stripStops: ['#d4a348', '#f0c97d', '#e6c17a', '#f0c97d', '#d4a348'],
+          stripOpacity: 0.72,
+          particles: [0xd9ae5f, 0xeac980, 0xc79a44, 0xfff0cc],
+          particleSize: 0.060,
+          particleOpacity: 0.56,
+          particleAdditive: false,
+          plaque: { bg: '#12151e', b0: '#dab266', b1: '#f0c97d', b2: '#b89042', num: '#f0c97d', title: '#f8fafc', sub: '#cbd5e1', hint: '#f0c97d' },
+          monument: { bg: '#0d1017', aura1: 'rgba(240,201,125,0.22)', aura2: 'rgba(255,250,240,0.10)', b0: '#dab266', b1: '#f5dfa6', b2: '#c49b4e', kicker: 'PERMANENT CALACATTA COLLECTION · KARACHI', kickerCol: '#f0c97d', title: '#ffffff', sub: '#cbd5e1', link: '#f0c97d' },
+          minimap: { fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(226,188,114,0.42)', ped: 'rgba(226,188,114,0.76)', bench: 'rgba(235,231,223,0.48)', fov: 'rgba(226,188,114,0.30)', dot: '#f0c97d' }
+        },
+        'obsidian-noir': {
+          id: 'obsidian-noir',
+          group: 'archive',
+          name: 'Obsidian Noir',
+          shortName: 'Obsidian',
+          pavilionLabel: 'Original Obsidian & Champagne Pavilion',
+          hallBadge: 'Obsidian Hall',
+          stoneTag: 'Dark Basalt & Champagne',
+          metaColor: '#07090f',
+          titleSuffix: '3D Obsidian Noir Architectural Portfolio Gallery',
+          description: 'Return to the original dark obsidian and brushed champagne-gold architectural museum — moody slate monoliths, warm museum spotlights, and quiet nocturnal atmosphere framing every live edition.',
+          swatchCss: 'linear-gradient(125deg, #0b0d14 0%, #161b28 45%, #232a3d 68%, #d4af6a 100%)',
+          orbCss: 'linear-gradient(135deg, #1b2232 0%, #0d1018 52%, #d8b268 100%)',
+          procedural: true,
+          wallStyle: 'obsidian',
+          floorStyle: 'obsidian-tile',
+          columnUsesWall: true,
+          floorRepeat: [4, 12],
+          fogColor: 0x07090f,
+          fogDensity: 0.020,
+          exposure: 1.15,
+          hemiSky: 0x9fb8ff,
+          hemiGround: 0x261d14,
+          hemiIntensity: 0.85,
+          dirColor: 0xfff1d6,
+          dirIntensity: 0.55,
+          corridorLights: [0xffd79a, 0x8db9ff, 0xffd79a, 0x8db9ff, 0xffd79a],
+          corridorIntensity: 1.25,
+          wallMat: { color: 0xffffff, emissive: 0x2b3652, emissiveIntensity: 0.08, bumpScale: 0.012, roughness: 0.72, metalness: 0.16 },
+          ceilingMat: { color: 0xffffff, emissive: 0x1a2236, emissiveIntensity: 0.06, bumpScale: 0.008, roughness: 0.78, metalness: 0.12 },
+          floorMat: { color: 0xffffff, emissive: 0x222838, emissiveIntensity: 0.04, bumpScale: 0.009, roughness: 0.22, metalness: 0.45 },
+          pedestalColMat: { color: 0xcfd6e6, emissive: 0x141a28, emissiveIntensity: 0.08, bumpScale: 0.010, roughness: 0.48, metalness: 0.35 },
+          ribMat: { color: 0x1b202c, bumpScale: 0.008, roughness: 0.62, metalness: 0.28 },
+          primaryTrim: { color: 0xd4af6a, roughness: 0.28, metalness: 0.85, emissive: 0x4a3410, emissiveIntensity: 0.26 },
+          secondaryTrim: { color: 0x8db9ff, roughness: 0.32, metalness: 0.68, emissive: 0x1d345c, emissiveIntensity: 0.24 },
+          baseTrimHex: 0xd4af6a,
+          crownTrimHex: 0xd4af6a,
+          trimUnlit: false,
+          bayInlays: [0xd4af6a, 0x8db9ff, 0xd4af6a, 0x8db9ff, 0xd4af6a],
+          bayInlayUnlit: false,
+          skylights: [0xffe8c2, 0xd4e4ff, 0xffe8c2, 0xd4e4ff],
+          skylightOpacity: 0.48,
+          pedestalBaseHex: 0x0e1119,
+          exhibitPlinthHex: 0x0e1119,
+          exhibitFrameHex: 0x111520,
+          exhibitRimHex: 0xf0c97d,
+          exhibitLightHex: 0xffdfaa,
+          exhibitPoolHex: 0xf0c97d,
+          useEditionRimAccent: false,
+          wireColor: 0xf7dca3,
+          wireOpacity: 0.42,
+          pedestalAccents: [0xf0c97d, 0x7dd3fc, 0xfbbf24],
+          rays: [[0xffdfaa, 0x8db9ff], [0xd8e8ff, 0xf0c97d], [0xffdfaa, 0x8db9ff]],
+          rayOpacity: 0.075,
+          dichroic: { prism: 0.0, c0: [0.92, 0.78, 0.48], c1: [0.64, 0.50, 0.26], c2: [0.38, 0.48, 0.66], c3: [0.96, 0.86, 0.64], spec: [1.0, 0.94, 0.80] },
+          stripStops: ['#d4af6a', '#f0c97d', '#c2994c', '#f0c97d', '#d4af6a'],
+          stripOpacity: 0.60,
+          particles: [0xf7dca3, 0xd4af6a, 0x9fb8ff, 0xffffff],
+          particleSize: 0.068,
+          particleOpacity: 0.62,
+          particleAdditive: true,
+          plaque: { bg: '#101218', b0: '#f0c97d', b1: '#b89146', b2: '#8db9ff', num: '#f0c97d', title: '#f8fafc', sub: '#94a3b8', hint: '#f0c97d' },
+          monument: { bg: '#090b10', aura1: 'rgba(240,201,125,0.18)', aura2: 'rgba(141,185,255,0.14)', b0: '#d4af6a', b1: '#f0c97d', b2: '#8db9ff', kicker: 'PERMANENT OBSIDIAN COLLECTION · KARACHI', kickerCol: '#f0c97d', title: '#ffffff', sub: '#94a3b8', link: '#f0c97d' },
+          minimap: { fill: 'rgba(141,185,255,0.08)', stroke: 'rgba(240,201,125,0.38)', ped: 'rgba(240,201,125,0.74)', bench: 'rgba(148,163,184,0.45)', fov: 'rgba(240,201,125,0.28)', dot: '#f0c97d' }
+        },
+        'emerald-malachite': {
+          id: 'emerald-malachite',
+          group: 'atelier',
+          name: 'Emerald Malachite',
+          shortName: 'Malachite',
+          pavilionLabel: 'Emerald Malachite & Antique Brass Pavilion',
+          hallBadge: 'Malachite Hall',
+          stoneTag: 'Verde Alpi & Brass',
+          metaColor: '#051611',
+          titleSuffix: '3D Emerald Malachite Marble Portfolio Gallery',
+          description: 'Step into a rich banded Verde Alpi and Congolese malachite pavilion veined with molten antique brass, dark jade stone floors, and warm gilded skylights illuminating six live web exhibits.',
+          swatchCss: 'linear-gradient(125deg, #041d15 0%, #0d4f38 28%, #27996e 52%, #0a3426 68%, #e8be60 100%)',
+          orbCss: 'linear-gradient(135deg, #0b4a35 0%, #249e70 48%, #ecc264 100%)',
+          procedural: true,
+          wallStyle: 'malachite',
+          floorStyle: 'jade-veined',
+          columnUsesWall: false,
+          floorRepeat: [2, 5],
+          fogColor: 0x061913,
+          fogDensity: 0.011,
+          exposure: 1.08,
+          hemiSky: 0xd6ffe8,
+          hemiGround: 0x0b291e,
+          hemiIntensity: 0.98,
+          dirColor: 0xfff2d2,
+          dirIntensity: 0.54,
+          corridorLights: [0xffe3a8, 0x46e0a2, 0xffe3a8, 0x46e0a2, 0xffe3a8],
+          corridorIntensity: 0.92,
+          wallMat: { color: 0xffffff, emissive: 0xf4cc6e, emissiveIntensity: 0.42, bumpScale: 0.018, roughness: 0.20, metalness: 0.14 },
+          ceilingMat: { color: 0xffffff, emissive: 0xe6bc5c, emissiveIntensity: 0.28, bumpScale: 0.013, roughness: 0.26, metalness: 0.10 },
+          floorMat: { color: 0xffffff, emissive: 0xe4b858, emissiveIntensity: 0.24, bumpScale: 0.014, roughness: 0.14, metalness: 0.26 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xeac264, emissiveIntensity: 0.28, bumpScale: 0.015, roughness: 0.18, metalness: 0.20 },
+          ribMat: { color: 0x0c281f, bumpScale: 0.010, roughness: 0.30, metalness: 0.22 },
+          primaryTrim: { color: 0xe2ba5c, roughness: 0.22, metalness: 0.78, emissive: 0x5c400c, emissiveIntensity: 0.34 },
+          secondaryTrim: { color: 0x38a87a, roughness: 0.26, metalness: 0.58, emissive: 0x0e4a32, emissiveIntensity: 0.30 },
+          baseTrimHex: 0xe2ba5c,
+          crownTrimHex: 0xe2ba5c,
+          trimUnlit: false,
+          bayInlays: [0xe2ba5c, 0x38a87a, 0xe2ba5c, 0x38a87a, 0xe2ba5c],
+          bayInlayUnlit: false,
+          skylights: [0xfff0c8, 0xb8ffe0, 0xfff0c8, 0xb8ffe0],
+          skylightOpacity: 0.86,
+          pedestalBaseHex: 0x071a14,
+          exhibitPlinthHex: 0x071a14,
+          exhibitFrameHex: 0x0a2119,
+          exhibitRimHex: 0xe8be60,
+          exhibitLightHex: 0xffe4aa,
+          exhibitPoolHex: 0x52e0a5,
+          useEditionRimAccent: false,
+          wireColor: 0xe8be60,
+          wireOpacity: 0.54,
+          pedestalAccents: [0xe8be60, 0x52e0a5, 0xe8be60],
+          rays: [[0xffe19c, 0x3ad697], [0x5ae8ae, 0xe8be62], [0xffe19c, 0x2ab882]],
+          rayOpacity: 0.13,
+          dichroic: { prism: 0.0, c0: [0.16, 0.72, 0.50], c1: [0.06, 0.36, 0.26], c2: [0.92, 0.76, 0.38], c3: [0.68, 0.96, 0.80], spec: [1.0, 0.96, 0.82] },
+          stripStops: ['#d8ae4e', '#ffe69c', '#4ad89d', '#d8ae4e', '#ffe69c'],
+          stripOpacity: 0.86,
+          particles: [0xf2ca6d, 0x62f2b5, 0xffe9aa, 0x2ec98a, 0xffffff],
+          particleSize: 0.074,
+          particleOpacity: 0.72,
+          particleAdditive: true,
+          plaque: { bg: '#071b14', b0: '#e8be60', b1: '#52e0a5', b2: '#fff0bd', num: '#ecc264', title: '#f2fff9', sub: '#a8dec4', hint: '#52e0a5' },
+          monument: { bg: '#061611', aura1: 'rgba(82,224,165,0.24)', aura2: 'rgba(236,194,100,0.24)', b0: '#ecc264', b1: '#52e0a5', b2: '#ffe9a8', kicker: 'PERMANENT MALACHITE COLLECTION · KARACHI', kickerCol: '#ecc264', title: '#f5fffb', sub: '#b8e8d2', link: '#5ee0a8' },
+          minimap: { fill: 'rgba(82,224,165,0.10)', stroke: 'rgba(236,194,100,0.44)', ped: 'rgba(236,194,100,0.80)', bench: 'rgba(82,224,165,0.50)', fov: 'rgba(236,194,100,0.30)', dot: '#ecc264' }
+        },
+        'sapphire-lapis': {
+          id: 'sapphire-lapis',
+          group: 'atelier',
+          name: 'Sapphire Lapis',
+          shortName: 'Sapphire',
+          pavilionLabel: 'Royal Sapphire Lapis & Silver Pavilion',
+          hallBadge: 'Sapphire Hall',
+          stoneTag: 'Ultramarine & Silver',
+          metaColor: '#071128',
+          titleSuffix: '3D Royal Sapphire Lapis Marble Portfolio Gallery',
+          description: 'Walk inside a royal ultramarine lapis lazuli marble hall streaked with pearlescent calcite and brushed sterling silver veins, bathed in cool moonlight shafts and crystal-blue reflections.',
+          swatchCss: 'linear-gradient(125deg, #071333 0%, #133580 34%, #2c65d1 58%, #e4f0ff 74%, #102963 100%)',
+          orbCss: 'linear-gradient(135deg, #0d2666 0%, #2b64cf 50%, #e4f0ff 100%)',
+          procedural: true,
+          wallStyle: 'lapis',
+          floorStyle: 'sapphire-veined',
+          columnUsesWall: false,
+          floorRepeat: [2, 5],
+          fogColor: 0x09142e,
+          fogDensity: 0.011,
+          exposure: 1.08,
+          hemiSky: 0xe2f0ff,
+          hemiGround: 0x10224f,
+          hemiIntensity: 1.02,
+          dirColor: 0xf0f6ff,
+          dirIntensity: 0.55,
+          corridorLights: [0xdceeff, 0x5da4ff, 0xdceeff, 0x5da4ff, 0xdceeff],
+          corridorIntensity: 0.96,
+          wallMat: { color: 0xffffff, emissive: 0xd8ecff, emissiveIntensity: 0.36, bumpScale: 0.017, roughness: 0.20, metalness: 0.16 },
+          ceilingMat: { color: 0xffffff, emissive: 0xc8e2ff, emissiveIntensity: 0.26, bumpScale: 0.012, roughness: 0.26, metalness: 0.12 },
+          floorMat: { color: 0xffffff, emissive: 0xc2dfff, emissiveIntensity: 0.22, bumpScale: 0.014, roughness: 0.14, metalness: 0.30 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xd2e8ff, emissiveIntensity: 0.26, bumpScale: 0.014, roughness: 0.18, metalness: 0.24 },
+          ribMat: { color: 0x0d1b3d, bumpScale: 0.010, roughness: 0.28, metalness: 0.28 },
+          primaryTrim: { color: 0xd8e4f5, roughness: 0.18, metalness: 0.86, emissive: 0x2c4a7a, emissiveIntensity: 0.34 },
+          secondaryTrim: { color: 0x6ab0ff, roughness: 0.24, metalness: 0.68, emissive: 0x163b7a, emissiveIntensity: 0.34 },
+          baseTrimHex: 0xd8e4f5,
+          crownTrimHex: 0xd8e4f5,
+          trimUnlit: false,
+          bayInlays: [0xd8e4f5, 0x6ab0ff, 0xd8e4f5, 0x6ab0ff, 0xd8e4f5],
+          bayInlayUnlit: false,
+          skylights: [0xeaf4ff, 0x9ecaff, 0xeaf4ff, 0x9ecaff],
+          skylightOpacity: 0.88,
+          pedestalBaseHex: 0x091229,
+          exhibitPlinthHex: 0x091229,
+          exhibitFrameHex: 0x0c1733,
+          exhibitRimHex: 0x9bcaff,
+          exhibitLightHex: 0xd8ecff,
+          exhibitPoolHex: 0x6eb3ff,
+          useEditionRimAccent: false,
+          wireColor: 0xd8e8ff,
+          wireOpacity: 0.56,
+          pedestalAccents: [0xd8ecff, 0x6eb3ff, 0xd8ecff],
+          rays: [[0xd8ecff, 0x5ca4ff], [0x8ec5ff, 0xeaf4ff], [0xcce4ff, 0x4f8eff]],
+          rayOpacity: 0.14,
+          dichroic: { prism: 0.0, c0: [0.88, 0.94, 1.0], c1: [0.42, 0.68, 0.98], c2: [0.14, 0.30, 0.72], c3: [0.76, 0.86, 0.98], spec: [0.96, 0.98, 1.0] },
+          stripStops: ['#d8e6f8', '#ffffff', '#6eb3ff', '#d8e6f8', '#ffffff'],
+          stripOpacity: 0.86,
+          particles: [0xe4f1ff, 0x7cb8ff, 0xffffff, 0x9ecbff, 0xc2d8f8],
+          particleSize: 0.074,
+          particleOpacity: 0.74,
+          particleAdditive: true,
+          plaque: { bg: '#08132c', b0: '#d8e8ff', b1: '#6eb3ff', b2: '#ffffff', num: '#9bcaff', title: '#f5f9ff', sub: '#b4cef0', hint: '#dceaff' },
+          monument: { bg: '#071026', aura1: 'rgba(110,179,255,0.26)', aura2: 'rgba(224,240,255,0.20)', b0: '#d8e8ff', b1: '#6eb3ff', b2: '#ffffff', kicker: 'PERMANENT LAPIS COLLECTION · KARACHI', kickerCol: '#9bcaff', title: '#ffffff', sub: '#c4daf5', link: '#dceaff' },
+          minimap: { fill: 'rgba(110,179,255,0.10)', stroke: 'rgba(216,232,255,0.44)', ped: 'rgba(220,234,255,0.82)', bench: 'rgba(110,179,255,0.52)', fov: 'rgba(146,194,255,0.32)', dot: '#dceaff' }
+        },
+        'nero-marquina': {
+          id: 'nero-marquina',
+          group: 'atelier',
+          name: 'Nero Marquina',
+          shortName: 'Marquina',
+          pavilionLabel: 'Nero Marquina & Liquid Gold Pavilion',
+          hallBadge: 'Marquina Hall',
+          stoneTag: 'Jet Italian & 24K Gold',
+          metaColor: '#060608',
+          titleSuffix: '3D Nero Marquina & Liquid Gold Portfolio Gallery',
+          description: 'Enter a dramatic Italian Nero Marquina jet-black marble pavilion slashed with jagged 24K liquid-gold lightning veins, mirror-polished dark gold-flecked stone floors, and warm molten gallery spotlights.',
+          swatchCss: 'linear-gradient(125deg, #050507 0%, #14151a 40%, #f5cb62 52%, #0c0d11 66%, #fff0bd 100%)',
+          orbCss: 'linear-gradient(135deg, #0b0b0e 0%, #1c1d22 50%, #f6cb61 100%)',
+          procedural: true,
+          wallStyle: 'marquina',
+          floorStyle: 'nero-gold',
+          columnUsesWall: false,
+          floorRepeat: [2, 5],
+          fogColor: 0x08080a,
+          fogDensity: 0.013,
+          exposure: 1.12,
+          hemiSky: 0xfff3d8,
+          hemiGround: 0x1a150c,
+          hemiIntensity: 0.90,
+          dirColor: 0xfff1cf,
+          dirIntensity: 0.58,
+          corridorLights: [0xffd98a, 0xfff2d9, 0xffd98a, 0xfff2d9, 0xffd98a],
+          corridorIntensity: 1.05,
+          wallMat: { color: 0xffffff, emissive: 0xffd56b, emissiveIntensity: 0.56, bumpScale: 0.018, roughness: 0.16, metalness: 0.22 },
+          ceilingMat: { color: 0xffffff, emissive: 0xffcf5c, emissiveIntensity: 0.40, bumpScale: 0.013, roughness: 0.22, metalness: 0.16 },
+          floorMat: { color: 0xffffff, emissive: 0xffd368, emissiveIntensity: 0.34, bumpScale: 0.013, roughness: 0.12, metalness: 0.34 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xffd46a, emissiveIntensity: 0.38, bumpScale: 0.015, roughness: 0.15, metalness: 0.28 },
+          ribMat: { color: 0x111217, bumpScale: 0.010, roughness: 0.26, metalness: 0.32 },
+          primaryTrim: { color: 0xf6cb61, roughness: 0.18, metalness: 0.86, emissive: 0x704e0c, emissiveIntensity: 0.40 },
+          secondaryTrim: { color: 0xc89534, roughness: 0.24, metalness: 0.78, emissive: 0x4c3308, emissiveIntensity: 0.30 },
+          baseTrimHex: 0xf6cb61,
+          crownTrimHex: 0xf6cb61,
+          trimUnlit: false,
+          bayInlays: [0xf6cb61, 0xc89534, 0xf6cb61, 0xc89534, 0xf6cb61],
+          bayInlayUnlit: false,
+          skylights: [0xffefc2, 0xffe092, 0xffefc2, 0xffe092],
+          skylightOpacity: 0.86,
+          pedestalBaseHex: 0x070709,
+          exhibitPlinthHex: 0x070709,
+          exhibitFrameHex: 0x0b0b0f,
+          exhibitRimHex: 0xf6cb61,
+          exhibitLightHex: 0xffe3a0,
+          exhibitPoolHex: 0xf6cb61,
+          useEditionRimAccent: false,
+          wireColor: 0xf6cb61,
+          wireOpacity: 0.56,
+          pedestalAccents: [0xf6cb61, 0xfff0be, 0xf6cb61],
+          rays: [[0xffe396, 0xd69a2d], [0xfff0be, 0xe5b146], [0xffe08a, 0xc88d26]],
+          rayOpacity: 0.13,
+          dichroic: { prism: 0.0, c0: [0.99, 0.86, 0.46], c1: [0.78, 0.56, 0.18], c2: [0.14, 0.13, 0.15], c3: [1.0, 0.94, 0.72], spec: [1.0, 0.96, 0.82] },
+          stripStops: ['#d4982a', '#ffebaa', '#f5cb62', '#ffebaa', '#d4982a'],
+          stripOpacity: 0.90,
+          particles: [0xffdc7d, 0xfff1be, 0xd8a038, 0xffffff],
+          particleSize: 0.074,
+          particleOpacity: 0.74,
+          particleAdditive: true,
+          plaque: { bg: '#09090c', b0: '#f6cb61', b1: '#fff1c2', b2: '#c48d24', num: '#f6cb61', title: '#faf8f2', sub: '#c9bfa8', hint: '#ffebaa' },
+          monument: { bg: '#070709', aura1: 'rgba(246,203,97,0.24)', aura2: 'rgba(255,240,190,0.16)', b0: '#f6cb61', b1: '#fff2c2', b2: '#c89228', kicker: 'PERMANENT MARQUINA COLLECTION · KARACHI', kickerCol: '#f6cb61', title: '#fffdf7', sub: '#d8ceba', link: '#ffebaa' },
+          minimap: { fill: 'rgba(246,203,97,0.08)', stroke: 'rgba(246,203,97,0.48)', ped: 'rgba(246,203,97,0.86)', bench: 'rgba(255,240,190,0.46)', fov: 'rgba(246,203,97,0.32)', dot: '#f6cb61' }
+        },
+        'amethyst-pearl': {
+          id: 'amethyst-pearl',
+          group: 'atelier',
+          name: 'Amethyst Pearl',
+          shortName: 'Amethyst',
+          pavilionLabel: 'Amethyst Crystal & Pearl Pavilion',
+          hallBadge: 'Amethyst Hall',
+          stoneTag: 'Lavender Agate & Pearl',
+          metaColor: '#170e21',
+          titleSuffix: '3D Amethyst Crystal & Pearl Portfolio Gallery',
+          description: 'Stroll through a luminous lavender-amethyst and mother-of-pearl agate pavilion woven with champagne-rose shimmer, orchid crystal reflections, and silk-veined stone floors.',
+          swatchCss: 'linear-gradient(125deg, #fbf4ff 0%, #dfc4f5 32%, #9a68cc 56%, #f2c6a0 76%, #f5e6ff 100%)',
+          orbCss: 'linear-gradient(135deg, #fbf4ff 0%, #b583de 52%, #f2c6a0 100%)',
+          procedural: true,
+          wallStyle: 'amethyst',
+          floorStyle: 'amethyst-silk',
+          columnUsesWall: false,
+          floorRepeat: [2, 4],
+          fogColor: 0xf0e4f6,
+          fogDensity: 0.0085,
+          exposure: 0.98,
+          hemiSky: 0xfcf6ff,
+          hemiGround: 0xc8aedc,
+          hemiIntensity: 0.94,
+          dirColor: 0xfff4f8,
+          dirIntensity: 0.46,
+          corridorLights: [0xffe8da, 0xebd2ff, 0xffe8da, 0xebd2ff, 0xffe8da],
+          corridorIntensity: 0.58,
+          wallMat: { color: 0xffffff, emissive: 0xffd9ba, emissiveIntensity: 0.28, bumpScale: 0.014, roughness: 0.23, metalness: 0.09 },
+          ceilingMat: { color: 0xffffff, emissive: 0xf6d4c4, emissiveIntensity: 0.22, bumpScale: 0.011, roughness: 0.29, metalness: 0.07 },
+          floorMat: { color: 0xffffff, emissive: 0xf8d2c6, emissiveIntensity: 0.18, bumpScale: 0.015, roughness: 0.14, metalness: 0.20 },
+          pedestalColMat: { color: 0xffffff, emissive: 0xf6d0c8, emissiveIntensity: 0.22, bumpScale: 0.015, roughness: 0.20, metalness: 0.16 },
+          ribMat: { color: 0xefe6f5, bumpScale: 0.008, roughness: 0.34, metalness: 0.09 },
+          primaryTrim: { color: 0xeec0a0, roughness: 0.22, metalness: 0.70, emissive: 0x5c3824, emissiveIntensity: 0.30 },
+          secondaryTrim: { color: 0xcfa2eb, roughness: 0.24, metalness: 0.62, emissive: 0x422266, emissiveIntensity: 0.28 },
+          baseTrimHex: 0xeec0a0,
+          crownTrimHex: 0xeec0a0,
+          trimUnlit: false,
+          bayInlays: [0xeec0a0, 0xcfa2eb, 0xeec0a0, 0xcfa2eb, 0xeec0a0],
+          bayInlayUnlit: false,
+          skylights: [0xf7ecff, 0xfff0e4, 0xf7ecff, 0xfff0e4],
+          skylightOpacity: 0.88,
+          pedestalBaseHex: 0x21122e,
+          exhibitPlinthHex: 0x1e102b,
+          exhibitFrameHex: 0x180d24,
+          exhibitRimHex: 0xf2c6a0,
+          exhibitLightHex: 0xf2dcff,
+          exhibitPoolHex: 0xd8aef8,
+          useEditionRimAccent: false,
+          wireColor: 0xf2c6a0,
+          wireOpacity: 0.52,
+          pedestalAccents: [0xf2c6a0, 0xd8aef8, 0xf2c6a0],
+          rays: [[0xf4dcff, 0xffe1c2], [0xffe2d6, 0xdcb4ff], [0xf2d8ff, 0xf5c2d4]],
+          rayOpacity: 0.12,
+          dichroic: { prism: 0.0, c0: [0.99, 0.95, 1.0], c1: [0.82, 0.66, 0.96], c2: [0.64, 0.42, 0.84], c3: [0.96, 0.78, 0.66], spec: [1.0, 0.96, 0.98] },
+          stripStops: ['#f2c6a0', '#fff0e4', '#cfa2eb', '#f2c6a0', '#fff0e4'],
+          stripOpacity: 0.88,
+          particles: [0xf6e6ff, 0xffe0b8, 0xd8a6f5, 0xf8c6d8, 0xffffff],
+          particleSize: 0.072,
+          particleOpacity: 0.68,
+          particleAdditive: false,
+          plaque: { bg: '#1a0f26', b0: '#f4cda4', b1: '#d8aef8', b2: '#fff0e2', num: '#f4cda4', title: '#fcf7ff', sub: '#d8c2ec', hint: '#d8aef8' },
+          monument: { bg: '#170d22', aura1: 'rgba(216,174,248,0.26)', aura2: 'rgba(244,205,164,0.24)', b0: '#f4cda4', b1: '#d8aef8', b2: '#ffefe0', kicker: 'PERMANENT AMETHYST COLLECTION · KARACHI', kickerCol: '#f4cda4', title: '#fdf9ff', sub: '#e0ccf2', link: '#f4cda4' },
+          minimap: { fill: 'rgba(216,174,248,0.10)', stroke: 'rgba(244,205,164,0.42)', ped: 'rgba(244,205,164,0.78)', bench: 'rgba(216,174,248,0.50)', fov: 'rgba(216,174,248,0.30)', dot: '#f4cda4' }
+        }
+      };
+
+      const THEME_ORDER = [
+        'rose-agate',
+        'prismatic',
+        'white-calacatta',
+        'obsidian-noir',
+        'emerald-malachite',
+        'sapphire-lapis',
+        'nero-marquina',
+        'amethyst-pearl'
+      ];
+
+      function resolveThemeId(candidate) {
+        return candidate && Object.prototype.hasOwnProperty.call(MARBLE_THEMES, candidate)
+          ? candidate
+          : DEFAULT_THEME_ID;
+      }
+
+      function readInitialThemeId() {
+        try {
+          const qp = new URLSearchParams(window.location.search).get('theme');
+          if (qp && Object.prototype.hasOwnProperty.call(MARBLE_THEMES, qp)) {
+            return qp;
+          }
+        } catch (e) { /* ignore */ }
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved && Object.prototype.hasOwnProperty.call(MARBLE_THEMES, saved)) {
+            return saved;
+          }
+        } catch (e) { /* ignore */ }
+        return DEFAULT_THEME_ID;
+      }
+
+      function persistThemeId(themeId) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, themeId);
+        } catch (e) { /* ignore */ }
+      }
+
+      const initialThemeId = readInitialThemeId();
+      document.documentElement.dataset.theme = initialThemeId;
 
       // ============================================================
       // 1. REAL LIVE PORTFOLIO EDITIONS DATA (Grounded to AREEB-AZHAR/Portfolio)
@@ -877,6 +1962,8 @@
       // ============================================================
       const state = {
         mode: 'splash', // 'splash' | 'explore' | 'modal'
+        themeId: initialThemeId,
+        themePickerOpen: false,
         autoTour: false,
         tourTime: 0,
         cinemaBars: true,
@@ -1104,12 +2191,799 @@
         return { map, bump, emissive };
       }
 
-      // Custom GLSL Rose-Gold & Mother-of-Pearl Iridescent Material (Three.js r128 compatible)
+      // ============================================================
+      // 4.5 DOMAIN-WARPED 1024x1024 POT PROCEDURAL MARBLE ENGINE & CACHE
+      //     (Zero GPU leaks: cached per themeId, MirroredRepeatWrapping on all surfaces)
+      // ============================================================
+      const themeTextureCache = Object.create(null);
+
+      function makePrng(seed) {
+        let s = (seed >>> 0) || 1;
+        return function rand() {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function createNoiseTable(seed) {
+        const rand = makePrng(seed);
+        const tbl = new Float32Array(128 * 128);
+        for (let i = 0; i < tbl.length; i++) tbl[i] = rand();
+        return tbl;
+      }
+
+      function sampleNoise(tbl, x, y) {
+        const xi = Math.floor(x);
+        const yi = Math.floor(y);
+        const fx = x - xi;
+        const fy = y - yi;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const x0 = xi & 127;
+        const y0 = yi & 127;
+        const x1 = (x0 + 1) & 127;
+        const y1 = (y0 + 1) & 127;
+        const a = tbl[x0 | (y0 << 7)];
+        const b = tbl[x1 | (y0 << 7)];
+        const c = tbl[x0 | (y1 << 7)];
+        const d = tbl[x1 | (y1 << 7)];
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function sampleFbm(tbl, x, y, octaves) {
+        let sum = 0;
+        let amp = 0.5;
+        let freq = 1;
+        let norm = 0;
+        for (let o = 0; o < octaves; o++) {
+          sum += sampleNoise(tbl, x * freq, y * freq) * amp;
+          norm += amp;
+          freq *= 2.0;
+          amp *= 0.5;
+        }
+        return sum / norm;
+      }
+
+      function sampleGradientRamp(stops, t) {
+        const clamped = t <= 0 ? 0 : t >= 1 ? 1 : t;
+        for (let i = 0; i < stops.length - 1; i++) {
+          const a = stops[i];
+          const b = stops[i + 1];
+          if (clamped >= a[0] && clamped <= b[0]) {
+            const f = (clamped - a[0]) / Math.max(1e-5, b[0] - a[0]);
+            return [
+              a[1] + (b[1] - a[1]) * f,
+              a[2] + (b[2] - a[2]) * f,
+              a[3] + (b[3] - a[3]) * f
+            ];
+          }
+        }
+        const last = stops[stops.length - 1];
+        return [last[1], last[2], last[3]];
+      }
+
+      function wrapCanvasTexture(canvas, repeatX, repeatY, anisotropy) {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.MirroredRepeatWrapping;
+        tex.wrapT = THREE.MirroredRepeatWrapping;
+        tex.repeat.set(repeatX || 2, repeatY || 2);
+        tex.anisotropy = anisotropy || 8;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function drawVeinsLayer(ctx, bCtx, eCtx, size, seed, cfg) {
+        const rand = makePrng(seed);
+        const count = cfg.count || 10;
+
+        function strokePts(targetCtx, pts, width, strokeStyle, blurPx, ox, oy) {
+          targetCtx.save();
+          targetCtx.lineCap = 'round';
+          targetCtx.lineJoin = 'round';
+          targetCtx.lineWidth = width;
+          targetCtx.strokeStyle = strokeStyle;
+          if (blurPx > 0) {
+            targetCtx.shadowColor = strokeStyle;
+            targetCtx.shadowBlur = blurPx;
+          }
+          targetCtx.beginPath();
+          targetCtx.moveTo(pts[0][0] + ox, pts[0][1] + oy);
+          for (let k = 1; k < pts.length; k++) {
+            targetCtx.lineTo(pts[k][0] + ox, pts[k][1] + oy);
+          }
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        for (let v = 0; v < count; v++) {
+          const pts = [];
+          let x = rand() * size;
+          let y = rand() * size;
+          const steps = 26 + Math.floor(rand() * 18);
+          let angle = (cfg.baseAngle !== undefined ? cfg.baseAngle : -0.58) + (rand() - 0.5) * 0.56;
+          for (let k = 0; k < steps; k++) {
+            pts.push([x, y]);
+            angle += Math.sin(k * 0.38 + v * 1.4) * (cfg.curve || 0.24) + (rand() - 0.5) * (cfg.jagged || 0.34);
+            const stepLen = 20 + rand() * 30;
+            x += Math.cos(angle) * stepLen;
+            y += Math.sin(angle) * stepLen;
+          }
+
+          if (cfg.ribbons) {
+            const group = cfg.ribbons[v % cfg.ribbons.length];
+            strokePts(ctx, pts, 38 + rand() * 18, group[0], 22, 0, 0);
+            for (let r = 0; r < group.length; r++) {
+              const shift = (r - 1.5) * 13;
+              const w = (r === 3 ? 3.2 : 8.5) + rand() * 3.8;
+              strokePts(ctx, pts, w, group[r], r === 3 ? 5 : 10, shift, shift * 0.55);
+            }
+            strokePts(ctx, pts, 2.4, 'rgba(10, 6, 26, 0.65)', 1, -5, 5);
+            strokePts(ctx, pts, 1.3, 'rgba(255, 255, 255, 0.80)', 2, 4, -3);
+            strokePts(bCtx, pts, 5.0, 'rgba(235, 235, 235, 0.58)', 2, 0, 0);
+          } else {
+            const isSecondary = cfg.secondaryColor && (v % 3 === 1);
+            const mainCol = isSecondary ? cfg.secondaryColor : cfg.primaryColor;
+            const haloCol = isSecondary ? (cfg.secondaryHalo || cfg.haloColor) : cfg.haloColor;
+            const wBase = (cfg.width || 2.4) + rand() * (cfg.widthJitter || 2.2);
+
+            if (haloCol) strokePts(ctx, pts, wBase * 3.8, haloCol, cfg.haloBlur || 8, 0, 0);
+            if (cfg.troughColor) strokePts(ctx, pts, wBase * 1.25, cfg.troughColor, 1, -2.5, 2.5);
+            strokePts(ctx, pts, wBase, mainCol, cfg.coreBlur || 1.5, 0, 0);
+            if (cfg.specularColor && !isSecondary) {
+              strokePts(ctx, pts, Math.max(0.8, wBase * 0.42), cfg.specularColor, 1, 1.0, -1.0);
+            }
+            strokePts(bCtx, pts, Math.max(2.2, wBase * 1.3), cfg.bumpColor || 'rgba(230,230,230,0.52)', 1, 0, 0);
+            if (cfg.emissiveColor && (!isSecondary || cfg.emissiveSecondary)) {
+              strokePts(eCtx, pts, Math.max(1.4, wBase * 0.95), cfg.emissiveColor, cfg.emissiveBlur || 2, 0, 0);
+            }
+          }
+
+          // Fine crisp mineral fracture tributaries
+          const branches = cfg.branches !== undefined ? cfg.branches : 3;
+          for (let b = 0; b < branches; b++) {
+            const startIdx = Math.floor(pts.length * (0.18 + rand() * 0.62));
+            const bPts = [pts[startIdx].slice()];
+            let bx = bPts[0][0];
+            let by = bPts[0][1];
+            let bAng = angle + (rand() > 0.5 ? 0.58 : -0.58) + (rand() - 0.5) * 0.4;
+            for (let m = 0; m < 10; m++) {
+              bAng += (rand() - 0.5) * 0.52;
+              bx += Math.cos(bAng) * (13 + rand() * 20);
+              by += Math.sin(bAng) * (13 + rand() * 20);
+              bPts.push([bx, by]);
+            }
+            const bCol = cfg.ribbons
+              ? cfg.ribbons[v % cfg.ribbons.length][b % 4]
+              : (cfg.branchColor || cfg.primaryColor);
+            strokePts(ctx, bPts, 0.8 + rand() * 1.1, bCol, 1, 0, 0);
+            if (cfg.emissiveColor && !cfg.ribbons) {
+              strokePts(eCtx, bPts, 0.7 + rand() * 0.7, cfg.emissiveColor, 1, 0, 0);
+            }
+          }
+        }
+      }
+
+      function generateMarbleCanvasSet(style, seed, isCeiling) {
+        const size = 1024;
+        const fieldSize = 384;
+
+        const diffCanvas = document.createElement('canvas');
+        diffCanvas.width = size;
+        diffCanvas.height = size;
+        const ctx = diffCanvas.getContext('2d');
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bCtx = bumpCanvas.getContext('2d');
+
+        const emissiveCanvas = document.createElement('canvas');
+        emissiveCanvas.width = size;
+        emissiveCanvas.height = size;
+        const eCtx = emissiveCanvas.getContext('2d');
+
+        const fDiff = document.createElement('canvas');
+        fDiff.width = fieldSize;
+        fDiff.height = fieldSize;
+        const fDiffCtx = fDiff.getContext('2d');
+        const diffImg = fDiffCtx.createImageData(fieldSize, fieldSize);
+        const dData = diffImg.data;
+
+        const fBump = document.createElement('canvas');
+        fBump.width = fieldSize;
+        fBump.height = fieldSize;
+        const fBumpCtx = fBump.getContext('2d');
+        const bumpImg = fBumpCtx.createImageData(fieldSize, fieldSize);
+        const bData = bumpImg.data;
+
+        const fEmiss = document.createElement('canvas');
+        fEmiss.width = fieldSize;
+        fEmiss.height = fieldSize;
+        const fEmissCtx = fEmiss.getContext('2d');
+        const emissImg = fEmissCtx.createImageData(fieldSize, fieldSize);
+        const eData = emissImg.data;
+
+        const tblA = createNoiseTable(seed);
+        const tblB = createNoiseTable(seed + 7919);
+
+        const palettes = {
+          malachite: [
+            [0.00, 4, 24, 17],
+            [0.18, 9, 54, 39],
+            [0.36, 17, 94, 68],
+            [0.54, 38, 148, 106],
+            [0.68, 72, 190, 142],
+            [0.82, 12, 66, 48],
+            [1.00, 5, 30, 22]
+          ],
+          'jade-veined': [
+            [0.00, 5, 20, 15],
+            [0.28, 9, 38, 29],
+            [0.58, 16, 62, 47],
+            [0.80, 26, 88, 66],
+            [1.00, 7, 26, 20]
+          ],
+          lapis: [
+            [0.00, 7, 17, 46],
+            [0.24, 13, 36, 94],
+            [0.50, 23, 62, 148],
+            [0.74, 40, 96, 202],
+            [0.90, 18, 48, 118],
+            [1.00, 9, 22, 62]
+          ],
+          'sapphire-veined': [
+            [0.00, 6, 14, 36],
+            [0.32, 11, 28, 68],
+            [0.64, 21, 50, 112],
+            [0.85, 32, 70, 146],
+            [1.00, 8, 18, 44]
+          ],
+          marquina: [
+            [0.00, 5, 5, 7],
+            [0.36, 10, 11, 14],
+            [0.72, 18, 19, 24],
+            [0.90, 28, 29, 36],
+            [1.00, 7, 8, 10]
+          ],
+          'nero-gold': [
+            [0.00, 5, 5, 7],
+            [0.45, 11, 11, 14],
+            [0.80, 19, 18, 22],
+            [1.00, 8, 8, 11]
+          ],
+          amethyst: [
+            [0.00, 250, 244, 253],
+            [0.22, 235, 218, 246],
+            [0.44, 196, 160, 228],
+            [0.64, 144, 98, 194],
+            [0.80, 108, 66, 158],
+            [0.92, 236, 210, 230],
+            [1.00, 252, 245, 252]
+          ],
+          'amethyst-silk': [
+            [0.00, 234, 218, 245],
+            [0.28, 194, 162, 224],
+            [0.58, 146, 106, 188],
+            [0.82, 218, 192, 234],
+            [1.00, 244, 234, 248]
+          ],
+          calacatta: [
+            [0.00, 248, 246, 241],
+            [0.35, 241, 238, 231],
+            [0.68, 232, 228, 221],
+            [0.88, 212, 213, 216],
+            [1.00, 246, 244, 239]
+          ],
+          obsidian: [
+            [0.00, 14, 17, 25],
+            [0.35, 20, 24, 34],
+            [0.70, 27, 32, 45],
+            [1.00, 17, 20, 29]
+          ],
+          prismatic: [
+            [0.00, 18, 11, 44],
+            [0.26, 32, 16, 74],
+            [0.52, 14, 34, 68],
+            [0.76, 48, 12, 62],
+            [1.00, 19, 12, 48]
+          ]
+        };
+
+        const ramp = palettes[style] || palettes.calacatta;
+        const isTerrazzo = style === 'terrazzo-prism' || style === 'terrazzo-dark' || style === 'obsidian-tile';
+
+        if (!isTerrazzo) {
+          const inv = 1 / fieldSize;
+          for (let y = 0; y < fieldSize; y++) {
+            const v = y * inv;
+            for (let x = 0; x < fieldSize; x++) {
+              const u = x * inv;
+              const idx = (y * fieldSize + x) * 4;
+
+              const qx = sampleFbm(tblA, u * 5.0, v * 5.0, 3);
+              const qy = sampleFbm(tblB, u * 5.0 + 3.1, v * 5.0 + 7.3, 3);
+              const wx = sampleFbm(tblA, u * 5.0 + 2.3 * qx + 1.7, v * 5.0 + 2.3 * qy + 5.2, 4);
+              const wy = sampleFbm(tblB, u * 5.0 + 2.3 * qx + 6.4, v * 5.0 + 2.3 * qy + 2.8, 3);
+
+              let strata = 0.5;
+              let ridge = 0.0;
+              let emissR = 0;
+              let emissG = 0;
+              let emissB = 0;
+
+              if (style === 'malachite' || style === 'jade-veined') {
+                const freq = style === 'jade-veined' ? 2.6 : 4.0;
+                const phase = (u * 1.45 + v * 1.05) * Math.PI * freq + wx * 9.8 + wy * 3.2;
+                const wave = 0.5 + 0.5 * Math.sin(phase + 0.55 * Math.sin(phase * 2.1));
+                strata = Math.pow(wave, 0.92);
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 7.0 + wx * 2.5, v * 7.0 + wy * 2.3, 4) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), style === 'jade-veined' ? 11.0 : 9.0);
+                emissR = 236 * ridge;
+                emissG = 194 * ridge;
+                emissB = 92 * ridge;
+              } else if (style === 'lapis' || style === 'sapphire-veined') {
+                const phase = (u * 1.2 + v * 1.35) * Math.PI * 3.0 + wx * 6.5 + wy * 2.4;
+                strata = Math.max(0, Math.min(1, 0.45 * wx + 0.35 * wy + 0.20 * (0.5 + 0.5 * Math.sin(phase))));
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 6.5 + wx * 2.7, v * 6.5 - wy * 2.4, 4) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), style === 'sapphire-veined' ? 9.5 : 7.2);
+                emissR = 216 * ridge;
+                emissG = 232 * ridge;
+                emissB = 255 * ridge;
+              } else if (style === 'marquina' || style === 'nero-gold') {
+                const phase = (u * 1.3 - v * 1.1) * Math.PI * 2.5 + wx * 5.2;
+                strata = Math.max(0, Math.min(1, 0.55 * wx + 0.25 * wy + 0.20 * (0.5 + 0.5 * Math.sin(phase))));
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 6.2 + wx * 3.0, v * 6.2 + wy * 2.8, 4) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), style === 'nero-gold' ? 10.5 : 8.8);
+                emissR = 250 * ridge;
+                emissG = 206 * ridge;
+                emissB = 96 * ridge;
+              } else if (style === 'amethyst' || style === 'amethyst-silk') {
+                const phase = (u * 1.4 - v * 1.15) * Math.PI * 3.6 + wx * 8.4 + wy * 2.6;
+                strata = 0.5 + 0.5 * Math.sin(phase + 0.32 * Math.sin(phase * 2.4));
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 6.5 + wx * 2.4, v * 6.5 + wy * 2.4, 3) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), 8.5);
+                emissR = 246 * ridge;
+                emissG = 204 * ridge;
+                emissB = 166 * ridge;
+              } else if (style === 'calacatta') {
+                const phase = (u * 1.25 + v * 1.1) * Math.PI * 2.4 + wx * 4.8;
+                strata = Math.max(0, Math.min(1, 0.52 * wx + 0.28 * wy + 0.20 * (0.5 + 0.5 * Math.sin(phase))));
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 6.2 + wx * 2.5, v * 6.2 + wy * 2.2, 4) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), 7.5);
+                emissR = 216 * ridge * 0.55;
+                emissG = 180 * ridge * 0.55;
+                emissB = 104 * ridge * 0.55;
+              } else if (style === 'obsidian') {
+                strata = Math.max(0, Math.min(1, 0.62 * wx + 0.38 * wy));
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 7.5 + wx * 1.8, v * 7.5 + wy * 1.8, 3) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), 12.0) * 0.45;
+                emissR = 110 * ridge;
+                emissG = 135 * ridge;
+                emissB = 185 * ridge;
+              } else {
+                // Prismatic fluid acrylic base
+                const phase = (u * 1.3 + v * 1.1) * Math.PI * 3.0 + wx * 7.2 + wy * 3.0;
+                strata = 0.5 + 0.5 * Math.sin(phase);
+                const rRaw = 1.0 - Math.abs(2.0 * sampleFbm(tblB, u * 5.8 + wx * 2.8, v * 5.8 - wy * 2.6, 3) - 1.0);
+                ridge = Math.pow(Math.max(0, rRaw), 6.0);
+                emissR = 180 * ridge;
+                emissG = 120 * ridge;
+                emissB = 255 * ridge;
+              }
+
+              const rgb = sampleGradientRamp(ramp, strata);
+              let r = rgb[0];
+              let g = rgb[1];
+              let b = rgb[2];
+
+              if (ridge > 0.03) {
+                if (style === 'calacatta') {
+                  // Cool slate Carrara mineral veins blended with warm Calacatta gold
+                  const warm = qx > 0.54;
+                  const vr = warm ? 196 : 122;
+                  const vg = warm ? 162 : 130;
+                  const vb = warm ? 96 : 146;
+                  const blend = Math.min(0.88, ridge * 1.25);
+                  r = r * (1 - blend) + vr * blend;
+                  g = g * (1 - blend) + vg * blend;
+                  b = b * (1 - blend) + vb * blend;
+                } else if (style === 'lapis' || style === 'sapphire-veined') {
+                  const blend = Math.min(0.92, ridge * 1.35);
+                  r = r * (1 - blend) + 232 * blend;
+                  g = g * (1 - blend) + 242 * blend;
+                  b = b * (1 - blend) + 255 * blend;
+                } else if (style === 'marquina' || style === 'nero-gold') {
+                  const blend = Math.min(0.96, ridge * 1.5);
+                  r = r * (1 - blend) + 248 * blend;
+                  g = g * (1 - blend) + 206 * blend;
+                  b = b * (1 - blend) + 96 * blend;
+                } else if (style === 'malachite' || style === 'jade-veined') {
+                  const blend = Math.min(0.90, ridge * 1.4);
+                  r = r * (1 - blend) + 236 * blend;
+                  g = g * (1 - blend) + 194 * blend;
+                  b = b * (1 - blend) + 92 * blend;
+                } else if (style === 'amethyst' || style === 'amethyst-silk') {
+                  const blend = Math.min(0.82, ridge * 1.2);
+                  r = r * (1 - blend) + 245 * blend;
+                  g = g * (1 - blend) + 206 * blend;
+                  b = b * (1 - blend) + 168 * blend;
+                } else if (style === 'prismatic') {
+                  const blend = Math.min(0.75, ridge * 1.1);
+                  const huePick = (wx * 3.0) % 3;
+                  const vr = huePick < 1 ? 0 : huePick < 2 ? 255 : 168;
+                  const vg = huePick < 1 ? 235 : huePick < 2 ? 46 : 85;
+                  const vb = huePick < 1 ? 255 : huePick < 2 ? 147 : 247;
+                  r = r * (1 - blend) + vr * blend;
+                  g = g * (1 - blend) + vg * blend;
+                  b = b * (1 - blend) + vb * blend;
+                } else {
+                  const blend = Math.min(0.50, ridge);
+                  r = r * (1 - blend) + 88 * blend;
+                  g = g * (1 - blend) + 104 * blend;
+                  b = b * (1 - blend) + 132 * blend;
+                }
+              }
+
+              dData[idx] = Math.min(255, Math.max(0, Math.round(r)));
+              dData[idx + 1] = Math.min(255, Math.max(0, Math.round(g)));
+              dData[idx + 2] = Math.min(255, Math.max(0, Math.round(b)));
+              dData[idx + 3] = 255;
+
+              const lum = Math.min(255, Math.max(0, Math.round(strata * 165 + ridge * 90)));
+              bData[idx] = lum;
+              bData[idx + 1] = lum;
+              bData[idx + 2] = lum;
+              bData[idx + 3] = 255;
+
+              eData[idx] = Math.min(255, Math.max(0, Math.round(emissR)));
+              eData[idx + 1] = Math.min(255, Math.max(0, Math.round(emissG)));
+              eData[idx + 2] = Math.min(255, Math.max(0, Math.round(emissB)));
+              eData[idx + 3] = 255;
+            }
+          }
+
+          fDiffCtx.putImageData(diffImg, 0, 0);
+          fBumpCtx.putImageData(bumpImg, 0, 0);
+          fEmissCtx.putImageData(emissImg, 0, 0);
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(fDiff, 0, 0, size, size);
+          bCtx.imageSmoothingEnabled = true;
+          bCtx.drawImage(fBump, 0, 0, size, size);
+          eCtx.imageSmoothingEnabled = true;
+          eCtx.drawImage(fEmiss, 0, 0, size, size);
+        } else {
+          // Crisp 1024x1024 Architectural Terrazzo / Obsidian Stone Tile Floors
+          const rand = makePrng(seed + 303);
+          ctx.fillStyle = style === 'terrazzo-prism' ? '#111022' : style === 'terrazzo-dark' ? '#12151e' : '#0e1017';
+          ctx.fillRect(0, 0, size, size);
+          bCtx.fillStyle = '#808080';
+          bCtx.fillRect(0, 0, size, size);
+          eCtx.fillStyle = '#000000';
+          eCtx.fillRect(0, 0, size, size);
+
+          const chipPalette = [
+            'rgba(56, 189, 248, 0.72)',
+            'rgba(236, 72, 153, 0.68)',
+            'rgba(168, 85, 247, 0.68)',
+            'rgba(52, 211, 153, 0.68)',
+            'rgba(250, 204, 21, 0.72)',
+            'rgba(251, 113, 133, 0.68)'
+          ];
+
+          const fleckCount = style === 'obsidian-tile' ? 1400 : 1850;
+          for (let i = 0; i < fleckCount; i++) {
+            const fx = rand() * size;
+            const fy = rand() * size;
+            const fs = 2 + rand() * (style === 'obsidian-tile' ? 2.5 : 4.5);
+            const bright = rand() > (style === 'terrazzo-prism' ? 0.80 : 0.90);
+            if (bright && style === 'terrazzo-prism') {
+              const col = chipPalette[i % chipPalette.length];
+              ctx.fillStyle = col;
+              ctx.fillRect(fx, fy, fs, fs);
+              eCtx.fillStyle = col;
+              eCtx.fillRect(fx, fy, fs, fs);
+              bCtx.fillStyle = '#b4b4b4';
+              bCtx.fillRect(fx, fy, fs, fs);
+            } else if (bright && style === 'terrazzo-dark') {
+              ctx.fillStyle = i % 3 === 0 ? 'rgba(236, 204, 132, 0.44)' : 'rgba(235, 228, 214, 0.36)';
+              ctx.fillRect(fx, fy, fs, fs);
+              bCtx.fillStyle = '#a8a8a8';
+              bCtx.fillRect(fx, fy, fs, fs);
+            } else {
+              const v = 18 + Math.floor(rand() * 24);
+              ctx.fillStyle = `rgb(${v},${v + 2},${v + 8})`;
+              ctx.fillRect(fx, fy, 2.5, 2.5);
+            }
+          }
+
+          ctx.strokeStyle = style === 'terrazzo-prism'
+            ? 'rgba(192, 132, 252, 0.20)'
+            : style === 'terrazzo-dark'
+              ? 'rgba(240, 201, 125, 0.14)'
+              : 'rgba(255, 255, 255, 0.06)';
+          ctx.lineWidth = 2;
+          for (let gx = 0; gx <= size; gx += 256) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, size); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, gx); ctx.lineTo(size, gx); ctx.stroke();
+          }
+          bCtx.strokeStyle = '#404040';
+          bCtx.lineWidth = 3;
+          for (let gx = 0; gx <= size; gx += 256) {
+            bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, size); bCtx.stroke();
+            bCtx.beginPath(); bCtx.moveTo(0, gx); bCtx.lineTo(size, gx); bCtx.stroke();
+          }
+          return { diffCanvas, bumpCanvas, emissiveCanvas };
+        }
+
+        // Vector-sharp 1024x1024 metallic foil veining, calcite fractures & architectural stone joints
+        if (style === 'prismatic') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: isCeiling ? 8 : 12,
+            ribbons: [
+              ['rgba(0, 245, 255, 0.88)', 'rgba(0, 245, 160, 0.82)', 'rgba(59, 130, 246, 0.84)', 'rgba(255, 214, 102, 0.90)'],
+              ['rgba(255, 46, 147, 0.90)', 'rgba(168, 85, 247, 0.85)', 'rgba(255, 107, 53, 0.84)', 'rgba(255, 232, 160, 0.88)'],
+              ['rgba(124, 58, 237, 0.88)', 'rgba(0, 229, 255, 0.86)', 'rgba(244, 63, 94, 0.86)', 'rgba(255, 255, 255, 0.82)'],
+              ['rgba(255, 183, 3, 0.88)', 'rgba(255, 46, 147, 0.86)', 'rgba(0, 245, 160, 0.82)', 'rgba(139, 92, 246, 0.86)']
+            ],
+            branches: 3
+          });
+          // Glossy resin sparkle cells
+          const rCell = makePrng(seed + 404);
+          for (let i = 0; i < 120; i++) {
+            const cx = rCell() * size;
+            const cy = rCell() * size;
+            const rad = 2 + rCell() * 7;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 230, 128, 0.46)' : i % 3 === 1 ? 'rgba(0, 245, 255, 0.42)' : 'rgba(255, 46, 147, 0.40)';
+            ctx.fill();
+          }
+          // Self-luminous prismatic fluid-acrylic emissive map matches diffuse
+          eCtx.drawImage(diffCanvas, 0, 0);
+        } else if (style === 'malachite' || style === 'jade-veined') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: style === 'jade-veined' ? 8 : (isCeiling ? 7 : 11),
+            width: style === 'jade-veined' ? 1.8 : 2.6,
+            widthJitter: 2.0,
+            primaryColor: 'rgba(236, 194, 96, 0.86)',
+            secondaryColor: 'rgba(92, 222, 166, 0.52)',
+            haloColor: 'rgba(176, 134, 48, 0.24)',
+            troughColor: 'rgba(3, 18, 13, 0.55)',
+            specularColor: 'rgba(255, 240, 186, 0.88)',
+            branchColor: 'rgba(226, 182, 82, 0.62)',
+            emissiveColor: 'rgba(246, 206, 108, 0.85)',
+            branches: 3
+          });
+        } else if (style === 'lapis' || style === 'sapphire-veined') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: style === 'sapphire-veined' ? 8 : (isCeiling ? 7 : 12),
+            width: style === 'sapphire-veined' ? 1.7 : 2.5,
+            widthJitter: 2.2,
+            primaryColor: 'rgba(232, 242, 255, 0.84)',
+            secondaryColor: 'rgba(148, 198, 255, 0.65)',
+            haloColor: 'rgba(166, 206, 255, 0.22)',
+            troughColor: 'rgba(5, 13, 36, 0.48)',
+            specularColor: 'rgba(255, 255, 255, 0.90)',
+            branchColor: 'rgba(204, 226, 255, 0.58)',
+            emissiveColor: 'rgba(210, 232, 255, 0.78)',
+            emissiveSecondary: true,
+            branches: 3
+          });
+          // Fine lapis silver-pyrite crystalline specks
+          const rSpk = makePrng(seed + 505);
+          for (let i = 0; i < 240; i++) {
+            const sx = rSpk() * size;
+            const sy = rSpk() * size;
+            const sw = 1.2 + rSpk() * 2.2;
+            ctx.fillStyle = i % 4 === 0 ? 'rgba(242, 224, 168, 0.58)' : 'rgba(230, 242, 255, 0.62)';
+            ctx.fillRect(sx, sy, sw, sw);
+            eCtx.fillStyle = 'rgba(215, 232, 255, 0.55)';
+            eCtx.fillRect(sx, sy, sw, sw);
+          }
+        } else if (style === 'marquina' || style === 'nero-gold') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: style === 'nero-gold' ? 9 : (isCeiling ? 8 : 13),
+            width: style === 'nero-gold' ? 2.0 : 2.9,
+            widthJitter: 2.4,
+            jagged: 0.48,
+            primaryColor: 'rgba(248, 206, 98, 0.92)',
+            secondaryColor: 'rgba(245, 242, 235, 0.72)',
+            haloColor: 'rgba(202, 148, 42, 0.24)',
+            secondaryHalo: 'rgba(255, 255, 255, 0.12)',
+            troughColor: 'rgba(0, 0, 0, 0.72)',
+            specularColor: 'rgba(255, 245, 204, 0.94)',
+            branchColor: 'rgba(242, 196, 86, 0.70)',
+            emissiveColor: 'rgba(255, 212, 98, 0.92)',
+            branches: 4
+          });
+          if (style === 'nero-gold') {
+            const rFlk = makePrng(seed + 606);
+            for (let i = 0; i < 260; i++) {
+              const sx = rFlk() * size;
+              const sy = rFlk() * size;
+              const sw = 1.2 + rFlk() * 2.6;
+              ctx.fillStyle = 'rgba(246, 204, 96, 0.55)';
+              ctx.fillRect(sx, sy, sw, sw);
+              eCtx.fillStyle = 'rgba(255, 214, 102, 0.62)';
+              eCtx.fillRect(sx, sy, sw, sw);
+            }
+          }
+        } else if (style === 'amethyst' || style === 'amethyst-silk') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: isCeiling ? 7 : 10,
+            width: 2.2,
+            widthJitter: 1.8,
+            primaryColor: 'rgba(242, 198, 152, 0.78)',
+            secondaryColor: 'rgba(136, 88, 186, 0.42)',
+            haloColor: 'rgba(244, 202, 178, 0.24)',
+            troughColor: 'rgba(92, 54, 134, 0.26)',
+            specularColor: 'rgba(255, 244, 232, 0.88)',
+            branchColor: 'rgba(234, 182, 168, 0.56)',
+            emissiveColor: 'rgba(248, 212, 176, 0.78)',
+            branches: 3
+          });
+        } else if (style === 'calacatta') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: isCeiling ? 9 : 14,
+            width: isCeiling ? 1.6 : 2.3,
+            widthJitter: 2.0,
+            primaryColor: 'rgba(122, 130, 146, 0.44)',
+            secondaryColor: 'rgba(192, 154, 84, 0.48)',
+            haloColor: 'rgba(166, 174, 188, 0.16)',
+            secondaryHalo: 'rgba(205, 182, 134, 0.18)',
+            branchColor: 'rgba(145, 153, 166, 0.28)',
+            emissiveColor: 'rgba(220, 184, 108, 0.45)',
+            emissiveSecondary: true,
+            branches: 3
+          });
+        } else if (style === 'obsidian') {
+          drawVeinsLayer(ctx, bCtx, eCtx, size, seed + 101, {
+            count: 6,
+            width: 1.4,
+            widthJitter: 1.2,
+            primaryColor: 'rgba(72, 84, 112, 0.26)',
+            secondaryColor: 'rgba(186, 152, 92, 0.20)',
+            haloColor: 'rgba(30, 38, 56, 0.16)',
+            branchColor: 'rgba(64, 74, 98, 0.20)',
+            branches: 2
+          });
+        }
+
+        // Crisp architectural bookmatched 2x2 slab joints
+        const seamCol = (style === 'calacatta' || style === 'amethyst' || style === 'amethyst-silk')
+          ? 'rgba(140, 130, 142, 0.22)'
+          : 'rgba(255, 255, 255, 0.10)';
+        ctx.strokeStyle = seamCol;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(1, 1, size - 2, size - 2);
+        ctx.beginPath();
+        ctx.moveTo(size / 2, 0); ctx.lineTo(size / 2, size);
+        ctx.moveTo(0, size / 2); ctx.lineTo(size, size / 2);
+        ctx.stroke();
+
+        bCtx.strokeStyle = '#484848';
+        bCtx.lineWidth = 2.5;
+        bCtx.strokeRect(1, 1, size - 2, size - 2);
+        bCtx.beginPath();
+        bCtx.moveTo(size / 2, 0); bCtx.lineTo(size / 2, size);
+        bCtx.moveTo(0, size / 2); bCtx.lineTo(size, size / 2);
+        bCtx.stroke();
+
+        return { diffCanvas, bumpCanvas, emissiveCanvas };
+      }
+
+      function createStripTextureForTheme(theme) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 32;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, 512);
+        const stops = theme.stripStops || ['#f3c969', '#ffe8b5', '#e8a6ab', '#f3c969', '#ffe8b5'];
+        stops.forEach((col, i) => {
+          g.addColorStop(i / Math.max(1, stops.length - 1), col);
+        });
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 32, 512);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      // Brushed 24K champagne & rose-gold corridor rail texture (default Rose Agate helper)
+      function createGoldStripTexture() {
+        return createStripTextureForTheme(MARBLE_THEMES['rose-agate']);
+      }
+
+      function getThemeTextures(themeId) {
+        const id = resolveThemeId(themeId);
+        if (themeTextureCache[id]) return themeTextureCache[id];
+
+        const theme = MARBLE_THEMES[id];
+        if (!theme.procedural) {
+          // Default Rose-Quartz & 24K Gold uses real bookmatched JPG artwork
+          const wallSide = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+            variant: 'agate', repeatX: 5, repeatY: 1
+          });
+          const wallEnd = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+            variant: 'agate', repeatX: 2, repeatY: 1
+          });
+          const ceiling = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+            variant: 'agate', repeatX: 2, repeatY: 6
+          });
+          const floor = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+            variant: 'silk', repeatX: 2, repeatY: 4
+          });
+          const column = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+            variant: 'silk', repeatX: 1, repeatY: 1
+          });
+          const bundle = {
+            wallSide,
+            wallEnd,
+            ceiling,
+            floor,
+            column,
+            strip: createGoldStripTexture(),
+            monument: createMonumentTexture(theme)
+          };
+          themeTextureCache[id] = bundle;
+          return bundle;
+        }
+
+        // Procedural 1024x1024 POT domain-warped luxury stone & terrazzo textures (cached once per theme)
+        const baseSeed = id.split('').reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 17) >>> 0;
+        const wallCanvases = generateMarbleCanvasSet(theme.wallStyle, baseSeed, false);
+        const floorCanvases = generateMarbleCanvasSet(theme.floorStyle, baseSeed + 577, false);
+        const colSource = theme.columnUsesWall ? wallCanvases : floorCanvases;
+        const fRep = theme.floorRepeat || [2, 5];
+
+        const bundle = {
+          wallSide: {
+            map: wrapCanvasTexture(wallCanvases.diffCanvas, 5, 1, 8),
+            bump: wrapCanvasTexture(wallCanvases.bumpCanvas, 5, 1, 4),
+            emissive: wrapCanvasTexture(wallCanvases.emissiveCanvas, 5, 1, 4)
+          },
+          wallEnd: {
+            map: wrapCanvasTexture(wallCanvases.diffCanvas, 2, 1, 8),
+            bump: wrapCanvasTexture(wallCanvases.bumpCanvas, 2, 1, 4),
+            emissive: wrapCanvasTexture(wallCanvases.emissiveCanvas, 2, 1, 4)
+          },
+          ceiling: {
+            map: wrapCanvasTexture(wallCanvases.diffCanvas, 2, 6, 8),
+            bump: wrapCanvasTexture(wallCanvases.bumpCanvas, 2, 6, 4),
+            emissive: wrapCanvasTexture(wallCanvases.emissiveCanvas, 2, 6, 4)
+          },
+          floor: {
+            map: wrapCanvasTexture(floorCanvases.diffCanvas, fRep[0], fRep[1], 8),
+            bump: wrapCanvasTexture(floorCanvases.bumpCanvas, fRep[0], fRep[1], 4),
+            emissive: wrapCanvasTexture(floorCanvases.emissiveCanvas, fRep[0], fRep[1], 4)
+          },
+          column: {
+            map: wrapCanvasTexture(colSource.diffCanvas, 1, 1, 8),
+            bump: wrapCanvasTexture(colSource.bumpCanvas, 1, 1, 4),
+            emissive: wrapCanvasTexture(colSource.emissiveCanvas, 1, 1, 4)
+          },
+          strip: createStripTextureForTheme(theme),
+          monument: createMonumentTexture(theme)
+        };
+
+        themeTextureCache[id] = bundle;
+        return bundle;
+      }
+
+      // Custom GLSL Theme-Aware Dichroic & Mother-of-Pearl Iridescent Material (Three.js r128 compatible)
       function createDichroicMaterial(phaseOffset = 0) {
+        const d = MARBLE_THEMES[DEFAULT_THEME_ID].dichroic;
         return new THREE.ShaderMaterial({
           uniforms: {
             uTime: { value: 0 },
-            uPhase: { value: phaseOffset }
+            uPhase: { value: phaseOffset },
+            uPrismMode: { value: d.prism },
+            uColor0: { value: new THREE.Vector3(d.c0[0], d.c0[1], d.c0[2]) },
+            uColor1: { value: new THREE.Vector3(d.c1[0], d.c1[1], d.c1[2]) },
+            uColor2: { value: new THREE.Vector3(d.c2[0], d.c2[1], d.c2[2]) },
+            uColor3: { value: new THREE.Vector3(d.c3[0], d.c3[1], d.c3[2]) },
+            uSpecColor: { value: new THREE.Vector3(d.spec[0], d.spec[1], d.spec[2]) }
           },
           vertexShader: [
             'varying vec3 vWorldNormal;',
@@ -1124,18 +2998,27 @@
           fragmentShader: [
             'uniform float uTime;',
             'uniform float uPhase;',
+            'uniform float uPrismMode;',
+            'uniform vec3 uColor0;',
+            'uniform vec3 uColor1;',
+            'uniform vec3 uColor2;',
+            'uniform vec3 uColor3;',
+            'uniform vec3 uSpecColor;',
             'varying vec3 vWorldNormal;',
             'varying vec3 vWorldPos;',
-            'vec3 roseGoldPalette(float t) {',
-            '  vec3 pearl = vec3(0.99, 0.93, 0.94);',
-            '  vec3 blush = vec3(0.94, 0.72, 0.77);',
-            '  vec3 rosegold = vec3(0.89, 0.59, 0.56);',
-            '  vec3 gold24k = vec3(0.97, 0.80, 0.44);',
+            'vec3 luxuryPalette(float t) {',
             '  float f = fract(t);',
-            '  if (f < 0.25) return mix(pearl, blush, f * 4.0);',
-            '  if (f < 0.50) return mix(blush, rosegold, (f - 0.25) * 4.0);',
-            '  if (f < 0.75) return mix(rosegold, gold24k, (f - 0.50) * 4.0);',
-            '  return mix(gold24k, pearl, (f - 0.75) * 4.0);',
+            '  if (f < 0.25) return mix(uColor0, uColor1, f * 4.0);',
+            '  if (f < 0.50) return mix(uColor1, uColor2, (f - 0.25) * 4.0);',
+            '  if (f < 0.75) return mix(uColor2, uColor3, (f - 0.50) * 4.0);',
+            '  return mix(uColor3, uColor0, (f - 0.75) * 4.0);',
+            '}',
+            'vec3 prismPalette(float t) {',
+            '  vec3 a = vec3(0.56, 0.54, 0.64);',
+            '  vec3 b = vec3(0.44, 0.43, 0.38);',
+            '  vec3 c = vec3(1.0, 1.0, 1.0);',
+            '  vec3 d = vec3(0.00, 0.33, 0.67);',
+            '  return a + b * cos(6.28318 * (c * t + d));',
             '}',
             'void main() {',
             '  vec3 N = normalize(vWorldNormal);',
@@ -1144,19 +3027,19 @@
             '  float fresnel = pow(1.0 - ndotv, 2.0);',
             '  vec3 L1 = normalize(vec3(0.45, 1.0, 0.55));',
             '  vec3 L2 = normalize(vec3(-0.6, 0.45, -0.4));',
-            '  float diff = 0.62 + 0.38 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0);',
+            '  float diff = 0.60 + 0.40 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0);',
             '  vec3 H = normalize(L1 + V);',
-            '  float spec = pow(max(dot(N, H), 0.0), 44.0);',
-            '  float shift = fresnel * 0.92 + N.y * 0.22 + N.x * 0.16 + uTime * 0.08 + uPhase;',
-            '  vec3 irid = roseGoldPalette(shift);',
-            '  vec3 col = irid * diff + vec3(1.0, 0.95, 0.86) * (spec * 0.92 + fresnel * 0.32);',
+            '  float spec = pow(max(dot(N, H), 0.0), 42.0);',
+            '  float shift = fresnel * (uPrismMode > 0.5 ? 1.1 : 0.92) + N.y * 0.22 + N.x * 0.18 + uTime * (uPrismMode > 0.5 ? 0.11 : 0.08) + uPhase;',
+            '  vec3 irid = uPrismMode > 0.5 ? prismPalette(shift) : luxuryPalette(shift);',
+            '  vec3 col = irid * diff + uSpecColor * (spec * 0.90 + fresnel * 0.32);',
             '  gl_FragColor = vec4(col, 1.0);',
             '}'
           ].join('\n')
         });
       }
 
-      // Custom GLSL Soft Champagne-Gold & Rose-Blush Volumetric Skylight Beam Shader
+      // Custom GLSL Volumetric Skylight Beam Shader
       function createVolumetricRayMaterial(hexA, hexB) {
         return new THREE.ShaderMaterial({
           uniforms: {
@@ -1195,25 +3078,6 @@
           depthWrite: false,
           blending: THREE.AdditiveBlending
         });
-      }
-
-      // Brushed 24K champagne & rose-gold corridor rail texture
-      function createGoldStripTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 32;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        const g = ctx.createLinearGradient(0, 0, 0, 512);
-        g.addColorStop(0.0, '#f3c969');
-        g.addColorStop(0.25, '#ffe8b5');
-        g.addColorStop(0.50, '#e8a6ab');
-        g.addColorStop(0.75, '#f3c969');
-        g.addColorStop(1.0, '#ffe8b5');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 32, 512);
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.needsUpdate = true;
-        return tex;
       }
 
       // Procedural fallback artwork texture (shown while live iframe boots or in Art Mode)
@@ -1331,36 +3195,38 @@
         return tex;
       }
 
-      function createPlaqueTexture(ed) {
+      function createPlaqueTexture(ed, theme) {
+        const t = theme || MARBLE_THEMES[state.themeId] || MARBLE_THEMES[DEFAULT_THEME_ID];
+        const pq = t.plaque;
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 256;
         const ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#1d0f15';
+        ctx.fillStyle = pq.bg;
         ctx.fillRect(0, 0, 512, 256);
 
         const borderGrad = ctx.createLinearGradient(0, 0, 512, 256);
-        borderGrad.addColorStop(0, '#f3c969');
-        borderGrad.addColorStop(0.5, '#f6b8c0');
-        borderGrad.addColorStop(1, '#ffe6a7');
+        borderGrad.addColorStop(0, t.useEditionRimAccent ? ed.accent : pq.b0);
+        borderGrad.addColorStop(0.5, pq.b1);
+        borderGrad.addColorStop(1, pq.b2);
         ctx.strokeStyle = borderGrad;
         ctx.lineWidth = 6;
         ctx.strokeRect(8, 8, 496, 240);
 
-        ctx.fillStyle = '#f3c969';
+        ctx.fillStyle = t.useEditionRimAccent ? ed.accent : pq.num;
         ctx.font = '600 22px "JetBrains Mono", monospace';
         ctx.fillText(`EDITION ${ed.num}  //  ${ed.year}`, 34, 62, 444);
 
-        ctx.fillStyle = '#fff5f6';
+        ctx.fillStyle = pq.title;
         ctx.font = '600 34px Georgia, serif';
         ctx.fillText(ed.title, 34, 126, 444);
 
-        ctx.fillStyle = '#e7c5cb';
+        ctx.fillStyle = pq.sub;
         ctx.font = '400 17px Inter, sans-serif';
         ctx.fillText(ed.subtitle, 34, 174, 444);
 
-        ctx.fillStyle = '#f8d68b';
+        ctx.fillStyle = pq.hint;
         ctx.font = '500 17px "JetBrains Mono", monospace';
         ctx.fillText('[ CLICK OR PRESS E TO INSPECT ]', 34, 222, 444);
 
@@ -1369,55 +3235,57 @@
         return tex;
       }
 
-      function createMonumentTexture() {
+      function createMonumentTexture(theme) {
+        const t = theme || MARBLE_THEMES[DEFAULT_THEME_ID];
+        const m = t.monument;
         const canvas = document.createElement('canvas');
         canvas.width = 1024;
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#1b0d13';
+        ctx.fillStyle = m.bg;
         ctx.fillRect(0, 0, 1024, 512);
 
         const aura1 = ctx.createRadialGradient(300, 190, 20, 300, 190, 420);
-        aura1.addColorStop(0, 'rgba(246, 184, 192, 0.24)');
-        aura1.addColorStop(1, 'rgba(27, 13, 19, 0)');
+        aura1.addColorStop(0, m.aura1);
+        aura1.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura1;
         ctx.fillRect(0, 0, 1024, 512);
 
         const aura2 = ctx.createRadialGradient(740, 320, 20, 740, 320, 420);
-        aura2.addColorStop(0, 'rgba(243, 201, 105, 0.24)');
-        aura2.addColorStop(1, 'rgba(27, 13, 19, 0)');
+        aura2.addColorStop(0, m.aura2);
+        aura2.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura2;
         ctx.fillRect(0, 0, 1024, 512);
 
         const borderGrad = ctx.createLinearGradient(32, 32, 992, 480);
-        borderGrad.addColorStop(0, '#f3c969');
-        borderGrad.addColorStop(0.5, '#f6b8c0');
-        borderGrad.addColorStop(1, '#ffe6a7');
+        borderGrad.addColorStop(0, m.b0);
+        borderGrad.addColorStop(0.5, m.b1);
+        borderGrad.addColorStop(1, m.b2);
         ctx.strokeStyle = borderGrad;
         ctx.lineWidth = 4;
         ctx.strokeRect(32, 32, 960, 448);
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#f3c969';
+        ctx.fillStyle = m.kickerCol;
         ctx.font = '500 22px "JetBrains Mono", monospace';
-        ctx.fillText('PERMANENT ROSE-GOLD COLLECTION · KARACHI', 512, 152);
+        ctx.fillText(m.kicker, 512, 152);
 
-        ctx.fillStyle = '#fff7f8';
+        ctx.fillStyle = m.title;
         ctx.font = '500 84px Georgia, serif';
         ctx.fillText('AREEB AZHAR', 512, 258);
 
-        ctx.fillStyle = '#eed0d5';
+        ctx.fillStyle = m.sub;
         ctx.font = '400 22px Inter, sans-serif';
         ctx.fillText('SOFTWARE ENGINEERING · 3D INTERACTIVE SYSTEMS · CHRONOS', 512, 326);
 
         const barGrad = ctx.createLinearGradient(310, 0, 714, 0);
-        barGrad.addColorStop(0, '#f6b8c0');
-        barGrad.addColorStop(0.5, '#f3c969');
-        barGrad.addColorStop(1, '#f6b8c0');
+        barGrad.addColorStop(0, m.b1);
+        barGrad.addColorStop(0.5, m.b0);
+        barGrad.addColorStop(1, m.b2);
         ctx.fillStyle = barGrad;
         ctx.fillRect(362, 352, 300, 3);
 
-        ctx.fillStyle = '#f8d68b';
+        ctx.fillStyle = m.link;
         ctx.font = '400 18px "JetBrains Mono", monospace';
         ctx.fillText('github.com/AREEB-AZHAR', 512, 404);
 
@@ -1427,7 +3295,7 @@
       }
 
       // ============================================================
-      // 5. THREE.JS ROSE-QUARTZ & 24K GOLD MARBLE PAVILION SETUP
+      // 5. THREE.JS LUXURY MARBLE PAVILION SETUP (8 LIVE SHADES)
       //    (Alpha-transparent WebGL layered over CSS3D live websites)
       // ============================================================
       const container = document.getElementById('canvas-container');
@@ -1451,9 +3319,12 @@
         renderer.toneMappingExposure = 0.98;
         container.appendChild(renderer.domElement);
       } catch (err) {
+        const fallbackSplash = document.getElementById('splash-overlay');
+        if (fallbackSplash) fallbackSplash.classList.add('hidden-splash');
+        container.style.cursor = 'auto';
         container.innerHTML = `
-          <div class="flex flex-col items-center justify-center h-full text-rose-100 p-8 text-center gap-4">
-            <p class="max-w-md text-sm text-rose-200">WebGL is unavailable on this browser or device. Explore all five real portfolio generations in the 2D Editions Index instead.</p>
+          <div class="flex flex-col items-center justify-center h-full text-slate-100 p-8 text-center gap-4">
+            <p class="max-w-md text-sm text-slate-300">WebGL is unavailable on this browser or device. Explore all five real portfolio generations in the 2D Editions Index instead.</p>
             <div class="flex flex-wrap gap-3 justify-center">
               <a href="./portfolio/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-200 text-slate-950 font-semibold text-sm hover:bg-amber-100 transition-colors">Enter Latest Portfolio →</a>
               <a href="./editions/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white font-medium text-sm hover:bg-white/15 transition-colors">Open 2D Editions Index</a>
@@ -1463,7 +3334,7 @@
         return;
       }
 
-      // Warm Luminous Rose-Quartz & Champagne Museum Lighting
+      // Warm Luminous Rose-Quartz & Champagne Museum Lighting (dynamically re-tuned per marble theme)
       const hemiLight = new THREE.HemisphereLight(0xfff7f6, 0xdcaeb7, 0.94);
       scene.add(hemiLight);
 
@@ -1471,6 +3342,7 @@
       dirLight.position.set(4, 14, 10);
       scene.add(dirLight);
 
+      const corridorLights = [];
       const corridorLightConfigs = [
         { z: 20, hex: 0xffe8d2 },
         { z: 10, hex: 0xffdce3 },
@@ -1482,6 +3354,7 @@
         const pl = new THREE.PointLight(cfg.hex, 0.56, 26, 1.6);
         pl.position.set(0, 7.6, cfg.z);
         scene.add(pl);
+        corridorLights.push(pl);
       });
 
       // Bookmatched Rose-Quartz & 24K Gold Foil Agate (Walls & Ceiling) + Sculpted Rose-Gold Silk (Floor, Benches & Pedestals)
@@ -1566,6 +3439,20 @@
         emissive: new THREE.Color(0x5a2824),
         emissiveIntensity: 0.28
       });
+      const baseTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xf0c76e,
+        roughness: 0.22,
+        metalness: 0.70,
+        emissive: new THREE.Color(0x6e4a10),
+        emissiveIntensity: 0.34
+      });
+      const crownTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xf0c76e,
+        roughness: 0.22,
+        metalness: 0.70,
+        emissive: new THREE.Color(0x6e4a10),
+        emissiveIntensity: 0.34
+      });
 
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 58), floorMat);
       floor.rotation.x = -Math.PI / 2;
@@ -1595,18 +3482,18 @@
       entranceWall.position.set(0, 4.5, 28);
       scene.add(entranceWall);
 
-      // Gleaming 24K gold baseboards & rose-gold crown molding along all side walls
+      // Architectural baseboards & crown molding along all side walls
       [-8.95, 8.95].forEach(x => {
-        const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 56), goldMat);
+        const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 56), baseTrimMat);
         baseTrim.position.set(x, 0.07, 0);
         scene.add(baseTrim);
 
-        const crownTrim = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.10, 56), goldMat);
+        const crownTrim = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.10, 56), crownTrimMat);
         crownTrim.position.set(x, 8.92, 0);
         scene.add(crownTrim);
       });
 
-      // Single reused CanvasTexture for Velvet-Obsidian & Rose-Gold Monument Wall Plaque
+      // Single reused CanvasTexture for Monument Wall Plaque
       const monumentTex = createMonumentTexture();
       const monumentFrameMat = createDichroicMaterial(0.45);
       const monumentFrame = new THREE.Mesh(
@@ -1627,7 +3514,7 @@
       monumentMesh.position.set(0, 4.1, -27.72);
       scene.add(monumentMesh);
 
-      // Brushed 24K champagne & rose-gold inlaid guide rails along the matching marble floor
+      // Inlaid corridor guide rails along the marble floor
       const goldStripTex = createGoldStripTexture();
       const stripMat = new THREE.MeshBasicMaterial({ map: goldStripTex, transparent: true, opacity: 0.88 });
       [-2.8, 2.8].forEach(x => {
@@ -1637,10 +3524,29 @@
         scene.add(strip);
       });
 
-      // Blush-ivory marble structural bay pillars & ceiling beams inlaid with 24K gold & rose-gold trim
+      // Seed Rose Agate texture bundle in cache to guarantee zero duplicate texture creation
+      themeTextureCache['rose-agate'] = {
+        wallSide: wallSideTex,
+        wallEnd: wallEndTex,
+        ceiling: ceilingTex,
+        floor: floorSilkTex,
+        column: columnSilkTex,
+        strip: goldStripTex,
+        monument: monumentTex
+      };
+
+      // Structural bay pillars & ceiling beams with per-bay themeable inlays
       const bayPillarZs = [26, 19, 5, -9, -23];
+      const bayInlayMats = [];
       bayPillarZs.forEach((z, idx) => {
-        const inlayMat = idx % 2 === 0 ? goldMat : roseGoldTrimMat;
+        const inlayMat = new THREE.MeshStandardMaterial({
+          color: idx % 2 === 0 ? 0xf0c76e : 0xe6a199,
+          roughness: 0.24,
+          metalness: 0.68,
+          emissive: new THREE.Color(idx % 2 === 0 ? 0x6e4a10 : 0x5a2824),
+          emissiveIntensity: 0.32
+        });
+        bayInlayMats.push(inlayMat);
 
         [-8.6, 8.6].forEach(x => {
           const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 9, 0.9), ribMat);
@@ -1660,8 +3566,10 @@
         scene.add(beamStripe);
       });
 
+      const skylightMats = [];
       [22.5, 12, -2, -16].forEach((z) => {
         const skyMat = new THREE.MeshBasicMaterial({ color: 0xfff1dc, transparent: true, opacity: 0.88 });
+        skylightMats.push(skyMat);
         const skyStrip = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 0.32), skyMat);
         skyStrip.rotation.x = Math.PI / 2;
         skyStrip.position.set(0, 8.95, z);
@@ -1699,7 +3607,7 @@
         }
       }
 
-      // Sculpted rose-gold silk marble benches & pedestals with 24K gold accents
+      // Sculpted marble benches & pedestals with metallic trim accents
       const pedestalBaseMat = new THREE.MeshStandardMaterial({ color: 0x2a141c, roughness: 0.30, metalness: 0.55 });
       const pedestalColMat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
@@ -1712,6 +3620,8 @@
         roughness: 0.20,
         metalness: 0.16
       });
+      const exhibitPlinthMat = new THREE.MeshStandardMaterial({ color: 0x221017, roughness: 0.30, metalness: 0.55 });
+      const exhibitFrameMat = new THREE.MeshStandardMaterial({ color: 0x1d0e14, roughness: 0.26, metalness: 0.78 });
 
       const benchGroup = new THREE.Group();
       const benchTop = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 4.2), pedestalColMat);
@@ -1730,7 +3640,7 @@
       scene.add(bench2);
       solidObstacles.push({ type: 'bench', minX: -0.75, maxX: 0.75, minZ: -11.15, maxZ: -6.85 });
 
-      // Warm Champagne & Rose-Quartz Volumetric Sunbeams + Rose-Gold Mother-of-Pearl Sculptures
+      // Volumetric Skylight Beams + Dichroic Iridescent Center Sculptures
       const rayGeo = new THREE.CylinderGeometry(1.35, 3.85, 8.8, 24, 1, true);
       const sculptureWireMat = new THREE.MeshBasicMaterial({
         color: 0xf3c969,
@@ -1741,6 +3651,7 @@
 
       const dichroicMats = [];
       const volumetricRayMats = [];
+      const pedestalGlowRingMats = [];
       const pedestalSculptures = [];
 
       const pedestalConfigs = [
@@ -1771,9 +3682,11 @@
         goldCap.position.y = 1.255;
         pedGroup.add(goldCap);
 
+        const glowRingMat = new THREE.MeshBasicMaterial({ color: cfg.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+        pedestalGlowRingMats.push(glowRingMat);
         const glowRing = new THREE.Mesh(
           new THREE.RingGeometry(0.32, 0.45, 32),
-          new THREE.MeshBasicMaterial({ color: cfg.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+          glowRingMat
         );
         glowRing.rotation.x = -Math.PI / 2;
         glowRing.position.y = 1.295;
@@ -1810,7 +3723,7 @@
         solidObstacles.push({ type: 'pedestal', minX: -0.78, maxX: 0.78, minZ: cfg.z - 0.78, maxZ: cfg.z + 0.78 });
       });
 
-      // Floating 24K gold-leaf & rose-pearl glitter dust motes
+      // Floating ambient glitter dust motes (color spectrum updates live per marble theme)
       const particleCount = 300;
       const pGeo = new THREE.BufferGeometry();
       const pPos = new Float32Array(particleCount * 3);
@@ -1929,7 +3842,7 @@
 
           const plinth = new THREE.Mesh(
             new THREE.BoxGeometry(5.6, 0.42, 0.85),
-            new THREE.MeshStandardMaterial({ color: 0x221017, roughness: 0.30, metalness: 0.55 })
+            exhibitPlinthMat
           );
           plinth.position.set(0, 0.21, 0.25);
           group.add(plinth);
@@ -1940,7 +3853,7 @@
 
           const frameMesh = new THREE.Mesh(
             new THREE.BoxGeometry(5.26, 3.38, 0.18),
-            new THREE.MeshStandardMaterial({ color: 0x1d0e14, roughness: 0.26, metalness: 0.78 })
+            exhibitFrameMat
           );
           frameMesh.position.set(0, 2.75, 0.08);
           group.add(frameMesh);
@@ -2126,10 +4039,313 @@
           obj.iframeEl.src = resolvePreviewUrl(ed);
         }
 
-        obj.rimMat.color.set(ed.accent);
-        obj.accentLight.color.set(ed.accent);
-        obj.poolMat.color.set(ed.accent);
+        const activeTheme = MARBLE_THEMES[state.themeId] || MARBLE_THEMES[DEFAULT_THEME_ID];
+        if (activeTheme.useEditionRimAccent) {
+          obj.rimMat.color.set(ed.accent);
+          obj.accentLight.color.set(ed.accent);
+          obj.poolMat.color.set(ed.accent);
+        } else {
+          obj.rimMat.color.setHex(activeTheme.exhibitRimHex);
+          obj.accentLight.color.setHex(activeTheme.exhibitLightHex);
+          obj.poolMat.color.setHex(activeTheme.exhibitPoolHex);
+        }
       }
+
+      // ============================================================
+      // 6.5 PUBLIC MARBLE THEME SWITCHER & LIVE 3D PAVILION SYNC
+      // ============================================================
+      function updateStandardMaterial(mat, texTriple, spec) {
+        mat.color.setHex(spec.color !== undefined ? spec.color : 0xffffff);
+        mat.map = texTriple.map;
+        mat.bumpMap = texTriple.bump;
+        mat.bumpScale = spec.bumpScale;
+        mat.emissiveMap = texTriple.emissive;
+        mat.emissive.setHex(spec.emissive);
+        mat.emissiveIntensity = spec.emissiveIntensity;
+        mat.roughness = spec.roughness;
+        mat.metalness = spec.metalness;
+        mat.needsUpdate = true;
+      }
+
+      function applyMetallicSpec(mat, spec) {
+        mat.color.setHex(spec.color);
+        mat.roughness = spec.roughness;
+        mat.metalness = spec.metalness;
+        mat.emissive.setHex(spec.emissive);
+        mat.emissiveIntensity = spec.emissiveIntensity;
+        mat.needsUpdate = true;
+      }
+
+      function applyDichroicSpec(mat, d) {
+        mat.uniforms.uPrismMode.value = d.prism;
+        mat.uniforms.uColor0.value.set(d.c0[0], d.c0[1], d.c0[2]);
+        mat.uniforms.uColor1.value.set(d.c1[0], d.c1[1], d.c1[2]);
+        mat.uniforms.uColor2.value.set(d.c2[0], d.c2[1], d.c2[2]);
+        mat.uniforms.uColor3.value.set(d.c3[0], d.c3[1], d.c3[2]);
+        mat.uniforms.uSpecColor.value.set(d.spec[0], d.spec[1], d.spec[2]);
+      }
+
+      function updateThemePickerActiveState() {
+        const theme = MARBLE_THEMES[state.themeId] || MARBLE_THEMES[DEFAULT_THEME_ID];
+        const hallEl = document.getElementById('hud-pavilion-name');
+        const btnLabel = document.getElementById('label-marble-theme');
+        const splashLabel = document.getElementById('splash-pavilion-label');
+        const splashDesc = document.getElementById('splash-description');
+        if (hallEl) hallEl.textContent = theme.hallBadge;
+        if (btnLabel) btnLabel.textContent = theme.shortName;
+        if (splashLabel) splashLabel.textContent = theme.pavilionLabel;
+        if (splashDesc) splashDesc.textContent = theme.description;
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme.metaColor);
+        document.title = 'Areeb Azhar — ' + theme.titleSuffix;
+
+        document.querySelectorAll('[data-theme-option]').forEach((btn) => {
+          const isActive = btn.dataset.themeOption === theme.id;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          const check = btn.querySelector('[data-theme-check]');
+          if (check) check.classList.toggle('hidden', !isActive);
+        });
+      }
+
+      function applyTheme(themeId, options = {}) {
+        const id = resolveThemeId(themeId);
+        const theme = MARBLE_THEMES[id];
+        const prevId = state.themeId;
+        if (prevId === id && !options.force) {
+          updateThemePickerActiveState();
+          return;
+        }
+        state.themeId = id;
+        document.documentElement.dataset.theme = id;
+        if (!options.skipSave) persistThemeId(id);
+
+        const texSet = getThemeTextures(id);
+
+        // 1. Fog, Exposure & Lighting Mood
+        scene.fog.color.setHex(theme.fogColor);
+        scene.fog.density = theme.fogDensity;
+        renderer.toneMappingExposure = theme.exposure;
+
+        hemiLight.color.setHex(theme.hemiSky);
+        hemiLight.groundColor.setHex(theme.hemiGround);
+        hemiLight.intensity = theme.hemiIntensity;
+
+        dirLight.color.setHex(theme.dirColor);
+        dirLight.intensity = theme.dirIntensity;
+
+        for (let i = 0; i < corridorLights.length; i++) {
+          corridorLights[i].color.setHex(theme.corridorLights[i % theme.corridorLights.length]);
+          corridorLights[i].intensity = theme.corridorIntensity;
+        }
+
+        // 2. Architectural Stone, Walls, Ceiling, Floor, Benches & Pedestals
+        updateStandardMaterial(wallSideMat, texSet.wallSide, theme.wallMat);
+        updateStandardMaterial(wallEndMat, texSet.wallEnd, theme.wallMat);
+        updateStandardMaterial(ceilingMat, texSet.ceiling, theme.ceilingMat);
+        updateStandardMaterial(floorMat, texSet.floor, theme.floorMat);
+        updateStandardMaterial(pedestalColMat, texSet.column, theme.pedestalColMat);
+
+        ribMat.color.setHex(theme.ribMat.color);
+        ribMat.bumpMap = texSet.wallEnd.bump;
+        ribMat.bumpScale = theme.ribMat.bumpScale;
+        ribMat.roughness = theme.ribMat.roughness;
+        ribMat.metalness = theme.ribMat.metalness;
+        ribMat.needsUpdate = true;
+
+        applyMetallicSpec(goldMat, theme.primaryTrim);
+        applyMetallicSpec(roseGoldTrimMat, theme.secondaryTrim);
+
+        // Baseboard & Crown Molding Trim (unlit neon for Prismatic; brushed metal for luxury marbles)
+        if (theme.trimUnlit) {
+          baseTrimMat.color.setHex(theme.baseTrimHex);
+          baseTrimMat.emissive.setHex(theme.baseTrimHex);
+          baseTrimMat.emissiveIntensity = 0.92;
+          baseTrimMat.roughness = 0.15;
+          baseTrimMat.metalness = 0.2;
+          crownTrimMat.color.setHex(theme.crownTrimHex);
+          crownTrimMat.emissive.setHex(theme.crownTrimHex);
+          crownTrimMat.emissiveIntensity = 0.92;
+          crownTrimMat.roughness = 0.15;
+          crownTrimMat.metalness = 0.2;
+        } else {
+          applyMetallicSpec(baseTrimMat, theme.primaryTrim);
+          baseTrimMat.color.setHex(theme.baseTrimHex);
+          applyMetallicSpec(crownTrimMat, theme.primaryTrim);
+          crownTrimMat.color.setHex(theme.crownTrimHex);
+        }
+
+        // Per-Bay Pillar & Beam Inlays
+        for (let i = 0; i < bayInlayMats.length; i++) {
+          const bm = bayInlayMats[i];
+          const hex = theme.bayInlays[i % theme.bayInlays.length];
+          if (theme.bayInlayUnlit) {
+            bm.color.setHex(hex);
+            bm.emissive.setHex(hex);
+            bm.emissiveIntensity = 0.92;
+            bm.roughness = 0.18;
+            bm.metalness = 0.22;
+          } else {
+            const spec = i % 2 === 0 ? theme.primaryTrim : theme.secondaryTrim;
+            applyMetallicSpec(bm, spec);
+            bm.color.setHex(hex);
+          }
+        }
+
+        // Skylight Strips & Floor Guide Rails
+        for (let i = 0; i < skylightMats.length; i++) {
+          skylightMats[i].color.setHex(theme.skylights[i % theme.skylights.length]);
+          skylightMats[i].opacity = theme.skylightOpacity;
+        }
+        stripMat.map = texSet.strip;
+        stripMat.opacity = theme.stripOpacity;
+        stripMat.needsUpdate = true;
+
+        // 3. Monument Wall & Iridescent Dichroic Sculptures + Volumetric Light Beams
+        monumentMat.map = texSet.monument;
+        monumentMat.emissiveMap = texSet.monument;
+        monumentMat.needsUpdate = true;
+        applyDichroicSpec(monumentFrameMat, theme.dichroic);
+
+        for (let i = 0; i < dichroicMats.length; i++) {
+          applyDichroicSpec(dichroicMats[i], theme.dichroic);
+        }
+        for (let i = 0; i < volumetricRayMats.length; i++) {
+          const pair = theme.rays[i % theme.rays.length];
+          volumetricRayMats[i].uniforms.uColorA.value.setHex(pair[0]);
+          volumetricRayMats[i].uniforms.uColorB.value.setHex(pair[1]);
+          volumetricRayMats[i].uniforms.uOpacity.value = theme.rayOpacity;
+        }
+        for (let i = 0; i < pedestalGlowRingMats.length; i++) {
+          pedestalGlowRingMats[i].color.setHex(theme.pedestalAccents[i % theme.pedestalAccents.length]);
+        }
+
+        pedestalBaseMat.color.setHex(theme.pedestalBaseHex);
+        exhibitPlinthMat.color.setHex(theme.exhibitPlinthHex);
+        exhibitFrameMat.color.setHex(theme.exhibitFrameHex);
+        sculptureWireMat.color.setHex(theme.wireColor);
+        sculptureWireMat.opacity = theme.wireOpacity;
+
+        // 4. Ambient Glitter Dust Motes
+        const pColorAttr = pGeo.attributes.color;
+        const pColArr = pColorAttr.array;
+        const tmpCol = new THREE.Color();
+        for (let i = 0; i < particleCount; i++) {
+          tmpCol.setHex(theme.particles[i % theme.particles.length]);
+          pColArr[i * 3] = tmpCol.r;
+          pColArr[i * 3 + 1] = tmpCol.g;
+          pColArr[i * 3 + 2] = tmpCol.b;
+        }
+        pColorAttr.needsUpdate = true;
+        pMat.size = theme.particleSize;
+        pMat.opacity = theme.particleOpacity;
+        pMat.blending = theme.particleAdditive ? THREE.AdditiveBlending : THREE.NormalBlending;
+        pMat.needsUpdate = true;
+
+        // 5. Exhibit Rim Lighting, Floor Pools & Plaques (dispose previous plaque texture cleanly)
+        const needPlaqueRefresh = prevId !== id || !options.skipPlaqueOnFirst;
+        for (let i = 0; i < exhibitObjects.length; i++) {
+          const obj = exhibitObjects[i];
+          if (theme.useEditionRimAccent) {
+            obj.rimMat.color.set(obj.edition.accent);
+            obj.accentLight.color.set(obj.edition.accent);
+            obj.poolMat.color.set(obj.edition.accent);
+          } else {
+            obj.rimMat.color.setHex(theme.exhibitRimHex);
+            obj.accentLight.color.setHex(theme.exhibitLightHex);
+            obj.poolMat.color.setHex(theme.exhibitPoolHex);
+          }
+          if (needPlaqueRefresh) {
+            const oldPlaque = obj.plaqueMesh.material.map;
+            const newPlaque = createPlaqueTexture(obj.edition, theme);
+            obj.plaqueMesh.material.map = newPlaque;
+            obj.plaqueMesh.material.emissiveMap = newPlaque;
+            obj.plaqueMesh.material.needsUpdate = true;
+            if (oldPlaque) oldPlaque.dispose();
+          }
+        }
+
+        updateThemePickerActiveState();
+        if (!options.silent) {
+          playChime(523.25);
+          showToast(theme.name + ' pavilion active · Synced with 2D Editions');
+        }
+      }
+
+      const themePopoverEl = document.getElementById('theme-popover');
+      const themeBtnEl = document.getElementById('btn-marble-theme');
+      const splashThemeBtnEl = document.getElementById('btn-splash-theme');
+
+      function setThemeAriaExpanded(isOpen) {
+        if (themeBtnEl) {
+          themeBtnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          themeBtnEl.classList.toggle('hud-btn-active', isOpen);
+        }
+        if (splashThemeBtnEl) {
+          splashThemeBtnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+      }
+
+      function openThemePopover() {
+        releaseMouseLock();
+        const helpEl = document.getElementById('help-popover');
+        if (helpEl) helpEl.classList.add('hidden');
+        state.themePickerOpen = true;
+        if (themePopoverEl) themePopoverEl.classList.remove('hidden');
+        setThemeAriaExpanded(true);
+      }
+
+      function closeThemePopover() {
+        state.themePickerOpen = false;
+        if (themePopoverEl) themePopoverEl.classList.add('hidden');
+        setThemeAriaExpanded(false);
+      }
+
+      function toggleThemePopover() {
+        if (state.themePickerOpen) closeThemePopover();
+        else openThemePopover();
+      }
+
+      function renderThemePicker() {
+        const archiveGrid = document.getElementById('theme-grid-archive');
+        const atelierGrid = document.getElementById('theme-grid-atelier');
+        if (!archiveGrid || !atelierGrid) return;
+        archiveGrid.innerHTML = '';
+        atelierGrid.innerHTML = '';
+
+        THEME_ORDER.forEach((id) => {
+          const theme = MARBLE_THEMES[id];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'marble-swatch-card';
+          btn.dataset.themeOption = theme.id;
+          btn.setAttribute('aria-pressed', state.themeId === theme.id ? 'true' : 'false');
+          btn.innerHTML = `
+            <div class="marble-swatch-preview" style="background:${theme.swatchCss};">
+              <span data-theme-check class="${state.themeId === theme.id ? '' : 'hidden'} absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center border border-white/40">✓</span>
+            </div>
+            <span class="text-xs font-semibold text-white leading-tight truncate">${theme.name}</span>
+            <span class="mt-0.5 text-[10px] hud-muted leading-tight truncate">${theme.stoneTag}</span>
+          `;
+          btn.addEventListener('click', () => {
+            applyTheme(theme.id);
+          });
+
+          if (theme.group === 'archive') archiveGrid.appendChild(btn);
+          else atelierGrid.appendChild(btn);
+        });
+
+        updateThemePickerActiveState();
+      }
+
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === THEME_STORAGE_KEY && ev.newValue && Object.prototype.hasOwnProperty.call(MARBLE_THEMES, ev.newValue)) {
+          if (ev.newValue !== state.themeId) {
+            applyTheme(ev.newValue, { silent: true, skipSave: true });
+          }
+        }
+      });
 
       // ============================================================
       // 7. POINTER LOCK (MOUSE CURSOR BOUND TO 3D CAMERA MOVEMENT)
@@ -2140,10 +4356,10 @@
         if (!btn || !label) return;
         if (state.isPointerLocked) {
           label.textContent = 'Mouse Bound (Esc)';
-          btn.classList.add('border-amber-200/65', 'text-amber-200');
+          btn.classList.add('hud-btn-active');
         } else {
           label.textContent = 'Lock Mouse';
-          btn.classList.remove('border-amber-200/65', 'text-amber-200');
+          btn.classList.remove('hud-btn-active');
         }
       }
 
@@ -2153,17 +4369,25 @@
         if (!btn) return;
         if (state.liveWalls) {
           btn.classList.add('text-emerald-300', 'border-emerald-300/45');
-          btn.classList.remove('text-rose-200');
+          btn.classList.remove('hud-muted');
           if (label) label.textContent = 'Live Walls';
         } else {
           btn.classList.remove('text-emerald-300', 'border-emerald-300/45');
-          btn.classList.add('text-rose-200');
+          btn.classList.add('hud-muted');
           if (label) label.textContent = 'Art Mode';
         }
       }
 
+      function updateCinemaUI() {
+        const btn = document.getElementById('btn-toggle-cinema');
+        const mobileBtn = document.getElementById('btn-toggle-cinema-mobile');
+        document.body.classList.toggle('cinema-bars', state.cinemaBars);
+        if (btn) btn.classList.toggle('hud-btn-active', state.cinemaBars);
+        if (mobileBtn) mobileBtn.textContent = state.cinemaBars ? 'On' : 'Off';
+      }
+
       function requestMouseLock() {
-        if (isCoarsePointer || state.mode !== 'explore') return;
+        if (isCoarsePointer || state.mode !== 'explore' || state.themePickerOpen) return;
         const el = renderer && renderer.domElement;
         if (!el || typeof el.requestPointerLock !== 'function') return;
         try {
@@ -2287,8 +4511,8 @@
         wrap.className = 'modal-iframe-wrap';
 
         const loader = document.createElement('div');
-        loader.className = 'absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#12090d] text-rose-100 transition-opacity duration-300 pointer-events-none';
-        loader.innerHTML = '<div class="w-6 h-6 rounded-full border-2 border-rose-300/30 border-t-amber-200 animate-spin"></div><span class="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-amber-200/85">Loading Live Edition…</span>';
+        loader.className = 'absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-black/90 hud-soft transition-opacity duration-300 pointer-events-none';
+        loader.innerHTML = '<div class="w-6 h-6 rounded-full border-2 border-white/20 border-t-white animate-spin"></div><span class="text-[11px] font-mono-tech uppercase tracking-[0.2em] hud-accent">Loading Live Edition…</span>';
 
         const iframe = document.createElement('iframe');
         iframe.className = 'live-modal-frame opacity-0';
@@ -2309,7 +4533,7 @@
         if (chipsEl) {
           const links = ed.featuredLinks || [];
           chipsEl.innerHTML = links.map((item, idx) => `
-            <a href="${item.href}" class="preview-card-link items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border ${idx % 2 === 0 ? 'border-amber-200/35 hover:border-amber-200/80 hover:bg-amber-200/15 text-amber-100' : 'border-rose-200/35 hover:border-rose-200/80 hover:bg-rose-200/15 text-rose-100'} text-[11px] font-mono-tech">
+            <a href="${item.href}" class="preview-card-link items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border hud-divider hover:bg-white/15 ${idx % 2 === 0 ? 'hud-accent' : 'hud-accent-2'} text-[11px] font-mono-tech">
               <span>${item.label}</span>
               <span class="opacity-80">↗</span>
             </a>
@@ -2340,6 +4564,7 @@
       }
 
       function enterGallery(startTour = false) {
+        closeThemePopover();
         state.pos.copy(camera.position);
         state.vel.set(0, 0, 0);
         const euler = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
@@ -2375,6 +4600,7 @@
 
       function returnToSplash() {
         releaseMouseLock();
+        closeThemePopover();
         closeInspector(false);
         state.mode = 'splash';
         state.autoTour = false;
@@ -2390,6 +4616,7 @@
         const ed = editions.find(e => e.id === edId);
         if (!ed) return;
         releaseMouseLock();
+        closeThemePopover();
         state.mode = 'modal';
         state.activeModalId = edId;
         state.editMode = false;
@@ -2410,7 +4637,7 @@
         document.getElementById('modal-aesthetic').textContent = ed.aesthetic;
 
         const stackEl = document.getElementById('modal-stack');
-        stackEl.innerHTML = ed.stack.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 border border-rose-200/20 text-rose-50">${s}</span>`).join('');
+        stackEl.innerHTML = ed.stack.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 border hud-divider text-white">${s}</span>`).join('');
 
         const hlEl = document.getElementById('modal-highlights');
         hlEl.innerHTML = ed.highlights.map(h => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background:${ed.accent};"></span><span>${h}</span></li>`).join('');
@@ -2483,13 +4710,13 @@
           iconPause.classList.remove('hidden');
           iconPause.classList.add('inline-flex');
           label.textContent = 'Touring';
-          btn.classList.add('border-amber-200/60', 'text-amber-200');
+          btn.classList.add('hud-btn-active');
         } else {
           iconPause.classList.add('hidden');
           iconPause.classList.remove('inline-flex');
           iconPlay.classList.remove('hidden');
           label.textContent = 'Auto-Tour';
-          btn.classList.remove('border-amber-200/60', 'text-amber-200');
+          btn.classList.remove('hud-btn-active');
         }
       }
 
@@ -2503,13 +4730,13 @@
           iconOn.classList.remove('hidden');
           iconOn.classList.add('inline-flex');
           label.textContent = 'Ambient On';
-          btn.classList.add('text-amber-200', 'border-amber-200/45');
+          btn.classList.add('hud-btn-active');
         } else {
           iconOn.classList.add('hidden');
           iconOn.classList.remove('inline-flex');
           iconOff.classList.remove('hidden');
           label.textContent = 'Sound Off';
-          btn.classList.remove('text-amber-200', 'border-amber-200/45');
+          btn.classList.remove('hud-btn-active');
         }
       }
 
@@ -2518,7 +4745,8 @@
         dock.innerHTML = '';
 
         const overviewBtn = document.createElement('button');
-        overviewBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider text-rose-100/80 hover:text-white hover:bg-white/10 transition-colors shrink-0';
+        overviewBtn.type = 'button';
+        overviewBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider hud-soft hover:text-white hover:bg-white/10 transition-colors shrink-0';
         overviewBtn.textContent = 'Hall';
         overviewBtn.dataset.dockId = 'hall';
         overviewBtn.addEventListener('click', () => {
@@ -2530,7 +4758,8 @@
 
         editions.forEach(ed => {
           const btn = document.createElement('button');
-          btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-rose-100/85 hover:text-white hover:bg-white/10 transition-all shrink-0';
+          btn.type = 'button';
+          btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium hud-soft hover:text-white hover:bg-white/10 transition-all shrink-0';
           btn.dataset.dockId = ed.id;
           btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${ed.accent};"></span><span class="font-mono-tech text-[10px] opacity-85">${ed.num}</span><span class="hidden md:inline">${ed.year}</span>`;
           btn.addEventListener('click', () => focusExhibit(ed.id, true));
@@ -2541,8 +4770,7 @@
       function highlightDock(activeId) {
         document.querySelectorAll('#edition-dock button').forEach(btn => {
           const isMatch = btn.dataset.dockId === activeId;
-          btn.classList.toggle('bg-amber-200/20', isMatch);
-          btn.classList.toggle('text-amber-100', isMatch);
+          btn.classList.toggle('hud-btn-active', isMatch);
         });
       }
 
@@ -2555,12 +4783,45 @@
       document.getElementById('btn-start-tour').addEventListener('click', () => enterGallery(true));
       document.getElementById('btn-back-splash').addEventListener('click', returnToSplash);
 
+      if (themeBtnEl) {
+        themeBtnEl.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          toggleThemePopover();
+        });
+      }
+      if (splashThemeBtnEl) {
+        splashThemeBtnEl.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          toggleThemePopover();
+        });
+      }
+      const closeThemeBtn = document.getElementById('btn-close-theme');
+      if (closeThemeBtn) {
+        closeThemeBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          closeThemePopover();
+        });
+      }
+      document.addEventListener('pointerdown', (ev) => {
+        if (!state.themePickerOpen) return;
+        const target = ev.target;
+        if (
+          (themePopoverEl && themePopoverEl.contains(target)) ||
+          (themeBtnEl && themeBtnEl.contains(target)) ||
+          (splashThemeBtnEl && splashThemeBtnEl.contains(target))
+        ) {
+          return;
+        }
+        closeThemePopover();
+      });
+
       const mouseLockBtn = document.getElementById('btn-mouse-lock');
       if (mouseLockBtn) {
         mouseLockBtn.addEventListener('click', () => {
           if (state.isPointerLocked) {
             releaseMouseLock();
           } else {
+            closeThemePopover();
             if (state.mode === 'modal') closeInspector(false);
             state.autoTour = false;
             updateTourUI();
@@ -2576,6 +4837,7 @@
       });
 
       document.getElementById('btn-toggle-tour').addEventListener('click', () => {
+        closeThemePopover();
         if (state.mode === 'modal') closeInspector(false);
         state.autoTour = !state.autoTour;
         if (state.autoTour) releaseMouseLock();
@@ -2584,17 +4846,20 @@
         showToast(state.autoTour ? 'Cinematic Auto-Tour resumed' : 'Manual walkthrough mode');
       });
 
-      document.getElementById('btn-toggle-cinema').addEventListener('click', () => {
+      function toggleCinemaBars() {
         state.cinemaBars = !state.cinemaBars;
-        document.body.classList.toggle('cinema-bars', state.cinemaBars);
-        document.getElementById('btn-toggle-cinema').classList.toggle('text-amber-200', state.cinemaBars);
-      });
+        updateCinemaUI();
+      }
+      document.getElementById('btn-toggle-cinema').addEventListener('click', toggleCinemaBars);
+      const mobileCinemaBtn = document.getElementById('btn-toggle-cinema-mobile');
+      if (mobileCinemaBtn) mobileCinemaBtn.addEventListener('click', toggleCinemaBars);
 
       document.getElementById('btn-toggle-audio').addEventListener('click', () => {
         setAudioEnabled(!state.audioEnabled);
       });
 
       document.getElementById('btn-toggle-help').addEventListener('click', () => {
+        closeThemePopover();
         document.getElementById('help-popover').classList.toggle('hidden');
       });
       document.getElementById('btn-close-help').addEventListener('click', () => {
@@ -2678,13 +4943,17 @@
       window.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
         const k = e.key.toLowerCase();
-        state.keys[k] = true;
 
         if (k === 'escape') {
           if (state.mode === 'modal') closeInspector(false);
+          closeThemePopover();
           document.getElementById('help-popover').classList.add('hidden');
           return;
         }
+
+        if (state.themePickerOpen) return;
+
+        state.keys[k] = true;
 
         if (state.mode === 'modal') {
           if (e.key === 'ArrowRight') stepModal(1);
@@ -2693,6 +4962,7 @@
         }
 
         if (state.mode === 'explore') {
+          const onInteractiveEl = Boolean(e.target && e.target.closest && e.target.closest('button, a, select'));
           if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
             if (state.autoTour) {
               state.autoTour = false;
@@ -2700,11 +4970,11 @@
             }
             state.glide = null;
           }
-          if (k === 'e' || k === 'enter') {
+          if ((k === 'e' || k === 'enter') && !onInteractiveEl) {
             const targetId = state.hoveredId || state.nearestId;
             if (targetId) focusExhibit(targetId, true);
           }
-          if (['1', '2', '3', '4', '5', '6'].includes(k)) {
+          if (['1', '2', '3', '4', '5', '6'].includes(k) && !onInteractiveEl) {
             const idx = parseInt(k, 10) - 1;
             if (editions[idx]) focusExhibit(editions[idx].id, true);
           }
@@ -2745,6 +5015,10 @@
 
       container.addEventListener('pointerdown', (ev) => {
         if (state.mode !== 'explore') return;
+        if (state.themePickerOpen) {
+          closeThemePopover();
+          return;
+        }
 
         if (state.isPointerLocked) {
           if (ev.button === 0 && state.hoveredId) {
@@ -2839,13 +5113,14 @@
 
       function drawMinimap() {
         if (!mCtx) return;
+        const mm = (MARBLE_THEMES[state.themeId] || MARBLE_THEMES[DEFAULT_THEME_ID]).minimap;
         const w = minimapCanvas.width;
         const h = minimapCanvas.height;
         mCtx.clearRect(0, 0, w, h);
 
-        mCtx.fillStyle = 'rgba(246, 184, 192, 0.08)';
+        mCtx.fillStyle = mm.fill;
         mCtx.fillRect(10, 6, w - 20, h - 12);
-        mCtx.strokeStyle = 'rgba(243, 201, 105, 0.36)';
+        mCtx.strokeStyle = mm.stroke;
         mCtx.lineWidth = 1;
         mCtx.strokeRect(10, 6, w - 20, h - 12);
 
@@ -2864,7 +5139,7 @@
           const rz = mapZ(obs.minZ);
           const rw = Math.max(3, mapX(obs.maxX) - rx);
           const rh = Math.max(3, mapZ(obs.maxZ) - rz);
-          mCtx.fillStyle = obs.type === 'pedestal' ? 'rgba(243, 201, 105, 0.68)' : 'rgba(246, 184, 192, 0.45)';
+          mCtx.fillStyle = obs.type === 'pedestal' ? mm.ped : mm.bench;
           mCtx.fillRect(rx, rz, rw, rh);
         });
 
@@ -2879,13 +5154,13 @@
         mCtx.lineTo(-9, -16);
         mCtx.lineTo(9, -16);
         mCtx.closePath();
-        mCtx.fillStyle = 'rgba(243, 201, 105, 0.30)';
+        mCtx.fillStyle = mm.fov;
         mCtx.fill();
         mCtx.restore();
 
         mCtx.beginPath();
         mCtx.arc(px, pz, 3.2, 0, Math.PI * 2);
-        mCtx.fillStyle = '#f3c969';
+        mCtx.fillStyle = mm.dot;
         mCtx.fill();
 
         if (radarCoords) {
@@ -3053,9 +5328,16 @@
         renderer.render(scene, camera);
       }
 
+      renderThemePicker();
+      if (state.themeId !== DEFAULT_THEME_ID) {
+        applyTheme(state.themeId, { force: true, silent: true, skipSave: true, skipPlaqueOnFirst: true });
+      } else {
+        updateThemePickerActiveState();
+      }
       if (window.lucide) lucide.createIcons();
       updateMouseLockUI();
       updateLiveWallsUI();
+      updateCinemaUI();
       animate();
     })();
   </script>

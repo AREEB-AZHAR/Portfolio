@@ -1,30 +1,61 @@
-# Areeb Azhar — 3D Rose-Gold Marble Portfolio Archive Gallery & Creative Development
+# Areeb Azhar — 3D Luxury Marble Portfolio Archive Gallery & Creative Development
 
-An interactive **Rose-Quartz Agate & 24K Gold Foil Marble 3D Portfolio Archive Gallery** (Three.js architectural pavilion with **bookmatched `MirroredRepeatWrapping` rose-quartz marble walls, ceiling, and matching sculpted rose-gold silk floor**, **Pointer Lock mouse-bound camera controls**, **custom GLSL rose-gold mother-of-pearl iridescent sculptures**, and **live embedded website wall canvases**) fronting five genuinely different historical portfolio generations, the matching **Rose-Gold & Champagne 2D Editions Index** (`/editions/`), the current **Living Ribbon** flagship portfolio, and 19 canonical engineering project briefings (including **CHRONOS — The Story of Everything**). Built with semantic HTML, CSS, JavaScript, Vite, and Three.js.
+An interactive **8-Pavilion Luxury Marble 3D Portfolio Archive Gallery** (Three.js architectural exhibition hall with a **public 8-shade Marble Pavilion Theme Switcher** synced live with the **2D Editions Index** at `/editions/`, **bookmatched `MirroredRepeatWrapping` 1024×1024 POT stone slabs**, **Pointer Lock FPS camera controls**, **custom GLSL theme-reactive iridescent sculptures**, and **live embedded website wall canvases**) fronting five genuinely different historical portfolio generations, the redesigned **Live Portfolio (`/portfolio/`)** featuring a **silky WebGL fluid gray draped silk curtain with physical click/button wave ripples**, **sharp editorial & studio-lit project backdrops**, and **3D beveled obsidian/metallic-glass scroll-morphing visual plates**, plus 19 canonical engineering project briefings (including **CHRONOS — The Story of Everything**). Built with semantic HTML, CSS, JavaScript, Vite 8, and Three.js.
 
 **[Visit the live portfolio (GitHub Pages)](https://areeb-azhar.github.io/Portfolio/)** · **[Vercel Deployment](https://portfolio-nu-one-roywdtcqw8.vercel.app/)** · **[GitHub](https://github.com/AREEB-AZHAR)** · **[Contact](mailto:areebazhar3@gmail.com)**
 
-The root route (`/`) opens into a **playable bookmatched rose-quartz agate & rose-gold silk 3D exhibition hall** with **Pointer Lock FPS mouse-look** on desktop (raw mouse movement rotates the 3D camera 360° with center-reticle aiming, `Esc` unlocks the cursor for HUD controls, and clicking the scene re-locks) plus touch-drag look and an on-screen D-Pad for mobile visitors. Six illuminated monoliths stream **live, working websites directly inside the rose-quartz marble walls** via a synchronized hybrid `CSS3D` + alpha-cutout `WebGL` pipeline (`THREE.NoBlending`) with genuine 3D occlusion behind rose-gold silk marble benches, 24K gold pillar inlays, and rotating GLSL rose-gold iridescent sculptures. Clicking any monolith opens the **Live Interactive Inspector Modal** to scroll and interact with the real website plus jump straight into featured project briefings. Gallery customization controls are strictly **localhost-only** and stripped from public deployments.
+## What’s New
 
-![Rose-Quartz & 24K Gold Agate Marble 3D Gallery with matching sculpted rose-gold silk floor and live websites](docs/screenshots/gallery-rosegold-hall.png)
+### 1. Public 8-Pavilion Marble Theme Switcher (`/` & `/editions/`)
+- **8 Curated Luxury Stone Pavilions**: Visitors on any deployment (public Vercel, GitHub Pages, or localhost) can switch instantaneously between 4 preserved **Archive Editions** and 4 curated **Atelier Collection** marble halls via the top HUD **Marble Shade** selector (`#btn-marble-theme`) or the splash pill (`#btn-splash-theme`):
+  - **Archive Editions**: `rose-agate` *(Default — bookmatched `rose-agate-gold.jpg` & `rose-gold-silk.jpg`)*, `prismatic` *(62ad2f5 — fluid-acrylic marble + cosine dichroic shader + neon bays)*, `white-calacatta` *(5c9ff3c — sunlit Italian Carrara/Calacatta marble + brushed brass + dark terrazzo)*, `obsidian-noir` *(1cc7104 — original dark basalt & champagne gold museum)*.
+  - **Atelier Collection**: `emerald-malachite` *(Verde Alpi / malachite with molten antique brass veins & jade floor)*, `sapphire-lapis` *(ultramarine lapis lazuli with pearlescent white & brushed silver veins)*, `nero-marquina` *(glossy jet-black Italian marble with 24K liquid-gold veins)*, `amethyst-pearl` *(translucent lavender-amethyst & mother-of-pearl agate with champagne shimmer)*.
+- **Zero-Leak GPU Texture Cache & Cross-Page Sync**: Generated `1024×1024` POT textures (`THREE.MirroredRepeatWrapping`) are cached per theme ID in `themeTextureCache` (plaques cleanly disposed on swap), dynamically updating walls, ceiling, floor, benches/pedestals, pillars, trim, fog, volumetric skylight rays, dichroic shader uniforms, dust motes, minimap radar, and `:root[data-theme]` HUD contrast variables. Selections persist in `localStorage` (`portfolio_gallery_theme_v1`) and sync live across tabs with `/editions/` (which also supports `?theme=<id>` and includes a matching 8-shade pill bar).
+- **Security Guarantee**: Exhibit metadata editing (`Customize` button, edit form, and exhibit `localStorage` overrides) remains **strictly localhost-only** (`isLocalHost`) and is stripped from DOM on all public deployments — only the visual marble theme switcher is exposed publicly.
 
-![Close-up of live website embedded seamlessly in bookmatched rose-quartz & 24K gold marble wall](docs/screenshots/gallery-rosegold-monolith-closeup.png)
+![3D Museum Gallery with the 8-Pavilion Public Marble Shade Picker open](docs/screenshots/museum-theme-picker.png)
+
+![Emerald Malachite and Antique Brass 3D Marble Pavilion](docs/screenshots/museum-emerald-malachite.png)
+
+![Nero Marquina and Liquid 24K Gold 3D Marble Pavilion](docs/screenshots/museum-nero-marquina.png)
+
+![Mobile 390px 3D Museum HUD, Theme Picker popover, and unbroken Edition Dock](docs/screenshots/museum-mobile-theme-picker.png)
+
+![Synced 2D Editions Index (/editions/) with matching 8-Shade Marble Pill Bar](docs/screenshots/editions-synced-themes.png)
+
+### 2. Redesigned Live Portfolio (`/portfolio/`)
+- **Silky Fluid Gray Draped Curtain & Interactive Wave Ripples (`src/fluid-curtain.js`)**: Custom WebGL fragment shader (with crisp 2D canvas fallback) renders architectural charcoal, pewter, slate, and silver-gray vertical pleated silk drapery billowing to continuous wind waves. Pointer movement and touch dragging smoothly part the folds with damped inertia, while clicking/tapping anywhere or hovering/focusing/pressing interactive buttons injects layered expanding **physical wave ripples** (16-slot ring buffer) plus synchronized CSS button sheen. Honors `prefers-reduced-motion` / `motion-reduced` (single static frame) and pauses cleanly when `document.hidden`.
+- **Sharp Full-Bleed & Studio-Lit Project Backdrops**: Scroll-synced crossfading backdrops display every featured project’s local visual from `public/projects/` with multi-stop directional readability scrims guaranteeing >= 7:1 text contrast. Widescreen captures (`rustbot`, `degree-verification`, `chronos`, `bunetto`) frame cleanly edge-to-edge, while `tally` (`512×512` icon) and `gravipop` (`454×848` portrait, top window bar cropped) render on bespoke studio-lit backdrops with native-resolution focal plates (zero blurry upscaling).
+- **Upgraded 3D Sculpted Editorial Showcase Stage (`src/motion-study/ribbon.js`)**: Beveled obsidian & metallic-glass 3D visual plates with max-anisotropy `1:1` virtual-aspect POT textures across all 14 scenes (all 6 featured projects + 8 procedural architectural diagrams), optical diagonal glass wipe crossfades, gentle pointer parallax tilt, strict negative-space clamping opposite text, and graceful `webglcontextlost` / static fallback.
+- **Responsive Desktop & Mobile Craft**: Collision-proof typography across `1920×1080`, `1440×900`, `1440×650`, `1024×768`, `768×1024`, `390×844`, and `320×844`, >= 44px responsive header touch targets, and a dedicated vertical editorial layout below `860px` with zero horizontal overflow.
+
+![Live Portfolio hero with silky fluid gray vertical draped curtain folds](docs/screenshots/portfolio-curtain-hero.png)
+
+![Interactive physical wave ripple radiating across the gray silk curtain on CTA click](docs/screenshots/portfolio-curtain-ripple.png)
+
+![CHRONOS project showcase scene with sharp full-bleed backdrop and 3D beveled plate](docs/screenshots/portfolio-project-chronos.png)
+
+![Tally project showcase scene with bespoke emerald studio backdrop and crisp native-res 3D plate](docs/screenshots/portfolio-project-tally.png)
+
+![GraviPop project showcase scene with bespoke arcade studio backdrop and cropped portrait 3D plate](docs/screenshots/portfolio-project-gravipop.png)
+
+![Mobile 390px Live Portfolio hero with frosted editorial surface and full-width touch CTAs](docs/screenshots/portfolio-mobile-hero.png)
+
+![Mobile 390px Live Portfolio vertical project card layout](docs/screenshots/portfolio-mobile-project.png)
+
+![Rose-Quartz & 24K Gold Agate Marble 3D Gallery with live embedded websites](docs/screenshots/gallery-rosegold-hall.png)
 
 ![Rose-Gold Inspector Modal displaying the live interactive website and canonical case-study chips](docs/screenshots/gallery-rosegold-inspector.png)
 
-![Matching Rose-Quartz & 24K Champagne Gold 2D Editions Index at /editions/](docs/screenshots/editions-rosegold-2d.png)
-
 ![CHRONOS — The Story of Everything canonical project briefing](docs/screenshots/chronos-briefing.png)
-
-![Desktop portfolio — living filament and sculptural ribbon](docs/ribbon-home/scene-0.png)
 
 ## 3D Archive Gallery & portfolio design history
 
-The root page (`index.html`, generated from `src/templates/gallery-3d.mjs`) presents six live interactive 3D website monoliths inside a bookmatched rose-quartz agate & rose-gold silk marble pavilion connecting all five visual generations plus the canonical 19-project index, while `/editions/` (`src/templates/design-gallery.mjs`) offers the matching rose-gold 2D card grid with live iframes:
+The root page (`index.html`, generated from `src/templates/gallery-3d.mjs`) presents six live interactive 3D website monoliths inside a customizable 8-shade luxury marble pavilion connecting all five visual generations plus the canonical 19-project index, while `/editions/` (`src/templates/design-gallery.mjs`) offers the theme-synced 2D card grid with live iframes:
 
 | Monolith / Edition | Source | Route | What opens |
 | --- | --- | --- | --- |
-| `ED. 06` A Living Ribbon | `28fb767` | `./portfolio/` | Current horizontal 14-scene story, transforming ribbon, project pages (including **CHRONOS**), and animation choice |
+| `ED. 06` A Living Ribbon | `28fb767` | `./portfolio/` | Current 14-scene portfolio with fluid gray silk curtain, sharp project backdrops, 3D showcase plates, and animation choice |
 | `ED. 05` Sculpture in the Story | `f81b386` | `./designs/cinematic-sculpture/` | The first near-black, editorial, sculptural redesign |
 | `ED. 04` Project Archive Lab | Canonical | `./projects/` | Searchable index of all 19 engineering projects and technical briefings |
 | `ED. 03` Ideas, Put Into Practice | `a9d3640` | `./designs/project-showcase/` | The warm project-showcase redesign, including certificate and project-media refresh |
@@ -32,13 +63,13 @@ The root page (`index.html`, generated from `src/templates/gallery-3d.mjs`) pres
 | `ED. 01` The First Portfolio | `16fbb13` | `./designs/original-neon/` | The original neon-accented AI and software portfolio |
 
 ### 3D Gallery Highlights, Controls & Security
-- **Bookmatched Rose-Quartz Agate & Rose-Gold Silk Pavilion**: Power-of-two `1024×1024` bookmatched `THREE.MirroredRepeatWrapping` marble slabs (`public/textures/rose-agate-gold.jpg` on walls & ceiling + `public/textures/rose-gold-silk.jpg` on the polished matching floor, benches & pedestals), with runtime-extracted tactile `bumpMap` relief and 24K gold-foil `emissiveMap` shimmer.
-- **Custom GLSL Rose-Gold & Mother-of-Pearl Sculptures**: Native Three.js `r128` Fresnel iridescence shader on all three rotating center sculptures and the Monument Wall frame, illuminated by warm champagne & rose-blush volumetric skylight cones and 300 floating gold-leaf & rose-pearl glitter dust motes.
+- **8-Pavilion Marble Architecture (`themeTextureCache`)**: Power-of-two `1024×1024` bookmatched `THREE.MirroredRepeatWrapping` marble slabs (`public/textures/rose-agate-gold.jpg` + `public/textures/rose-gold-silk.jpg` for the default `rose-agate` pavilion, plus 7 cached domain-warped procedural stone & terrazzo pavilions), with tactile `bumpMap` relief and metallic-vein `emissiveMap` shimmer.
+- **Theme-Reactive GLSL Sculptures & Skylights**: Native Three.js `r128` Fresnel iridescence shader (`createDichroicMaterial`, supporting both luxury 4-stop gradients and cosine prismatic dispersion) on all three rotating center sculptures and the Monument Wall frame, paired with theme-tuned volumetric skylight cones (`createVolumetricRayMaterial`) and 300 floating ambient dust motes.
 - **Live Website Wall Canvases (Hybrid CSS3D + WebGL Cutouts)**: Each 3D monolith displays the real working website (`1280×800`) projected directly into 3D space behind an alpha-cutout WebGL plane (`THREE.NoBlending`, `fog: false`) so benches, pillars, and sculptures naturally occlude the live pages. Includes a **Live Walls / Art Mode** HUD toggle and automatic nearest-2 mobile iframe throttling.
-- **Localhost-Only Customizer**: Gallery exhibit customization (`Customize` button, edit form, and `localStorage` persistence) is strictly gated to `localhost`, `127.0.0.1`, `[::1]`, and `file:` origins — public deployments on Vercel and GitHub Pages strip all editing UI and always serve canonical published data.
-- **Desktop FPS Mouse-Look (Pointer Lock)**: Clicking **Enter Gallery** binds the mouse cursor directly to camera yaw/pitch (`movementX`/`movementY` clamped at `±120px` against browser wake spikes). Aim the center crosshair reticle at any monolith and click (or press `E`) to open the Live Interactive Inspector Modal; press `Esc` at any time to release the cursor for Top HUD controls or the Edition Dock, and click the 3D scene again to re-lock.
-- **Mobile & Touch**: Touch-drag camera look (`touch-action: none`), on-screen D-Pad movement, horizontal scrollable edition dock, and live interactive previews + quick-jump case-study pills inside the inspector modal.
-- **GPU & Runtime Governance**: Preserves Three.js `r128` museum lighting parity, reuses a single monument `CanvasTexture`, disposes old textures on local exhibit updates, hoists per-frame `THREE.Vector3` scratch objects outside `animate()`, and pauses rendering on background tabs via `visibilitychange`.
+- **Public Theme Picker vs. Localhost-Only Customizer**: Every visitor can switch among all 8 marble themes (`#btn-marble-theme` / `#theme-popover`, persisted via `portfolio_gallery_theme_v1` and synced with `/editions/`), while exhibit metadata customization (`#btn-modal-edit-toggle`, `#modal-edit-form`, and exhibit `localStorage` overrides) is strictly gated to `localhost`, `127.0.0.1`, `[::1]`, and `file:` origins and removed from DOM on public deployments.
+- **Desktop FPS Mouse-Look (Pointer Lock)**: Clicking **Enter Gallery** binds the mouse cursor directly to camera yaw/pitch (`movementX`/`movementY` clamped at `±120px`). Opening the Theme Picker cleanly releases and pauses Pointer Lock until dismissed. Aim the center reticle at any monolith and click (or press `E`) to open the Live Interactive Inspector Modal; press `Esc` at any time to free the cursor.
+- **Mobile & Touch**: Responsive HUD across `320px`, `390px`, and `768px`, touch-drag camera look (`touch-action: none`), on-screen D-Pad movement, unbroken rounded-pill horizontal edition dock, and live interactive previews + quick-jump case-study pills inside the inspector modal.
+- **GPU & Runtime Governance**: Caches marble texture bundles per theme ID, disposes replaced plaque/screen textures, hoists per-frame `THREE.Vector3` scratch objects outside `animate()`, pauses rendering on background tabs via `visibilitychange`, and cleanly reveals working 2D fallback links if WebGL is unavailable.
 
 Archived editions retain their original visual implementation and bundled local assets under `public/designs/`. A small return link leads back to the chooser; project-detail links from those older pages use the current canonical project briefings. `npm run archive:designs` rebuilds those snapshots from the pinned Git commits when the repository history is available. Normal install, local development, and production builds use the already-committed snapshots and do not require Git history at build time.
 
@@ -189,15 +220,16 @@ Open the printed preview URL, including `/Portfolio/` for the Pages build. Both 
 ```text
 src/
   content/projects.mjs     Project records, case-study content, capabilities
-  templates/gallery-3d.mjs Interactive Three.js 3D archive gallery landing with Pointer Lock mouse-look
-  templates/design-gallery.mjs  Preserved 2D five-edition portfolio selector at /editions/
+  templates/gallery-3d.mjs Interactive Three.js 3D 8-pavilion marble gallery with Pointer Lock & public theme picker
+  templates/design-gallery.mjs  Synced 2D five-edition portfolio selector at /editions/ with 8-shade pill bar
+  fluid-curtain.js         WebGL vertical pleated gray silk curtain shader, wind/pointer sway, 16-ripple ring buffer & 2D fallback
   sculpture.js             Procedural Three.js scenes and rendering lifecycle
   horizontal.js            Native vertical-scroll to negative-X story mapping
-  templates/living-home.mjs Fourteen-scene editorial homepage template
-  ribbon-home.js           Shared timeline, filament routing and rendering lifecycle
-  ribbon-home.css          Desktop, mobile and reduced-motion compositions
+  templates/living-home.mjs Fourteen-scene editorial homepage template with project backdrops & responsive cards
+  ribbon-home.js           Shared timeline, fluid curtain tint sync, backdrop parallax, filament & 3D stage coordinator
+  ribbon-home.css          Desktop horizontal (>=861px), short-laptop, reduced-motion, and mobile (<=860px) compositions
   motion-study/choreography.mjs Cached ribbon poses and authored travel routes
-  motion-study/ribbon.js   Parallel-transported beveled surface and studio lighting
+  motion-study/ribbon.js   3D beveled obsidian/metallic-glass showcase plates (14 scenes) & studio lighting
   thread.js                Earlier wire renderer (retained historical implementation)
   living-strand.mjs        Earlier curve sampler (retained regression reference)
   continuous-sculpture.js  Earlier fixed-camera wire renderer
@@ -208,7 +240,7 @@ src/
 scripts/
   generate.mjs             Shared templates and static HTML generation
   archive-designs.mjs      Rebuild four historical pages from pinned Git commits
-  check-design-gallery.mjs Static route, archive, and asset validation
+  check-design-gallery.mjs Static route, 8-theme switcher, localhost security, fluid curtain, archive & asset validation
   check-content.mjs        Content, route, related-link, and media validation
   check-ribbon-study.mjs   All-scene fixed-topology and continuity checks
   verify-ribbon-home.mjs   Responsive text/art clearance and transition sweep
@@ -221,15 +253,16 @@ scripts/
   verify-scene-composition.mjs  Text/art clearance and responsive scene captures
   bake-studio.mjs          Optional offline studio reflection precomputation
 public/
+  textures/                Rose-quartz agate & rose-gold silk bookmatched marble slabs
   designs/                 Four self-contained historical portfolio snapshots
   projects/                Original screenshots and project artwork
   certificates/            Actual internship PDF and preview
   fonts/                   Self-hosted Manrope files and SIL Open Font License
   lighting/                Precomputed studio reflections; no runtime PMREM bake
-docs/screenshots/           Real screenshots of the redesigned portfolio
-docs/ribbon-home/           Current homepage captures and verification evidence
-main.js                    Menu, scrolling, motion controls, search, email composer
-style.css                  Shared visual system and responsive layouts
+docs/screenshots/           Real desktop & mobile screenshots of the 3D museum, /editions/, and /portfolio/
+docs/ribbon-home/           Homepage captures and verification evidence
+main.js                    Menu, scrolling, motion controls (>860px horizontal), search, email composer
+style.css                  Shared visual system, responsive header (>=44px targets), and layouts
 vite.config.js             Multi-page entries and split 3D bundle
 ```
 
