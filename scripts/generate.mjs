@@ -1,9 +1,10 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { projects, capabilities } from "../src/content/projects.mjs";
 import { pageTransitions } from "../src/page-transitions.mjs";
 import { livingHome } from "../src/templates/living-home.mjs";
 import { designGallery } from "../src/templates/design-gallery.mjs";
 import { gallery3d } from "../src/templates/gallery-3d.mjs";
+import { inlineLucide } from "./inline-icons.mjs";
 
 const esc = (value) =>
   String(value ?? "").replace(
@@ -91,16 +92,16 @@ ${page === "home" ? "" : `<section class="footer-reel" aria-label="Contact final
 
 function image(p, large = false) {
   const dimensions = {
-    "rustbot-og.png": [1734, 907],
+    "rustbot-og.webp": [1734, 907],
     "tally-ledger-512.png": [512, 512],
-    "gravipop-gameplay.png": [454, 848],
-    "degree-verification.png": [1920, 878],
-    "chronos-cosmos.jpg": [1152, 658],
-    "crypto-dashboard.png": [1920, 1080],
-    "bunetto-showcase.png": [1920, 1080],
-    "connect-dots.png": [1600, 1400],
-    "java-library-architecture.png": [1800, 1080],
-    "amazing-giant-flowers.jpg": [1000, 3740],
+    "gravipop-gameplay.webp": [454, 848],
+    "degree-verification.webp": [1920, 878],
+    "chronos-cosmos.webp": [1152, 658],
+    "crypto-dashboard.webp": [1920, 1080],
+    "bunetto-showcase.webp": [1920, 1080],
+    "connect-dots.webp": [1600, 1400],
+    "java-library-architecture.webp": [1800, 1080],
+    "amazing-giant-flowers.webp": [1000, 3740],
   };
   const [width, height] = dimensions[p.image?.split("/").at(-1)] || [
     1600, 1000,
@@ -132,7 +133,7 @@ const principles = [
   ],
 ];
 
-const certificate = `<section class="certificate-section section" id="certificate"><div class="section-label"><span>04 / Professional development</span><span>September 2026</span></div><div class="certificate-layout"><a class="certificate-preview" href="@ROOT@certificates/rust-internship-areeb-azhar.pdf" target="_blank" rel="noreferrer"><img src="/certificates/rust-internship-preview.png" width="1400" height="1082" alt="Areeb Azhar’s internship completion certificate from Hazara University and Rockstable" loading="lazy"></a><div><p class="eyebrow">9 weeks / Hybrid</p><h2>Blockchain technology.<br>Rust programming.</h2><p>A joint internship delivered by Hazara University, Mansehra, and Rockstable. Awarded in September 2026.</p><p>My internship project connected a Rust chatbot’s backend, API integrations, and responsive frontend.</p>${link("@ROOT@certificates/rust-internship-areeb-azhar.pdf", "View completion certificate", "line-link", true)}${link("@ROOT@projects/rustbot/", "Explore RustBot")}</div></div></section>`;
+const certificate = `<section class="certificate-section section" id="certificate"><div class="section-label"><span>04 / Professional development</span><span>September 2026</span></div><div class="certificate-layout"><a class="certificate-preview" href="@ROOT@certificates/rust-internship-areeb-azhar.pdf" target="_blank" rel="noreferrer"><img src="/certificates/rust-internship-preview.webp" width="1400" height="1082" alt="Areeb Azhar’s internship completion certificate from Hazara University and Rockstable" loading="lazy"></a><div><p class="eyebrow">9 weeks / Hybrid</p><h2>Blockchain technology.<br>Rust programming.</h2><p>A joint internship delivered by Hazara University, Mansehra, and Rockstable. Awarded in September 2026.</p><p>My internship project connected a Rust chatbot’s backend, API integrations, and responsive frontend.</p>${link("@ROOT@certificates/rust-internship-areeb-azhar.pdf", "View completion certificate", "line-link", true)}${link("@ROOT@projects/rustbot/", "Explore RustBot")}</div></div></section>`;
 
 const homeSections = `<section class="hero-story" data-section="Introduction"><div class="hero-stage"><div class="hero-coordinate"><span>Engineering, with intention.</span><span>Karachi, PK / Available for opportunities</span></div><h1 class="hero-type"><span>FROM IDEA.</span><span>TO SYSTEM.</span><span>TO EXPERIENCE.</span></h1><div class="hero-foot"><div><p class="eyebrow">Areeb Azhar</p><p>Software engineering student.<br>Building the interface and what’s behind it.</p></div><div class="hero-shortcuts">${link("@ROOT@projects/", "Explore the work")}<a href="#introduction" class="intro-skip quiet-link">Skip to introduction <span aria-hidden="true">←</span></a></div><span class="hero-phase">01 / 04</span></div></div></section>
 <section class="introduction section" id="introduction" data-section="Beyond the interface"><p class="eyebrow">Beyond the interface</p><h2 class="display reveal">Logic underneath.<br><span class="muted">Purpose in every</span><br>interaction.</h2><div class="intro-bottom"><p class="eyebrow">Areeb Azhar / BS Software Engineering</p><p class="lede">I build across web, mobile, Rust, blockchain, and games. Different technologies. The same intention: make the whole product work, and make it make sense.</p>${link("@ROOT@about/", "A way of working")}</div></section>
@@ -245,7 +246,8 @@ await writeFile(
 );
 await mkdir(new URL("../editions/", import.meta.url), { recursive: true });
 await writeFile(new URL("../editions/index.html", import.meta.url), designGallery);
-await writeFile(new URL("../index.html", import.meta.url), gallery3d);
+const galleryTwCss = await readFile(new URL("../public/gallery.css", import.meta.url), "utf8");
+await writeFile(new URL("../index.html", import.meta.url), inlineLucide(gallery3d).replace('<link rel="stylesheet" href="./gallery.css" />', `<style id="gallery-tw">${galleryTwCss}</style>`));
 console.log(
   `Generated the 3D portfolio archive gallery, 2D five-edition index, and ${pages.length} static portfolio pages from ${projects.length} canonical projects.`,
 );

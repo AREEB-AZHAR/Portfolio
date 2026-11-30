@@ -6,6 +6,21 @@ An interactive **8-Pavilion Luxury Marble 3D Portfolio Archive Gallery** (Three.
 
 ## What’s New
 
+### 0. 3D Gallery & Site-Wide Performance Overhaul (Lighthouse 97 Desktop / 86 Mobile)
+- **On-Demand Live Walls + Real WebP Wall Posters (`public/posters/ed-01..06.webp`)**: Zero embedded iframes load at startup. Each 3D monolith immediately displays a crisp `1024×640` WebP screenshot poster (17–36 KB each). On desktop, only the single nearest wall you walk up to (within `6.5 m`, idle `400 ms`) mounts live; on touch/mobile devices, walls stay crisp posters and tapping opens the full-screen live modal. Framed previews (`/portfolio/?preview=1` and `src/sculpture.js`) also skip redundant WebGL/cubemap overhead.
+- **Site-Wide WebP Image Pipeline (`scripts/optimize-images.mjs`, `npm run optimize`, `npm run posters`)**: Converted 56 heavy PNG/JPG visuals across `public/projects/`, `public/designs/`, and `public/textures/` to WebP (saving >19 MB while keeping originals intact for OG/social cards).
+- **Zero Render-Blocking Resources & Facade-First 3D Boot**: Replaced the `cdn.tailwindcss.com` runtime with prebuilt purged CSS (`scripts/build-gallery-css.mjs`, inlined during `npm run generate`), inlined all 30 Lucide icons as static SVGs (`scripts/inline-icons.mjs`), self-hosted `public/vendor/three.r128.min.js` loaded lazily on first interaction or idle, deduplicated `createBookmatchedMarbleSet` (2 decodes instead of 5) with deferred low-cost bump/emissive extraction, and added automatic device **Quality Tiers** (`low`/`medium`/`high`) with adaptive DPR and splash/idle 30 fps throttling.
+- **Accessibility 100 / SEO 100 / Long-Term Caching**: Removed `user-scalable=no` (relying on `touch-action: none` on the canvas), added `role="application"` to `#canvas-container`, added `public/robots.txt`, and configured immutable/SWR cache headers in `vercel.json`.
+
+| Lighthouse Metric | Before (Desktop) | After (Desktop) | After (Mobile, 4× CPU / 4G) |
+| --- | --- | --- | --- |
+| **Performance Score** | **31** | **97** | **86** |
+| **Accessibility / SEO** | 88 / 100 | **100 / 100** | **100 / 100** |
+| **Largest Contentful Paint (LCP)** | 10.7 s | **1.0 s** | **3.2 s** |
+| **Total Blocking Time (TBT)** | 1,490 ms | **0 ms** | **0 ms** |
+| **Speed Index** | 6.5 s | **1.0 s** | **3.2 s** |
+| **Transfer Size / Requests** | 16,387 KiB / 95 req | **178 KiB / 6 req** | **178 KiB / 6 req** |
+
 ### 1. Public 8-Pavilion Marble Theme Switcher (`/` & `/editions/`)
 - **8 Curated Luxury Stone Pavilions**: Visitors on any deployment (public Vercel, GitHub Pages, or localhost) can switch instantaneously between 4 preserved **Archive Editions** and 4 curated **Atelier Collection** marble halls via the top HUD **Marble Shade** selector (`#btn-marble-theme`) or the splash pill (`#btn-splash-theme`):
   - **Archive Editions**: `rose-agate` *(Default — bookmatched `rose-agate-gold.jpg` & `rose-gold-silk.jpg`)*, `prismatic` *(62ad2f5 — fluid-acrylic marble + cosine dichroic shader + neon bays)*, `white-calacatta` *(5c9ff3c — sunlit Italian Carrara/Calacatta marble + brushed brass + dark terrazzo)*, `obsidian-noir` *(1cc7104 — original dark basalt & champagne gold museum)*.

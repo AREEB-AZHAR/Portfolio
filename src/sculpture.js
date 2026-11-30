@@ -37,9 +37,13 @@ export function loadStudio() {
 }
 
 export async function createSculpture(host) {
+  const isFramed =
+    typeof window !== "undefined" &&
+    (window.self !== window.top ||
+      new URLSearchParams(window.location.search).get("preview") === "1");
   // Lighting is baked once at development time, not synchronously on each visit.
-  // Keep the static sculpture visible while its small asset loads asynchronously.
-  const environment = await loadStudio();
+  // Skip the 1.15 MB cubemap when framed inside a 3D gallery wall preview.
+  const environment = isFramed ? null : await loadStudio();
   if (host.dataset.variant === "continuous") {
     const { createContinuousSculpture } = await import(
       "./continuous-sculpture.js"
@@ -49,14 +53,14 @@ export async function createSculpture(host) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isFramed,
       alpha: true,
       powerPreference: "low-power",
     });
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(isFramed ? 1 : Math.min(devicePixelRatio, 1.5));
   renderer.setClearColor(0x090909, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.35;
@@ -65,7 +69,14 @@ export async function createSculpture(host) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
   camera.position.set(0, 0.15, 9.5);
-  scene.environment = environment;
+  if (environment) {
+    scene.environment = environment;
+  } else {
+    scene.add(new THREE.HemisphereLight(0xf5f5f5, 0x26262a, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    key.position.set(4, 6, 8);
+    scene.add(key);
+  }
   const shape = new THREE.Shape();
   shape.moveTo(-1.05, -1.25);
   shape.lineTo(-0.2, 1.25);

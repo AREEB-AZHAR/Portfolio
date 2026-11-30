@@ -41,7 +41,12 @@ export function createRibbonStory(host, story) {
     frames = [],
     costs = [];
 
-  const curtain = curtainHost ? createFluidCurtain(curtainHost) : null;
+  const isWallPreview =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("preview") === "1";
+
+  const curtain =
+    !isWallPreview && curtainHost ? createFluidCurtain(curtainHost) : null;
 
   let renderer = null,
     attempted = false,
@@ -54,6 +59,7 @@ export function createRibbonStory(host, story) {
     disposed = false;
 
   const active = () =>
+    !isWallPreview &&
     document.documentElement.classList.contains("motion-full");
   const paused = () =>
     document.hidden || disposed || Boolean(document.querySelector("dialog[open]"));

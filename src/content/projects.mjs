@@ -11,7 +11,7 @@ export const projects = [
     line: "A conversation. Connected end to end.",
     summary:
       "A Rust chatbot connecting a local knowledge store, an HTTP backend, external APIs, and a responsive browser experience.",
-    image: "projects/rustbot-og.png",
+    image: "projects/rustbot-og.webp",
     alt: "RustBot brand artwork with a knowledge cabinet",
     imageKind: "Project artwork",
     repo: gh("RustBot"),
@@ -82,7 +82,7 @@ export const projects = [
     line: "A little gravity. A chain reaction.",
     summary:
       "A physics-driven cosmic merge puzzle built in Rust for desktop, Android, and web targets.",
-    image: "projects/gravipop-gameplay.png",
+    image: "projects/gravipop-gameplay.webp",
     alt: "GraviPop gameplay with planets, score, and power-up controls",
     imageKind: "Gameplay screenshot",
     portrait: true,
@@ -109,7 +109,7 @@ export const projects = [
     line: "Credentials with something behind them.",
     summary:
       "A permissioned blockchain prototype for issuing and independently verifying academic credentials.",
-    image: "projects/degree-verification.png",
+    image: "projects/degree-verification.webp",
     alt: "Degree verification web portal",
     imageKind: "Interface screenshot",
     repo: gh("Degree-blockchain"),
@@ -135,7 +135,7 @@ export const projects = [
     line: "13.8 billion years. One continuous flight.",
     summary:
       "A cinematic 3D scroll-through-time web experience travelling from the Big Bang to Modern Civilization across 30 cosmic epochs with relativistic hyperspace warp.",
-    image: "projects/chronos-cosmos.jpg",
+    image: "projects/chronos-cosmos.webp",
     alt: "CHRONOS — The Story of Everything cosmic Big Bang epoch plate",
     imageKind: "Cosmic visual plate",
     repo: gh("CHRONOS-The-Story-of-Everything"),
@@ -174,7 +174,7 @@ export const projects = [
     line: "From the first look to the last click.",
     summary:
       "A responsive burger storefront connecting visual merchandising, product customisation, a cart, and WhatsApp order handoff.",
-    image: "projects/bunetto-showcase.png",
+    image: "projects/bunetto-showcase.webp",
     alt: "Bunetto storefront with Smoky Zing hero and Order Now button",
     imageKind: "Website screenshot",
     repo: gh("Bunetto"),
@@ -260,7 +260,7 @@ projects.push(
     ["Unity", "C#", "Python / Pillow"],
     {
       repo: gh("fyp-project-2026-05-24_04-55-34"),
-      image: "projects/connect-dots.png",
+      image: "projects/connect-dots.webp",
       alt: "Connect-the-dots asset system supporting the Unity project",
       imageKind: "Supporting asset artwork",
       built:
@@ -302,7 +302,7 @@ projects.push(
     {
       repo: gh("online-web-store-design"),
       live: "https://areeb-azhar.github.io/online-web-store-design/",
-      image: "projects/amazing-giant-flowers.jpg",
+      image: "projects/amazing-giant-flowers.webp",
       alt: "Amazing Giant Flowers storefront design",
       imageKind: "Website screenshot",
       built:
@@ -410,7 +410,7 @@ projects.push(
     "A layered desktop library application separating the Swing interface from domain and service responsibilities.",
     ["Java", "Swing", "DTOs", "UML"],
     {
-      image: "projects/java-library-architecture.png",
+      image: "projects/java-library-architecture.webp",
       alt: "Java DVD library architecture diagram",
       imageKind: "Architecture diagram",
       built:

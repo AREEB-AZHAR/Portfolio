@@ -2,17 +2,15 @@ export const gallery3d = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Areeb Azhar — 3D Rose-Gold Marble Portfolio Gallery</title>
   <meta name="description" content="Walk through five real visual generations and canonical engineering projects inside Areeb Azhar's interactive rose-quartz agate and 24K gold marble 3D portfolio gallery." />
   <meta name="theme-color" content="#241319" />
   <link rel="icon" href="./mark.svg" type="image/svg+xml" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg: #1b0f14;
@@ -781,6 +779,7 @@ export const gallery3d = `<!DOCTYPE html>
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./gallery.css" />
 </head>
 <body class="cinema-bars">
   <!-- Live 3D Website Canvas Layer (CSS3D synchronized behind WebGL depth cutouts) -->
@@ -789,7 +788,7 @@ export const gallery3d = `<!DOCTYPE html>
   </div>
 
   <!-- 3D WebGL Rose-Quartz & 24K Gold Marble Architecture Canvas -->
-  <div id="canvas-container" aria-label="Interactive 3D Rose-Quartz and Gold Marble Portfolio Gallery"></div>
+  <div id="canvas-container" role="application" aria-label="Interactive 3D Rose-Quartz and Gold Marble Portfolio Gallery"></div>
 
   <!-- Cinematic overlays -->
   <div class="cinema-vignette"></div>
@@ -1183,6 +1182,34 @@ export const gallery3d = `<!DOCTYPE html>
   <script>
     (function () {
       'use strict';
+      var __galleryBooted = false;
+      var __pendingAction = null;
+      var __bootGallery = function () {
+        if (__galleryBooted) return;
+        __galleryBooted = true;
+        var s = document.createElement('script');
+        s.src = './vendor/three.r128.min.js';
+        s.async = true;
+        s.onload = function () {
+          try { __initGallery3D(__pendingAction); } catch (err) { console.error(err); }
+        };
+        document.head.appendChild(s);
+      };
+      var __queueAction = function (act) {
+        if (!__galleryBooted) { __pendingAction = act; __bootGallery(); }
+      };
+      var __btnEnter = document.getElementById('btn-enter-gallery');
+      var __btnTour = document.getElementById('btn-start-tour');
+      var __btnSplashTheme = document.getElementById('btn-splash-theme');
+      if (__btnEnter) __btnEnter.addEventListener('click', function () { __queueAction('enter'); });
+      if (__btnTour) __btnTour.addEventListener('click', function () { __queueAction('tour'); });
+      if (__btnSplashTheme) __btnSplashTheme.addEventListener('click', function () { __queueAction('theme'); });
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, __bootGallery, { once: true, passive: true });
+      });
+      setTimeout(__bootGallery, 4200);
+
+      function __initGallery3D(pendingAction) {
 
       // ============================================================
       // 0. ENVIRONMENT GUARDS (LOCALHOST-ONLY CUSTOMIZATION)
@@ -2114,13 +2141,87 @@ export const gallery3d = `<!DOCTYPE html>
         return { diffCanvas, bumpCanvas, emissiveCanvas };
       }
 
+      const bookmatchSourceCache = Object.create(null);
+
+      function getBookmatchedSource(imageUrl, variant) {
+        const key = imageUrl + '|' + variant;
+        if (bookmatchSourceCache[key]) return bookmatchSourceCache[key];
+
+        const { diffCanvas, bumpCanvas, emissiveCanvas } = createRoseQuartzPlaceholder(variant);
+        const listeners = [];
+        const entry = { diffCanvas, bumpCanvas, emissiveCanvas, loaded: false, listeners };
+        bookmatchSourceCache[key] = entry;
+
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          const isLow = (typeof QUALITY_TIER !== 'undefined' && QUALITY_TIER === 'low');
+          const size = isLow ? 512 : 1024;
+          if (diffCanvas.width !== size) { diffCanvas.width = size; diffCanvas.height = size; }
+          const ctx = diffCanvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          entry.loaded = true;
+          listeners.forEach((fn) => fn('diff'));
+
+          if (isLow) return;
+          // Defer bump & 24K gold-foil emissive extraction to a separate idle task at 256px (zero TBT spike)
+          const runAux = () => {
+            const auxSize = 256;
+            const tmp = document.createElement('canvas');
+            tmp.width = auxSize; tmp.height = auxSize;
+            const tCtx = tmp.getContext('2d');
+            tCtx.drawImage(diffCanvas, 0, 0, auxSize, auxSize);
+            const srcData = tCtx.getImageData(0, 0, auxSize, auxSize).data;
+
+            bumpCanvas.width = auxSize; bumpCanvas.height = auxSize;
+            const bCtx = bumpCanvas.getContext('2d');
+            const bImg = bCtx.createImageData(auxSize, auxSize);
+            const bData = bImg.data;
+
+            emissiveCanvas.width = auxSize; emissiveCanvas.height = auxSize;
+            const eCtx = emissiveCanvas.getContext('2d');
+            const eImg = eCtx.createImageData(auxSize, auxSize);
+            const eData = eImg.data;
+
+            const isSilk = variant === 'silk';
+            for (let i = 0; i < srcData.length; i += 4) {
+              const r = srcData[i], g = srcData[i + 1], b = srcData[i + 2];
+              const lum = Math.min(255, Math.max(0, Math.round(r * 0.34 + g * 0.46 + b * 0.20)));
+              bData[i] = lum; bData[i + 1] = lum; bData[i + 2] = lum; bData[i + 3] = 255;
+
+              const warmDelta = r - b;
+              const goldSignal = isSilk
+                ? (r > 192 && g > 118 && warmDelta > 34 ? Math.min(1, (warmDelta - 34) / 72) : 0)
+                : (r > 198 && g > 142 && b < 185 && warmDelta > 44 ? Math.min(1, (warmDelta - 44) / 88) : 0);
+
+              if (goldSignal > 0.08) {
+                eData[i] = Math.min(255, Math.round(255 * goldSignal));
+                eData[i + 1] = Math.min(255, Math.round((isSilk ? 196 : 224) * goldSignal));
+                eData[i + 2] = Math.min(255, Math.round((isSilk ? 156 : 122) * goldSignal));
+              } else {
+                eData[i] = 0; eData[i + 1] = 0; eData[i + 2] = 0;
+              }
+              eData[i + 3] = 255;
+            }
+            bCtx.putImageData(bImg, 0, 0);
+            eCtx.putImageData(eImg, 0, 0);
+            listeners.forEach((fn) => fn('aux'));
+          };
+          if (typeof requestIdleCallback === 'function') requestIdleCallback(runAux, { timeout: 1500 });
+          else setTimeout(runAux, 120);
+        };
+        img.src = imageUrl;
+        return entry;
+      }
+
       function createBookmatchedMarbleSet(imageUrl, options = {}) {
         const variant = options.variant || 'agate';
-        const { diffCanvas, bumpCanvas, emissiveCanvas } = createRoseQuartzPlaceholder(variant);
+        const src = getBookmatchedSource(imageUrl, variant);
+        const aniso = (typeof QUALITY_TIER !== 'undefined') ? ({ low: 2, medium: 4, high: 8 }[QUALITY_TIER] || 8) : 8;
 
-        const map = new THREE.CanvasTexture(diffCanvas);
-        const bump = new THREE.CanvasTexture(bumpCanvas);
-        const emissive = new THREE.CanvasTexture(emissiveCanvas);
+        const map = new THREE.CanvasTexture(src.diffCanvas);
+        const bump = new THREE.CanvasTexture(src.bumpCanvas);
+        const emissive = new THREE.CanvasTexture(src.emissiveCanvas);
 
         [map, bump, emissive].forEach((tex) => {
           tex.wrapS = THREE.MirroredRepeatWrapping;
@@ -2128,65 +2229,13 @@ export const gallery3d = `<!DOCTYPE html>
           tex.repeat.set(options.repeatX || 2, options.repeatY || 2);
           if (options.offsetX) tex.offset.x = options.offsetX;
           if (options.offsetY) tex.offset.y = options.offsetY;
-          tex.anisotropy = 8;
+          tex.anisotropy = aniso;
         });
 
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => {
-          const size = 1024;
-          const ctx = diffCanvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, size, size);
-
-          // Extract tactile relief bumpMap & sparkling 24K gold-foil emissiveMap directly from the artwork
-          const srcData = ctx.getImageData(0, 0, size, size).data;
-          const bCtx = bumpCanvas.getContext('2d');
-          const bImg = bCtx.createImageData(size, size);
-          const bData = bImg.data;
-
-          const eCtx = emissiveCanvas.getContext('2d');
-          const eImg = eCtx.createImageData(size, size);
-          const eData = eImg.data;
-
-          const isSilk = variant === 'silk';
-          for (let i = 0; i < srcData.length; i += 4) {
-            const r = srcData[i];
-            const g = srcData[i + 1];
-            const b = srcData[i + 2];
-
-            // Tactile marble & silk ripple luminance for bumpMap
-            const lum = Math.min(255, Math.max(0, Math.round(r * 0.34 + g * 0.46 + b * 0.20)));
-            bData[i] = lum;
-            bData[i + 1] = lum;
-            bData[i + 2] = lum;
-            bData[i + 3] = 255;
-
-            // Isolate 24K gold foil veins (agate) or warm rose-gold glitter highlights (silk)
-            const warmDelta = r - b;
-            const goldSignal = isSilk
-              ? (r > 192 && g > 118 && warmDelta > 34 ? Math.min(1, (warmDelta - 34) / 72) : 0)
-              : (r > 198 && g > 142 && b < 185 && warmDelta > 44 ? Math.min(1, (warmDelta - 44) / 88) : 0);
-
-            if (goldSignal > 0.08) {
-              eData[i] = Math.min(255, Math.round(255 * goldSignal));
-              eData[i + 1] = Math.min(255, Math.round((isSilk ? 196 : 224) * goldSignal));
-              eData[i + 2] = Math.min(255, Math.round((isSilk ? 156 : 122) * goldSignal));
-            } else {
-              eData[i] = 0;
-              eData[i + 1] = 0;
-              eData[i + 2] = 0;
-            }
-            eData[i + 3] = 255;
-          }
-
-          bCtx.putImageData(bImg, 0, 0);
-          eCtx.putImageData(eImg, 0, 0);
-
-          map.needsUpdate = true;
-          bump.needsUpdate = true;
-          emissive.needsUpdate = true;
-        };
-        img.src = imageUrl;
+        src.listeners.push((phase) => {
+          if (phase === 'diff') { map.needsUpdate = true; }
+          else { bump.needsUpdate = true; emissive.needsUpdate = true; }
+        });
 
         return { map, bump, emissive };
       }
@@ -2902,19 +2951,19 @@ export const gallery3d = `<!DOCTYPE html>
         const theme = MARBLE_THEMES[id];
         if (!theme.procedural) {
           // Default Rose-Quartz & 24K Gold uses real bookmatched JPG artwork
-          const wallSide = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+          const wallSide = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
             variant: 'agate', repeatX: 5, repeatY: 1
           });
-          const wallEnd = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+          const wallEnd = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
             variant: 'agate', repeatX: 2, repeatY: 1
           });
-          const ceiling = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+          const ceiling = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
             variant: 'agate', repeatX: 2, repeatY: 6
           });
-          const floor = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+          const floor = createBookmatchedMarbleSet('./textures/rose-gold-silk.webp', {
             variant: 'silk', repeatX: 2, repeatY: 4
           });
-          const column = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+          const column = createBookmatchedMarbleSet('./textures/rose-gold-silk.webp', {
             variant: 'silk', repeatX: 1, repeatY: 1
           });
           const bundle = {
@@ -3309,12 +3358,23 @@ export const gallery3d = `<!DOCTYPE html>
       const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
       camera.rotation.order = 'YXZ';
 
+      // Automatic quality tier (no user toggle): low = touch / low-memory, medium = few cores, high = desktop
+      const QUALITY_TIER = (isCoarsePointer || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4))
+        ? 'low' : ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 6) ? 'medium' : 'high');
+      const TIER_DPR_MAX = { low: 1, medium: 1.25, high: 1.75 }[QUALITY_TIER];
+      const TIER_DPR_MIN = 0.75;
+      let currentDpr = Math.min(window.devicePixelRatio || 1, TIER_DPR_MAX);
+      let lastInputMs = performance.now();
+      ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (evName) {
+        window.addEventListener(evName, function () { lastInputMs = performance.now(); }, { passive: true });
+      });
+
       let renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: QUALITY_TIER !== 'low', powerPreference: 'high-performance' });
         renderer.setClearColor(0x000000, 0);
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(currentDpr);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 0.98;
         container.appendChild(renderer.domElement);
@@ -3350,7 +3410,8 @@ export const gallery3d = `<!DOCTYPE html>
         { z: -10, hex: 0xffdce3 },
         { z: -20, hex: 0xffe8d2 }
       ];
-      corridorLightConfigs.forEach(cfg => {
+      corridorLightConfigs.forEach((cfg, cfgIdx) => {
+        if (QUALITY_TIER === 'low' && cfgIdx % 2 === 1) return;
         const pl = new THREE.PointLight(cfg.hex, 0.56, 26, 1.6);
         pl.position.set(0, 7.6, cfg.z);
         scene.add(pl);
@@ -3358,19 +3419,19 @@ export const gallery3d = `<!DOCTYPE html>
       });
 
       // Bookmatched Rose-Quartz & 24K Gold Foil Agate (Walls & Ceiling) + Sculpted Rose-Gold Silk (Floor, Benches & Pedestals)
-      const wallSideTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+      const wallSideTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
         variant: 'agate', repeatX: 5, repeatY: 1
       });
-      const wallEndTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+      const wallEndTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
         variant: 'agate', repeatX: 2, repeatY: 1
       });
-      const ceilingTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.jpg', {
+      const ceilingTex = createBookmatchedMarbleSet('./textures/rose-agate-gold.webp', {
         variant: 'agate', repeatX: 2, repeatY: 6
       });
-      const floorSilkTex = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+      const floorSilkTex = createBookmatchedMarbleSet('./textures/rose-gold-silk.webp', {
         variant: 'silk', repeatX: 2, repeatY: 4
       });
-      const columnSilkTex = createBookmatchedMarbleSet('./textures/rose-gold-silk.jpg', {
+      const columnSilkTex = createBookmatchedMarbleSet('./textures/rose-gold-silk.webp', {
         variant: 'silk', repeatX: 1, repeatY: 1
       });
 
@@ -3724,7 +3785,7 @@ export const gallery3d = `<!DOCTYPE html>
       });
 
       // Floating ambient glitter dust motes (color spectrum updates live per marble theme)
-      const particleCount = 300;
+      const particleCount = QUALITY_TIER === 'low' ? 80 : (QUALITY_TIER === 'medium' ? 180 : 300);
       const pGeo = new THREE.BufferGeometry();
       const pPos = new Float32Array(particleCount * 3);
       const pColors = new Float32Array(particleCount * 3);
@@ -3805,6 +3866,10 @@ export const gallery3d = `<!DOCTYPE html>
 
       const exhibitObjects = [];
       const clickableMeshes = [];
+      const LIVE_RADIUS = 6.5, LIVE_IDLE_MS = 400;
+      const MAX_LIVE_WALLS = isCoarsePointer ? 0 : 1;
+      let lastLivePickMs = 0, lastMoveMs = 0;
+      const lastLivePos = new THREE.Vector3(1e9, 0, 0);
 
       function mountWallIframe(obj) {
         if (obj.iframeEl) return;
@@ -3876,6 +3941,27 @@ export const gallery3d = `<!DOCTYPE html>
             roughness: 0.25,
             metalness: 0.08
           });
+
+          // Upgrade wall canvas to crisp real WebP screenshot poster (loads async, zero iframe cost)
+          (function loadWallPoster(mat, editionId) {
+            const pImg = new Image();
+            pImg.decoding = 'async';
+            pImg.onload = () => {
+              const pTex = new THREE.Texture(pImg);
+              pTex.encoding = THREE.sRGBEncoding;
+              pTex.minFilter = THREE.LinearFilter;
+              pTex.magFilter = THREE.LinearFilter;
+              pTex.generateMipmaps = false;
+              pTex.anisotropy = ({ low: 2, medium: 4, high: 8 }[QUALITY_TIER] || 4);
+              pTex.needsUpdate = true;
+              const prev = mat.map;
+              mat.map = pTex;
+              mat.emissiveMap = pTex;
+              mat.needsUpdate = true;
+              if (prev && prev !== pTex) prev.dispose();
+            };
+            pImg.src = './posters/' + editionId + '.webp';
+          })(fallbackScreenMat, ed.id);
           const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN_WORLD_W, SCREEN_WORLD_H), fallbackScreenMat);
           screenMesh.position.set(0, 2.75, 0.18);
           screenMesh.userData.editionId = ed.id;
@@ -3952,10 +4038,6 @@ export const gallery3d = `<!DOCTYPE html>
             normalX: isLeft ? 1 : -1
           };
 
-          if (!isCoarsePointer) {
-            mountWallIframe(exhibitObj);
-          }
-
           exhibitObjects.push(exhibitObj);
         });
       }
@@ -3977,24 +4059,28 @@ export const gallery3d = `<!DOCTYPE html>
         const suspendForModal = state.mode === 'modal';
         const camInv = camera.matrixWorldInverse;
 
-        let allowedMobileIds = null;
-        if (isCoarsePointer && state.liveWalls && !suspendForModal) {
-          const ranked = exhibitObjects
-            .map(o => ({ id: o.edition.id, dist: camera.position.distanceTo(o.worldCenter) }))
-            .sort((a, b) => a.dist - b.dist);
-          allowedMobileIds = new Set(ranked.slice(0, 2).map(r => r.id));
+        // Live walls are on demand: at most ONE live iframe (desktop), none on touch devices.
+        const nowMs = performance.now();
+        if (nowMs - lastLivePickMs > 250) {
+          lastLivePickMs = nowMs;
+          if (camera.position.distanceToSquared(lastLivePos) > 0.01) { lastLivePos.copy(camera.position); lastMoveMs = nowMs; }
+          let want = null;
+          if (MAX_LIVE_WALLS > 0 && state.liveWalls && !suspendForModal && state.mode === 'explore' && nowMs - lastMoveMs > LIVE_IDLE_MS) {
+            let bestD = LIVE_RADIUS;
+            for (let i = 0; i < exhibitObjects.length; i++) {
+              const o = exhibitObjects[i];
+              const d = camera.position.distanceTo(o.worldCenter);
+              if (d < bestD && (camera.position.x - o.worldCenter.x) * o.normalX > 0.1) { bestD = d; want = o; }
+            }
+          }
+          for (let i = 0; i < exhibitObjects.length; i++) {
+            if (exhibitObjects[i] === want) mountWallIframe(want);
+            else unmountWallIframe(exhibitObjects[i]);
+          }
         }
 
         for (let i = 0; i < exhibitObjects.length; i++) {
           const obj = exhibitObjects[i];
-
-          if (isCoarsePointer && allowedMobileIds) {
-            if (allowedMobileIds.has(obj.edition.id)) {
-              mountWallIframe(obj);
-            } else {
-              unmountWallIframe(obj);
-            }
-          }
 
           const centerCamZ = scratchCamSpace.copy(obj.worldCenter).applyMatrix4(camInv).z;
           const edgeAZ = scratchPos.copy(obj.edgeA).applyMatrix4(camInv).z;
@@ -5174,9 +5260,33 @@ export const gallery3d = `<!DOCTYPE html>
       // ============================================================
       // 13. MAIN CINEMATIC RENDER & ANIMATION LOOP
       // ============================================================
+      let frameParity = 0, perfFrames = 0, perfWindowStart = performance.now();
       function animate() {
         requestAnimationFrame(animate);
         if (state.isTabHidden) return;
+
+        // Idle / splash throttle: ~30 fps when nothing is happening
+        const frameNow = performance.now();
+        if (state.mode === 'splash' || frameNow - lastInputMs > 10000) {
+          frameParity ^= 1;
+          if (frameParity) return;
+        }
+
+        // Adaptive pixel ratio from a rolling frame-time window
+        perfFrames++;
+        if (frameNow - perfWindowStart > 2000) {
+          const fps = (perfFrames * 1000) / (frameNow - perfWindowStart);
+          perfFrames = 0; perfWindowStart = frameNow;
+          const expected = (state.mode === 'splash' || frameNow - lastInputMs > 10000) ? 30 : 60;
+          let next = currentDpr;
+          if (fps < expected * 0.82) next = Math.max(TIER_DPR_MIN, currentDpr - 0.25);
+          else if (fps > expected * 0.96 && currentDpr < Math.min(window.devicePixelRatio || 1, TIER_DPR_MAX)) next = Math.min(TIER_DPR_MAX, currentDpr + 0.25);
+          if (next !== currentDpr) {
+            currentDpr = next;
+            renderer.setPixelRatio(currentDpr);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          }
+        }
 
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
@@ -5339,6 +5449,10 @@ export const gallery3d = `<!DOCTYPE html>
       updateLiveWallsUI();
       updateCinemaUI();
       animate();
+      if (pendingAction === 'enter') enterGallery(false);
+      else if (pendingAction === 'tour') enterGallery(true);
+      else if (pendingAction === 'theme') toggleThemePicker(true);
+    }
     })();
   </script>
 </body>
